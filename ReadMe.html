@@ -1,0 +1,1076 @@
+<link rel="shortcut icon" href="pages/movelists/files/chars/cellPerfect/favicon.png" type="image/vnd.microsoft.icon" /> 
+<link rel="icon" href="pages/movelists/files/chars/cellPerfect/favicon.png" type="image/vnd.microsoft.icon" /> 
+<style type="text/css">
+	.page_rm {
+		position:relative; 
+		margin-left: auto; 
+		margin-right: auto; 
+		width:100%; 
+		height:100%; 
+		overflow:auto; 
+		overflow-x:hidden; 
+		border:1px solid #CCCCDD; 
+		background-color: #000000;"
+		border-width: 0px; border-style: none; border-color:#CCCCDD;
+		text-align:center; 
+		font: 0.9em lucida console;
+		color: #CCCCDD;
+	}
+	
+    .body { 
+		background-color: #000000;
+	}
+	img.border1 { 
+		border-width: 1px; border-style:solid; border-color:#CCCCDD;
+	}
+    img.divider1 { 
+		border-width: 1px; border-style:solid; border-color:#CCCCDD;
+		width: 50%;
+		height: 8px;
+	}
+	p.basic_text {
+		font-family: Verdana,Geneva,sans-serif; 
+		font-size: 9px; 
+		font-style: normal; 
+		font-variant: normal; 
+		font-weight: normal; 
+		line-height: 9px;
+		color: #ccccdd;
+	}
+	
+    #movelist_wrapper{
+	  display:table;
+	  margin:0 auto;
+	}
+	#movelist_row{
+	  display:table-row;
+	}
+	#movelist_row>div{
+	  display:table-cell
+	}
+	#movelist_col1{
+	  margin: 0 auto;
+	}
+	#movelist_col2{
+	  margin: 0 auto;
+	}
+	.movelist_table {
+		position:relative; 
+		margin-top: 0px;
+		margin-left: 3px; 
+		margin-right: 3px;
+		width:480px;
+		border-collapse: collapse;
+	}
+	.movelist_preview {
+		text-align: center;
+		width: 133px;
+		border: 1px solid white;
+	}
+	.movelist_name {
+		text-align: center;
+		width: 380px;
+		height: 24px;
+	    border: 1px solid white;
+	}
+    .movelist_power_indicator {
+		text-align: center;
+		width: 28px;
+		height: 24px;
+	    border: 1px solid white;
+	}
+	.movelist_command {
+		text-align: left;
+		width: 400px;
+		border: 1px solid white;
+	}
+	.movelist_type {
+		text-align: center;
+	    border: 1px solid white;
+		height: 24px;
+	}
+   .movelist_info {
+		text-align: left;
+	    border: 1px solid white;
+		height: 24px;
+	}
+	p.movelist_header {
+		font-family: Verdana,Geneva,sans-serif; 
+		font-size: 14px; 
+		font-style: normal; 
+		font-variant: normal; 
+		font-weight: bold; 
+		line-height: 20px;
+		color: #ccccdd;
+		text-shadow:1px 1px 0 #440088,
+		-1px -1px 0 #440088,
+		1px -1px 0 #440088,
+		-1px 1px 0 #440088,
+		0px 1px 0 #440088,
+		1px 0px 0 #440088,
+		0px -1px 0 #440088,
+		-1px 0px 0 #440088;
+	}
+	p.movelist_info_text {
+		font-family: Verdana,Geneva,sans-serif; 
+		font-size: 9px; 
+		font-style: normal; 
+		font-variant: normal; 
+		font-weight: normal; 
+		line-height: 10px;
+		color: #ccccdd;
+	}
+	.general { 
+		border-width: 0px; border-style: none; border-color:#CCCCDD;
+		text-align:center; 
+		width: 100%;
+		font: 0.9em lucida console;
+		color: #CCCCDD;
+	}
+	.text_block { 
+		border-width: 0px; border-style: none; border-color:#CCCCDD;
+		margin-right: 20%; margin-left: 20%;
+		text-align:left; 
+		width: 60%;
+		font: 0.9em lucida console;
+		color: #CCCCDD;
+	}
+	
+</style>
+<div id="char-cellp" class="page_rm">
+<h2>Perfect Cell 1.0 Movelist and Info</h2>
+	<img align="center" src="pages/movelists/files/chars/cellPerfect/portrait.png" width="120" height="140"><br/>
+	Character Version: 1.00<br/>
+	Mugen Version: 1.1b<br/>
+	Sprites: GokuThePower<br/>
+	Programming and FX: Chrono_Strife<br/>
+	<font size="1.5">This character's programming, sounds, and visual FX are open source!</font><br/>
+	<br/>
+	<div style="border-width: 0px; border-style: none; border-color:#CCCCDD;
+		margin: 0 auto;
+		text-align:left; 
+		width: 300px;
+		font: 0.9em lucida console;
+		color: #CCCCDD;">
+	Recommended "data/mugen.cfg" Settings:<br/>
+	<b>LayeredSpriteMax</b> = <i>1024 or greater</i><br/>
+	<b>ExplodMax</b> = <i>1024 or greater</i><br/>
+	<b>HelperMax</b> = <i>56</i><br/>
+	<b>RenderMode</b> = <i>OpenGL</i><br/>
+	</div>
+	<br/>
+	<a href="http://chronostrife.herobo.com" target="_blank">Website</a> :: <a href="https://trello.com/b/ueee6T2G/cs-mugen-projects-characters" target="_blank">Trello</a> :: <a href="http://www.facebook.com/chrono.strife.7" target="_blank">Facebook</a><br/>
+<img src="pages/movelists/files/news-border-image.png" class="border1" width="100%" height="8px"><br/>
+<h3>Contents:</h3>
+	::<a href="#C1">Character Information</a>::<br/>
+	::<a href="#C1-Stat">Stats and Abilities</a>::<br/>
+	::<a href="#C2">Updates and Fixes</a>::<br/>
+	::<a href="#C3">Pallete Options</a>::<br/>
+	::<a href="#C4">Command List</a>::<br/>
+	::<a href="#C5">Credits and Shouts</a>::<br/>
+	<br/>
+<img src="pages/movelists/files/news-border-image.png" class="divider1"><br/>
+<h3><a name="C1">Character Information:</a></h3>
+	<table class ="general">
+		<tr>
+			<td width="30%"><img src="pages/movelists/files/chars/cellPerfect/ssj1-by_ameyzing-d4xibhv.png" align="right" width="120" height="140"></td>
+			<td width="50%" align="left">
+			Cell is a bad guy.
+			</br></br>
+			He killed Trunks, stole his time machine, went back in time, absorbed the Androids, then he killed Trunks again! I tell ya, that Cell guy is a real a jerk.
+			</br></br>
+			</td><td>
+			</td width="20%">
+		</tr>
+	</table>
+	<br/>
+<img src="pages/movelists/files/news-border-image.png" class="divider1"><br/>
+<br/>
+	<div class="text_block" id="mugenchar-info">
+	Perfect Cell by GokuThePower and Chrono_Strife is designed for MUGEN 1.1 running in OpenGL RenderMode (set in the mugen.cfg). Due to the nature of the code in the AIR and CNS as well as some of the contents of the SFF, I cannot guarantee this character will work in older versions of MUGEN. 
+	<br/><br/>
+	Voice Options: This character includes both Japanese(default) voice acting and English.<br/>
+	Enable English VA by putting "Cell-Perfect_CStrife/Cell-Perfect_En_CStrife.def" instead of "Cell-Perfect_CStrife" in your select.def. OR you can simply comment out(';') the "sound" reference to the "*Jp*.SND" and removing the comment on the *En*.SND in this characters default .DEF.
+	<br/>
+	<div align="center"><img src="pages/movelists/files/chars/cellPerfect/old1.png" width="40" height="84"><img src="pages/movelists/files/chars/cellPerfect/pal1.png" width="52" height="99"></div>
+		<br/>
+		This is the 1st(technically 2nd) version of our Perfect Cell. Ideas for Cell's stances and movesets were discussed by Neocide and Chrono_Strife as well as GokuThePower probably back around 2010-2011. Perfect Cell was originally intended to be Chrono_Strife's final MUGEN character back then.
+		<br/>
+	</div>
+	<br/>
+<img src="pages/movelists/files/news-border-image.png" class="divider1"><br/>
+<h3><a name="C1-Stat">Stats and Abilities:</a></h3>
+	<table class="general">
+		<tr>
+			<td width = "37%" ></td>
+			<td width = "13%" align="right">
+				<img src="pages/movelists/files/stats/lfe.png"><img src="pages/movelists/files/stats/col.png"></br>
+				<img src="pages/movelists/files/stats/res.png"><img src="pages/movelists/files/stats/col.png"></br>
+				<img src="pages/movelists/files/stats/str.png"><img src="pages/movelists/files/stats/col.png"></br>
+				<img src="pages/movelists/files/stats/pwr.png"><img src="pages/movelists/files/stats/col.png"></br>
+				<img src="pages/movelists/files/stats/eff.png"><img src="pages/movelists/files/stats/col.png"></br>
+				<img src="pages/movelists/files/stats/spd.png"><img src="pages/movelists/files/stats/col.png"></br>
+				<img src="pages/movelists/files/stats/tch.png"><img src="pages/movelists/files/stats/col.png"></br>
+				<img src="pages/movelists/files/stats/sty.png"><img src="pages/movelists/files/stats/col.png"></br>
+			</td>
+			<td width = "50%" align="left" >
+				<img src="pages/movelists/files/stats/StatG.gif"><img src="pages/movelists/files/stats/StatG.gif"><img src="pages/movelists/files/stats/StatG.gif"><img src="pages/movelists/files/stats/StatG.gif"><img src="pages/movelists/files/stats/StatE.gif"><img src="pages/movelists/files/stats/StatE.gif"><img src="pages/movelists/files/stats/StatE.gif"></br>
+				<img src="pages/movelists/files/stats/StatG.gif"><img src="pages/movelists/files/stats/StatG.gif"><img src="pages/movelists/files/stats/StatG.gif"><img src="pages/movelists/files/stats/StatG.gif"><img src="pages/movelists/files/stats/StatE.gif"><img src="pages/movelists/files/stats/StatE.gif"><img src="pages/movelists/files/stats/StatE.gif"></br>
+				<img src="pages/movelists/files/stats/Stat1.gif"><img src="pages/movelists/files/stats/Stat1.gif"><img src="pages/movelists/files/stats/Stat1.gif"><img src="pages/movelists/files/stats/StatE.gif"><img src="pages/movelists/files/stats/StatE.gif"><img src="pages/movelists/files/stats/StatE.gif"><img src="pages/movelists/files/stats/StatE.gif"></br>
+				<img src="pages/movelists/files/stats/Stat1.gif"><img src="pages/movelists/files/stats/Stat1.gif"><img src="pages/movelists/files/stats/Stat1.gif"><img src="pages/movelists/files/stats/StatE.gif"><img src="pages/movelists/files/stats/StatE.gif"><img src="pages/movelists/files/stats/StatE.gif"><img src="pages/movelists/files/stats/StatE.gif"></br>
+				<img src="pages/movelists/files/stats/Stat1.gif"><img src="pages/movelists/files/stats/Stat1.gif"><img src="pages/movelists/files/stats/Stat1.gif"><img src="pages/movelists/files/stats/StatE.gif"><img src="pages/movelists/files/stats/StatE.gif"><img src="pages/movelists/files/stats/StatE.gif"><img src="pages/movelists/files/stats/StatE.gif"></br>
+				<img src="pages/movelists/files/stats/Stat1.gif"><img src="pages/movelists/files/stats/Stat1.gif"><img src="pages/movelists/files/stats/Stat1.gif"><img src="pages/movelists/files/stats/Stat1.gif"><img src="pages/movelists/files/stats/StatE.gif"><img src="pages/movelists/files/stats/StatE.gif"><img src="pages/movelists/files/stats/StatE.gif"></br>
+				<img src="pages/movelists/files/stats/Stat1.gif"><img src="pages/movelists/files/stats/Stat1.gif"><img src="pages/movelists/files/stats/Stat1.gif"><img src="pages/movelists/files/stats/Stat1.gif"><img src="pages/movelists/files/stats/Stat1.gif"><img src="pages/movelists/files/stats/Stat1.gif"><img src="pages/movelists/files/stats/Stat1.gif"></br>
+				<img src="pages/movelists/files/stats/style1/bal.png"> <img src="pages/movelists/files/stats/style2/ftr.png"></br>
+			</td>
+		</tr>
+	</table>
+<h3>Unique Passives</h3>
+	<table class="general">
+		<tr>
+			<td width = "20%" align="left"></td>
+			<td width = "20%" align="left">Stance Shifting</td>
+			<td width = "05%" align="left" >+?-?</td>
+			<td width = "55%" align="left" >Cell can change stance and in effect his fighting style, strengths, and weakness.</td>
+		</tr>
+		<tr>
+			<td width = "20%" align="left"></td>
+			<td width = "20%" align="left">Super Perfection</td>
+			<td width = "05%" align="left" >+1All</td>
+			<td width = "55%" align="left" >Cell becomes Super Perfect til the end of the match after being KO'd once.</td>
+		</tr>
+		<tr>
+			<td width = "20%" align="left"></td>
+			<td width = "20%" align="left">Cell Reaction</td>
+			<td width = "05%" align="left" >+?</td>
+			<td width = "55%" align="left" >Cell's cells react and he gets an attribute boost based on his opponent.</td>
+		</tr>
+	</table>
+	</br>
+	<i>All Stats relative to characters programmed by Chrono_Strife.</i></br>
+	<i>Each character uses a 20 point system.</i>
+	</br></br>
+<img src="pages/movelists/files/news-border-image.png" class="divider1"><br/>
+<h3><a name="C2">Updates and Fixes:</a></h3>
+	<table class="text_block">
+		<tr>
+			<td>
+			<b><u>December 25, 2023: Cell 1.0 might be released, this is a place holder.</u></b></br>
+			=<b><i>Changes/Fixes:</i></b></br>
+			--The KameHameHa Beam Overlay should now bind to parent.</br>
+			--More moves.</br>
+			</br>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<b><u>December 25, 2022: Cell 0.2 Alpha</u></b></br>
+			=<b><i>Additions:</i></b></br>
+			--Everything.</br>
+			--Sprites by GokuThePower, a few by Chrono_Strife</br>
+			</td>
+		</tr>
+	</table>
+<img src="pages/movelists/files/news-border-image.png" class="border1" width="360px" height="8px"><br/>
+<h3><a name="C3">Pallette Options:</a></h3>
+	<img src="pages/movelists/files/chars/cellPerfect/pal1.png" width="52" height="99" alt="A">
+	<img src="pages/movelists/files/chars/cellPerfect/pal2.png" width="52" height="99" alt="B">
+	<img src="pages/movelists/files/chars/cellPerfect/pal3.png" width="52" height="99" alt="C">
+	<img src="pages/movelists/files/chars/cellPerfect/pal4.png" width="52" height="99" alt="X">
+	<img src="pages/movelists/files/chars/cellPerfect/pal5.png" width="52" height="99" alt="Y">
+	<img src="pages/movelists/files/chars/cellPerfect/pal6.png" width="52" height="99" alt="Z"><br/>
+	<img src="pages/movelists/files/chars/cellPerfect/pal7.png" width="52" height="99" alt="Start+A">
+	<img src="pages/movelists/files/chars/cellPerfect/pal8.png" width="52" height="99" alt="Start+B">
+	<img src="pages/movelists/files/chars/cellPerfect/pal9.png" width="52" height="99" alt="Start+C">
+	<img src="pages/movelists/files/chars/cellPerfect/pal10.png" width="52" height="99" alt="Start+X">
+	<img src="pages/movelists/files/chars/cellPerfect/pal11.png" width="52" height="99" alt="Start+Y">
+	<img src="pages/movelists/files/chars/cellPerfect/pal12.png" width="52" height="99" alt="Start+Z"></br>
+	In Order: A,B,C,X,Y,Z,S+A,S+B,ETC</br>
+	</br>
+<img src="pages/movelists/files/news-border-image.png" class="divider1"><br/>
+<h3><a name="C4">Command List:</a></h3>
+<h4>Basics/Button Key:</h4>
+<table style = "position:relative; margin-left: auto; margin-right:auto; width:600px; border-collapse:collapse;">
+	<tbody>
+		<tr>
+			<td style="text-align: center; width: 30px; border: 1px solid white;"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"></br><img src="pages/movelists/files/state_type_icons/crouch.png" width="15" height="15"><img src="pages/movelists/files/state_type_icons/air.png" width="15" height="15"></td>
+			<td style="text-align: center; width: 120px; border: 1px solid white;"><p class="movelist_header">Weak Punch</p></td>
+			<td style="text-align: center; width: 31px; border: 1px solid white;"><img src="pages/movelists/files/buttons/x.gif" width="29" height="29"></td>
+			<td/>
+			<td style="text-align: center; width: 30px; border: 1px solid white;"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"></br><img src="pages/movelists/files/state_type_icons/crouch.png" width="15" height="15"><img src="pages/movelists/files/state_type_icons/air.png" width="15" height="15"></td>
+			<td style="text-align: center; width: 120px; border: 1px solid white;"><p class="movelist_header">Medium Punch</p></td>
+			<td style="text-align: center; width: 31px; border: 1px solid white;"><img src="pages/movelists/files/buttons/y.gif" width="29" height="29"></td>
+			<td/>
+			<td style="text-align: center; width: 30px; border: 1px solid white;"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"></br><img src="pages/movelists/files/state_type_icons/crouch.png" width="15" height="15"><img src="pages/movelists/files/state_type_icons/air.png" width="15" height="15"></td>
+			<td style="text-align: center; width: 120px; border: 1px solid white;"><p class="movelist_header">Strong Punch</p></td>
+			<td style="text-align: center; width: 31px; border: 1px solid white;"><img src="pages/movelists/files/buttons/z.gif" width="29" height="29"></td>
+		</tr>
+		<tr>
+			<td style="text-align: center; width: 30px; border: 1px solid white;"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"></br><img src="pages/movelists/files/state_type_icons/crouch.png" width="15" height="15"><img src="pages/movelists/files/state_type_icons/air.png" width="15" height="15"></td>
+			<td style="text-align: center; width: 120px; border: 1px solid white;"><p class="movelist_header">Weak Kick</p></td>
+			<td style="text-align: center; width: 31px; border: 1px solid white;"><img src="pages/movelists/files/buttons/a.gif" width="29" height="29"></td>
+			<td/>
+			<td style="text-align: center; width: 30px; border: 1px solid white;"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"></br><img src="pages/movelists/files/state_type_icons/crouch.png" width="15" height="15"><img src="pages/movelists/files/state_type_icons/air.png" width="15" height="15"></td>
+			<td style="text-align: center; width: 120px; border: 1px solid white;"><p class="movelist_header">Medium Kick</p></td>
+			<td style="text-align: center; width: 31px; border: 1px solid white;"><img src="pages/movelists/files/buttons/b.gif" width="29" height="29"></td>
+			<td/>
+			<td style="text-align: center; width: 30px; border: 1px solid white;"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"></br><img src="pages/movelists/files/state_type_icons/crouch.png" width="15" height="15"><img src="pages/movelists/files/state_type_icons/air.png" width="15" height="15"></td>
+			<td style="text-align: center; width: 120px; border: 1px solid white;"><p class="movelist_header">Strong Kick</p></td>
+			<td style="text-align: center; width: 31px; border: 1px solid white;"><img src="pages/movelists/files/buttons/c.gif" width="29" height="29"></td>
+		</tr>
+		<tr>
+			<td style="text-align: center; width: 30px; border: 1px solid white;"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"></br><img src="pages/movelists/files/state_type_icons/crouch.png" width="15" height="15"><img src="pages/movelists/files/state_type_icons/air.png" width="15" height="15"></td>
+			<td style="text-align: center; width: 120px; border: 1px solid white;"><p class="movelist_header">Any Punch</p></td>
+			<td style="text-align: center; width: 31px; border: 1px solid white;"><img src="pages/movelists/files/buttons/p.gif" width="29" height="29"></td>
+			<td/>
+			<td style="text-align: center; width: 30px; border: 1px solid white;"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"></br><img src="pages/movelists/files/state_type_icons/crouch.png" width="15" height="15"><img src="pages/movelists/files/state_type_icons/air.png" width="15" height="15"></td>
+			<td style="text-align: center; width: 120px; border: 1px solid white;"><p class="movelist_header">Any Kick</p></td>
+			<td style="text-align: center; width: 31px; border: 1px solid white;"><img src="pages/movelists/files/buttons/k.gif" width="29" height="29"></td>
+			<td/>
+			<td style="text-align: center; width: 30px; border: 1px solid white;"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"></br><img src="pages/movelists/files/state_type_icons/crouch.png" width="15" height="15"><img src="pages/movelists/files/state_type_icons/air.png" width="15" height="15"></td>
+			<td style="text-align: center; width: 120px; border: 1px solid white;"><p class="movelist_header">Taunt</p></td>
+			<td style="text-align: center; width: 31px; border: 1px solid white;"><img src="pages/movelists/files/buttons/s.gif" width="29" height="29"></td>
+		</tr>
+	</tbody>
+</table>
+<br/>
+<table style = "position:relative; margin-left: auto; margin-right: auto;width:600px; border-collapse: collapse;">
+	<tbody>
+		<tr>
+			<td/>
+			<td style="text-align: right; width: 70px; border: 1px solid white;"><p style="font-family: Verdana,Geneva,sans-serif; font-size: 14px; font-style: normal; font-variant: normal; font-weight: bold; line-height: 17px; color: #ccccdd;">Stand:</p></td>
+			<td style="text-align: center; width: 17px; border: 1px solid white;"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"></td>
+			<td width="2px"/>
+			<td style="text-align: right; width: 70px; border: 1px solid white;"><p style="font-family: Verdana,Geneva,sans-serif; font-size: 14px; font-style: normal; font-variant: normal; font-weight: bold; line-height: 17px; color: #ccccdd;">Crouch:</p></td>
+			<td style="text-align: center; width: 17px; border: 1px solid white;"><img src="pages/movelists/files/state_type_icons/crouch.png" width="15" height="15"></td>
+			<td width="2px"/>
+			<td style="text-align: right; width: 70px; border: 1px solid white;"><p style="font-family: Verdana,Geneva,sans-serif; font-size: 14px; font-style: normal; font-variant: normal; font-weight: bold; line-height: 17px; color: #ccccdd;">Air:</p></td>
+			<td style="text-align: center; width: 17px; border: 1px solid white;"><img src="pages/movelists/files/state_type_icons/air.png" width="15" height="15"></td>
+			<td width="2px"/>
+			<td style="text-align: right; width: 70px; border: 1px solid white;"><p style="font-family: Verdana,Geneva,sans-serif; font-size: 14px; font-style: normal; font-variant: normal; font-weight: bold; line-height: 17px; color: #ccccdd;">Flying:</p></td>
+			<td style="text-align: center; width: 17px; border: 1px solid white;"><img src="pages/movelists/files/state_type_icons/flight.png" width="15" height="15"></td>
+			<td width="2px"/>
+			<td style="text-align: right; width: 70px; border: 1px solid white;"><p style="font-family: Verdana,Geneva,sans-serif; font-size: 14px; font-style: normal; font-variant: normal; font-weight: bold; line-height: 17px; color: #ccccdd;">Dash:</p></td>
+			<td style="text-align: center; width: 17px; border: 1px solid white;"><img src="pages/movelists/files/state_type_icons/dash.png" width="15" height="15"></td>
+			<td/>
+		</tr>
+		<tr>
+			<td/>
+			<td style="text-align: right; width: 70px; border: 1px solid white;"><p style="font-family: Verdana,Geneva,sans-serif; font-size: 14px; font-style: normal; font-variant: normal; font-weight: bold; line-height: 17px; color: #ccccdd;">Block:</p></td>
+			<td style="text-align: center; width: 17px; border: 1px solid white;"><img src="pages/movelists/files/state_type_icons/block.png" width="15" height="15"></td>
+			<td width="2px"/>
+			<td style="text-align: right; width: 70px; border: 1px solid white;"><p style="font-family: Verdana,Geneva,sans-serif; font-size: 14px; font-style: normal; font-variant: normal; font-weight: bold; line-height: 17px; color: #ccccdd;">Chain:</p></td>
+			<td style="text-align: center; width: 17px; border: 1px solid white;"><img src="pages/movelists/files/state_type_icons/chain.png" width="15" height="15"></td>
+			<td width="2px"/>
+			<td style="text-align: right; width: 70px; border: 1px solid white;"><p style="font-family: Verdana,Geneva,sans-serif; font-size: 14px; font-style: normal; font-variant: normal; font-weight: bold; line-height: 17px; color: #ccccdd;">Hit:</p></td>
+			<td style="text-align: center; width: 17px; border: 1px solid white;"><img src="pages/movelists/files/state_type_icons/hit.png" width="15" height="15"></td>
+			<td width="2px"/>
+			<td style="text-align: right; width: 70px; border: 1px solid white;"><p style="font-family: Verdana,Geneva,sans-serif; font-size: 14px; font-style: normal; font-variant: normal; font-weight: bold; line-height: 17px; color: #ccccdd;">Fall:</p></td>
+			<td style="text-align: center; width: 17px; border: 1px solid white;"><img src="pages/movelists/files/state_type_icons/fall.png" width="15" height="15"></td>
+			<td width="2px"/>
+			<td style="text-align: right; width: 70px; border: 1px solid white;"><p style="font-family: Verdana,Geneva,sans-serif; font-size: 14px; font-style: normal; font-variant: normal; font-weight: bold; line-height: 17px; color: #ccccdd;">Downed:</p></td>
+			<td style="text-align: center; width: 17px; border: 1px solid white;"><img src="pages/movelists/files/state_type_icons/liedown.png" width="15" height="15"></td>
+			<td/>
+		</tr>
+		
+	</tbody>
+</table>
+</br>
+<table style = "position:relative; margin-left: auto; margin-right: auto;width:600px; border-collapse: collapse;">
+	<tbody>
+		<tr>
+			<td/>
+			<td style="text-align: right; width: 80px; border: 1px solid white;"><p style="font-family: Verdana,Geneva,sans-serif; font-size: 12px; font-style: normal; font-variant: normal; font-weight: bold; line-height: 17px; color: #ccccdd;">Consumes power:</p></td>
+			<td style="text-align: center; width: 24px; border: 1px solid white;"><img src="pages/movelists/files/state_type_icons/scouter.png" width="24" height="18"></td>
+			<td width="2px"/>
+			<td style="text-align: right; width: 80px; border: 1px solid white;"><p style="font-family: Verdana,Geneva,sans-serif; font-size: 12px; font-style: normal; font-variant: normal; font-weight: bold; line-height: 17px; color: #ccccdd;">Power level 1000:</p></td>
+			<td style="text-align: center; width: 24px; border: 1px solid white;"><img src="pages/movelists/files/state_type_icons/scouter_lvl1.png" width="24" height="18"></td>
+			<td width="2px"/>
+			<td style="text-align: right; width: 80px; border: 1px solid white;"><p style="font-family: Verdana,Geneva,sans-serif; font-size: 12px; font-style: normal; font-variant: normal; font-weight: bold; line-height: 17px; color: #ccccdd;">Power level 2000:</p></td>
+			<td style="text-align: center; width: 24px; border: 1px solid white;"><img src="pages/movelists/files/state_type_icons/scouter_lvl2.png" width="24" height="18"></td>
+			<td width="2px"/>
+			<td style="text-align: right; width: 80px; border: 1px solid white;"><p style="font-family: Verdana,Geneva,sans-serif; font-size: 12px; font-style: normal; font-variant: normal; font-weight: bold; line-height: 17px; color: #ccccdd;">Power level 3000:</p></td>
+			<td style="text-align: center; width: 24px; border: 1px solid white;"><img src="pages/movelists/files/state_type_icons/scouter_lvl3.png" width="24" height="18"></td>
+			<td/>
+		</tr>
+		
+	</tbody>
+</table>
+
+<br/>
+</br>
+<h4>Additional Basics:</h4>
+<div id="movelist_wrapper">
+    <div id="movelist_row">
+        <div id="movelist_col1">
+			<table class = "movelist_table">
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/dash1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Dash/Air Dash</p></td>
+					<td class = "movelist_power_indicator"><img src="pages/movelists/files/state_type_icons/scouter.png"></td>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3" ><img src="pages/movelists/files/buttons/ri.gif" width="29" height="29"><img src="pages/movelists/files/buttons/ri.gif" width="29" height="29"> -or-
+					<img src="pages/movelists/files/buttons/le.gif" width="29" height="29"><img src="pages/movelists/files/buttons/le.gif" width="29" height="29"> -or-
+					<img src="pages/movelists/files/buttons/up.gif" width="29" height="29"><img src="pages/movelists/files/buttons/up.gif" width="29" height="29"></td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"><img src="pages/movelists/files/state_type_icons/air.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">Holding down the direction button will force the dash to last longer. Consecutive <b>Air Dashes</b> will consume power over time.</p></td>
+				</tr>
+			</table>
+        </div>
+		<div id="movelist_col2">
+			<table class = "movelist_table">		
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/super_jump1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Super Jump</p></td>
+					<td class = "movelist_power_indicator"/>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/up.gif" width="29" height="29"> -or- 
+					<img src="pages/movelists/files/buttons/up.gif" width="29" height="29"><img src="pages/movelists/files/buttons/plus.png"><img src="pages/movelists/files/buttons/ri.gif" width="29" height="29"> -or- 
+					<img src="pages/movelists/files/buttons/up.gif" width="29" height="29"><img src="pages/movelists/files/buttons/plus.png"><img src="pages/movelists/files/buttons/le.gif" width="29" height="29"></td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/crouch.png" width="15" height="15">|<img src="pages/movelists/files/state_type_icons/chain.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">Jump from a Crouched state. Leap greater distances and perform longer aerial combos. Can be chained into from <b>Launcher</b>.</p></td>
+				</tr>
+			</table>
+		</div>
+    </div>
+	
+	<div id="movelist_row">
+        <div id="movelist_col1">
+			<table class = "movelist_table">			
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/power_up1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Power Up</p></td>
+					<td class = "movelist_power_indicator"/>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/b.gif" width="29" height="29"> <img src="pages/movelists/files/buttons/plus.png"> <img src="pages/movelists/files/buttons/y.gif" width="29" height="29"></td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">Generates power over time.</p></td>
+				</tr>
+			</table>	  
+        </div>
+		<div id="movelist_col2">
+			<table class = "movelist_table">		
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/zanzoken1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Zanzoken</p></td>
+					<td class = "movelist_power_indicator"><img src="pages/movelists/files/state_type_icons/scouter.png"></td>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/a.gif" width="29" height="29"> <img src="pages/movelists/files/buttons/plus.png"> <img src="pages/movelists/files/buttons/x.gif" width="29" height="29"></td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/dash.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">Can only be performed while Dashing and Air Dashing.</br>Used to create or close gaps as well as dodge powerful attacks.</p></td>
+				</tr>
+			</table>
+		</div>
+    </div>
+	
+	<div id="movelist_row">
+        <div id="movelist_col1">
+			<table class = "movelist_table">			
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/advance_guard1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Advance Guard</p></td>
+					<td class = "movelist_power_indicator"><img src="pages/movelists/files/state_type_icons/scouter.png"></td>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/p.gif" width="29" height="29"> <img src="pages/movelists/files/buttons/plus.png"> <img src="pages/movelists/files/buttons/p.gif" width="29" height="29"></td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/block.png" width="15" height="15">+<img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"><img src="pages/movelists/files/state_type_icons/crouch.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">Can only be used while block an attack.<br/>Knocks the opponent far away.</p></td>
+				</tr>
+			</table>	  
+        </div>
+		<div id="movelist_col2">
+			<table class = "movelist_table">		
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/recover1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Recovery Flip</p></td>
+					<td class = "movelist_power_indicator"/>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/p.gif" width="29" height="29"> <img src="pages/movelists/files/buttons/plus.png"> <img src="pages/movelists/files/buttons/p.gif" width="29" height="29"> -or- <img src="pages/movelists/files/buttons/k.gif" width="29" height="29"> <img src="pages/movelists/files/buttons/plus.png"> <img src="pages/movelists/files/buttons/k.gif" width="29" height="29"></td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/fall.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">Use to land from falls that are recoverable.</td>
+				</tr>
+			</table>
+		</div>
+    </div>
+	
+	<div id="movelist_row">
+        <div id="movelist_col1">
+			<table class = "movelist_table">			
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/launcher1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Launcher</p></td>
+					<td class = "movelist_power_indicator"/>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/p.gif" width="29" height="29"> <img src="pages/movelists/files/buttons/plus.png"> <img src="pages/movelists/files/buttons/p.gif" width="29" height="29"></td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"><img src="pages/movelists/files/state_type_icons/crouch.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">Launches the opponent airborne. Can be follow-ed up with a super jump & air-combos, or <b>Instantaneous Chains</b>.</p></td>
+				</tr>
+			</table>	  
+        </div>
+		<div id="movelist_col2">
+			<table class = "movelist_table">		
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/telechain1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Instantaneous Chain Combo</p></td>
+					<td class = "movelist_power_indicator"><img src="pages/movelists/files/state_type_icons/scouter.png"></td>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/chain_arrow.png" width="36" height="36"><img src="pages/movelists/files/buttons/a.gif" width="29" height="29"> <img src="pages/movelists/files/buttons/plus.png"> <img src="pages/movelists/files/buttons/x.gif" width="29" height="29"></td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/chain.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">Use up to 3 times, 4 times if <b>Super Saiyan</b>. <br/> Can be used after <b>Throw</b> & <b>Launcher</b>.</p></td>
+				</tr>
+			</table>
+		</div>
+    </div>
+
+<div id="movelist_row">
+        <div id="movelist_col1">
+			<table class = "movelist_table">			
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/trans1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Super Saiyan Transformation</p></td>
+					<td class = "movelist_power_indicator"><img src="pages/movelists/files/state_type_icons/scouter_lvl1.png"></td>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/b.gif" width="29" height="29"> <img src="pages/movelists/files/buttons/plus.png"> <img src="pages/movelists/files/buttons/y.gif" width="29" height="29"></td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">Increase STR+2, PWR+2, SPD+2, and unlock additional skills. Requires MaxPower and costs 1 power level and EFF-2.</p></td>
+				</tr>
+			</table>	  
+        </div>
+		<div id="movelist_col2">
+			<table class = "movelist_table">		
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/revert1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Super Saiyan Reversion</p></td>
+					<td class = "movelist_power_indicator"/>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/c.gif" width="29" height="29"> <img src="pages/movelists/files/buttons/plus.png"> <img src="pages/movelists/files/buttons/z.gif" width="29" height="29"></td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">Increase EFF+2 and gain one power level. Decrease STR-2, PWR-2, SPD-2 and lose access to Super Saiyan only skills.</p></td>
+				</tr>
+			</table>
+		</div>
+    </div>
+</div>
+</br>        
+<h4>Throws and Grabs:</h4>
+<div id="movelist_wrapper">
+	<div id="movelist_row">
+		<div id="movelist_col1">
+			<table class = "movelist_table">
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/throw1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Throw</p></td>
+					<td class = "movelist_power_indicator"/>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/a.gif" width="29" height="29"> <img src="pages/movelists/files/buttons/plus.png"> <img src="pages/movelists/files/buttons/b.gif" width="29" height="29"></td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">Can be performed in close proximity to the opponent. Chains into <b>Instantaneous Chain Combo</b> and <b>Kakusan Energy Dan Chain</b>.</p></td>
+				</tr>
+			</table>
+        </div>
+		<div id="movelist_col2">
+			<table class = "movelist_table">		
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/rskc1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Rising Sonic Kick Chain</p></td>
+					<td class = "movelist_power_indicator"/>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/chain_arrow.png" width="36" height="36"><img src="pages/movelists/files/buttons/do.gif" width="29" height="29"><img src="pages/movelists/files/buttons/dr.gif" width="29" height="29"><img src="pages/movelists/files/buttons/ri.gif" width="29" height="29"><img src="pages/movelists/files/buttons/k.gif" width="29" height="29"></td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/chain.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">Chains from <b>Buster Throw</b>.</p></td>
+				</tr>
+			</table>
+		</div>
+    </div>
+	
+    <div id="movelist_row">
+        <div id="movelist_col1">
+			<table class = "movelist_table">	
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/ohthrow1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Buster Throw</p></td>
+					<td class = "movelist_power_indicator"/>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/x.gif" width="29" height="29"> <img src="pages/movelists/files/buttons/plus.png"> <img src="pages/movelists/files/buttons/y.gif" width="29" height="29"></td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">Can be performed in close proximity to the opponent. Chains into <b>Rising Sonic Kick</b>.</p></td>
+				</tr>			
+			</table>
+        </div>
+		<div id="movelist_col2">
+			<table class = "movelist_table">		
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/tkic1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Kakusan Energy Dan Chain</p></td>
+					<td class = "movelist_power_indicator"><img src="pages/movelists/files/state_type_icons/scouter.png"></br>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/chain_arrow.png" width="36" height="36"><img src="pages/movelists/files/buttons/do.gif" width="29" height="29"><img src="pages/movelists/files/buttons/dr.gif" width="29" height="29"><img src="pages/movelists/files/buttons/ri.gif" width="29" height="29"><img src="pages/movelists/files/buttons/p.gif" width="29" height="29"></td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/chain.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">Chains from <b>Throw</b>.</p></td>
+				</tr>
+			</table>
+		</div>
+    </div>
+</div>
+	
+		
+</br>
+<h4>Specials:</h4>
+<div id="movelist_wrapper">
+	<div id="movelist_row">
+		<div id="movelist_col1">
+			<table class = "movelist_table">
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/sk1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Sonic Kick</p></td>
+					<td class = "movelist_power_indicator"/>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/do.gif" width="29" height="29"><img src="pages/movelists/files/buttons/dr.gif" width="29" height="29"><img src="pages/movelists/files/buttons/ri.gif" width="29" height="29"><img src="pages/movelists/files/buttons/p.gif" width="29" height="29"></td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/air.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">A powerful downward kick. A modified Sonic Kick can be chained from <b>Rush Assault Combo</b>.</p></td>
+				</tr>
+			</table>
+        </div>
+		<div id="movelist_col2">
+			<table class = "movelist_table">		
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/rkr1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Rapid Kick Assault</p></td>
+					<td class = "movelist_power_indicator"/>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/do.gif" width="29" height="29"><img src="pages/movelists/files/buttons/dr.gif" width="29" height="29"><img src="pages/movelists/files/buttons/ri.gif" width="29" height="29"><img src="pages/movelists/files/buttons/p.gif" width="29" height="29"></td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"><img src="pages/movelists/files/state_type_icons/air.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">A strong lunging kick, followed by a rapid kick combination.</p></td>
+				</tr>
+			</table>
+		</div>
+    </div>
+	
+	<div id="movelist_row">
+		<div id="movelist_col1">
+			<table class = "movelist_table">		
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/sb2c1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Rush Assault Combo</p></td>
+					<td class = "movelist_power_indicator"/>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/do.gif" width="29" height="29"><img src="pages/movelists/files/buttons/dr.gif" width="29" height="29"><img src="pages/movelists/files/buttons/ri.gif" width="29" height="29"><img src="pages/movelists/files/buttons/p.gif" width="29" height="29"></td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">A combo that fires after an elbow bash. The animation may vary.</p></td>
+				</tr>
+			</table>
+        </div>
+		<div id="movelist_col2">
+			<table class = "movelist_table">		
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/skc1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Burning Sonic Kick Chain</p></td>
+					<td class = "movelist_power_indicator"/>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/chain_arrow.png" width="36" height="36"><img src="pages/movelists/files/buttons/ri.gif" width="29" height="29"><img src="pages/movelists/files/buttons/dr.gif" width="29" height="29"><img src="pages/movelists/files/buttons/k.gif" width="29" height="29"></td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/chain.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">A strong finisher to the <b>Rush Assault Combo</b>. <b><u>Requires Super Saiyan</u></b>.</p></td>
+				</tr>
+			</table>
+		</div>
+    </div>
+	
+	<div id="movelist_row">
+		<div id="movelist_col1">
+			<table class = "movelist_table">		
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/ssk1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Sonic Sliding Kick</p></td>
+					<td class = "movelist_power_indicator"/>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/ri.gif" width="29" height="29"><img src="pages/movelists/files/buttons/dr.gif" width="29" height="29"><img src="pages/movelists/files/buttons/k.gif" width="29" height="29"></td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"><img src="pages/movelists/files/state_type_icons/crouch.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">A medium damage kick, that also allows Trunks to dodge some attacks.</p></td>
+				</tr>
+			</table>
+        </div>
+		<div id="movelist_col2">
+			<table class = "movelist_table">		
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/rsk1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Sonic Rising Kick</p></td>
+					<td class = "movelist_power_indicator"/>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/chain_arrow.png" width="36" height="36"><img src="pages/movelists/files/buttons/do.gif" width="29" height="29"><img src="pages/movelists/files/buttons/dr.gif" width="29" height="29"><img src="pages/movelists/files/buttons/ri.gif" width="29" height="29"><img src="pages/movelists/files/buttons/k.gif" width="29" height="29"></td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/chain.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">Chains from <b>Sonic Sliding Kick</b> and <b>Buster Throw</b>. <b><u>Requires Super Saiyan</u></b>.</p></td>
+				</tr>
+			</table>
+		</div>
+    </div>
+	
+	<div id="movelist_row">
+        <div id="movelist_col1">
+			<table class = "movelist_table">		
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/as1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Aura Smash</p></td>
+					<td class = "movelist_power_indicator"/>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/le.gif" width="29" height="29"><img src="pages/movelists/files/buttons/do.gif" width="29" height="29"><img src="pages/movelists/files/buttons/ri.gif" width="29" height="29"><img src="pages/movelists/files/buttons/p.gif" width="29" height="29"></td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">A long distance rushing elbow bash, followed by a fierce palm smash. Can be chained into <b>Instantaneous Fierce Kick</b></p></td>
+				</tr>
+			</table>
+        </div>
+		<div id="movelist_col2">
+			<table class = "movelist_table">		
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/ifk1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Instantaneous Fierce Kick</p></td>
+					<td class = "movelist_power_indicator"/>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/chain_arrow.png" width="36" height="36"><img src="pages/movelists/files/buttons/do.gif" width="29" height="29"><img src="pages/movelists/files/buttons/dr.gif" width="29" height="29"><img src="pages/movelists/files/buttons/ri.gif" width="29" height="29"><img src="pages/movelists/files/buttons/k.gif" width="29" height="29"></td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/chain.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">A fierce teleport kick. Can be chained from <b>Aura Smash</b>.</p></td>
+				</tr>
+			</table>
+		</div>
+    </div>
+	
+	<div id="movelist_row">
+        <div id="movelist_col1">
+			<table class = "movelist_table">		
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/ki1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Ki Repeater</p></td>
+					<td class = "movelist_power_indicator"><img src="pages/movelists/files/state_type_icons/scouter.png"></td>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/do.gif" width="29" height="29"><img src="pages/movelists/files/buttons/dl.gif" width="29" height="29"><img src="pages/movelists/files/buttons/le.gif" width="29" height="29"><img src="pages/movelists/files/buttons/p.gif" width="29" height="29"></td>	
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">A long-ranged but weak attack. Tapping <b>P</b> will fire continuously, consuming more energy each time.</p></td>
+				</tr>
+			</table>
+        </div>
+		<div id="movelist_col2">
+			<table class = "movelist_table">		
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/tki1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Kakusan Energy Dan</p></td>
+					<td class = "movelist_power_indicator"><img src="pages/movelists/files/state_type_icons/scouter.png"></td>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/do.gif" width="29" height="29"><img src="pages/movelists/files/buttons/dl.gif" width="29" height="29"><img src="pages/movelists/files/buttons/le.gif" width="29" height="29"><img src="pages/movelists/files/buttons/ri.gif" width="29" height="29"><img src="pages/movelists/files/buttons/p.gif" width="29" height="29"></td>	
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">A chargeable attack that fires a volley of swirling energy blasts. The charge increases the damage.</p></td>
+				</tr>
+			</table>
+		</div>
+    </div>
+	
+		<div id="movelist_row">
+        <div id="movelist_col1">
+			<table class = "movelist_table">		
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/explo1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Shining Flash</p></td>
+					<td class = "movelist_power_indicator"/>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/ri.gif" width="29" height="29"><img src="pages/movelists/files/buttons/do.gif" width="29" height="29"><img src="pages/movelists/files/buttons/le.gif" width="29" height="29"><img src="pages/movelists/files/buttons/p.gif" width="29" height="29"></td>	
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">An explosive eruption of anger that deals heavy damage to nearby enemies.</p></td>
+				</tr>
+			</table>
+        </div>
+		<div id="movelist_col2">
+			<table class = "movelist_table">		
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/gki1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Ground Wave Spark</p></td>
+					<td class = "movelist_power_indicator"><img src="pages/movelists/files/state_type_icons/scouter.png"></td>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/do.gif" width="29" height="29"><img src="pages/movelists/files/buttons/dl.gif" width="29" height="29"><img src="pages/movelists/files/buttons/le.gif" width="29" height="29"><img src="pages/movelists/files/buttons/k.gif" width="29" height="29"></td>	
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">Trunks tosses a ball of energy that forms into an explosive energy wave.</p></td>
+				</tr>
+			</table>
+		</div>
+    </div>
+</div>
+
+</br>
+<h4>Supers:</h4>
+<div id="movelist_wrapper">
+	<div id="movelist_row">
+		<div id="movelist_col1">
+			<table class = "movelist_table">
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/fb1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Finish Buster</p></td>
+					<td class = "movelist_power_indicator"><img src="pages/movelists/files/state_type_icons/scouter_lvl1.png"></td>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/do.gif" width="29" height="29"><img src="pages/movelists/files/buttons/dl.gif" width="29" height="29"><img src="pages/movelists/files/buttons/le.gif" width="29" height="29"><img src="pages/movelists/files/buttons/p.gif" width="29" height="29"><img src="pages/movelists/files/buttons/plus.png" width="23" height="23"><img src="pages/movelists/files/buttons/p.gif" width="29" height="29"></td>
+				</td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"><img src="pages/movelists/files/state_type_icons/air.png" width="15" height="15">|<img src="pages/movelists/files/state_type_icons/chain.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">Throw a very strong energy blast that can be aimed up or down! <b><u>Odd PalNos only</u></b>.</p></td>
+				</tr>
+			</table>
+        </div>
+		<div id="movelist_col2">
+			<table class = "movelist_table">		
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/mas1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Masenko</p></td>
+					<td class = "movelist_power_indicator"><img src="pages/movelists/files/state_type_icons/scouter_lvl1.png"></td>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/do.gif" width="29" height="29"><img src="pages/movelists/files/buttons/dl.gif" width="29" height="29"><img src="pages/movelists/files/buttons/le.gif" width="29" height="29"><img src="pages/movelists/files/buttons/p.gif" width="29" height="29"><img src="pages/movelists/files/buttons/plus.png" width="23" height="23"><img src="pages/movelists/files/buttons/p.gif" width="29" height="29"></td>
+				</td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"><img src="pages/movelists/files/state_type_icons/air.png" width="15" height="15">|<img src="pages/movelists/files/state_type_icons/chain.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">Throw a very strong energy blast that can be aimed up or down! <b><u>Even PalNos only</u></b></p></td>
+				</tr>
+			</table>
+		</div>
+    </div>
+	
+	<div id="movelist_row">
+		<div id="movelist_col1">
+			<table class = "movelist_table">
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/bc1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Buster Cannon</p></td>
+					<td class = "movelist_power_indicator"><img src="pages/movelists/files/state_type_icons/scouter_lvl1.png"></td>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/do.gif" width="29" height="29"><img src="pages/movelists/files/buttons/dl.gif" width="29" height="29"><img src="pages/movelists/files/buttons/le.gif" width="29" height="29"><img src="pages/movelists/files/buttons/k.gif" width="29" height="29"><img src="pages/movelists/files/buttons/plus.png" width="23" height="23"><img src="pages/movelists/files/buttons/k.gif" width="29" height="29"></td>
+				</td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"><img src="pages/movelists/files/state_type_icons/air.png" width="15" height="15">|<img src="pages/movelists/files/state_type_icons/chain.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">Launch a very powerful energy beam! <b><u>Odd PalNos only</u></b></p></td>
+				</tr>
+			</table>
+        </div>
+		<div id="movelist_col2">
+			<table class = "movelist_table">		
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/gg1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Galick Ho</p></td>
+					<td class = "movelist_power_indicator"><img src="pages/movelists/files/state_type_icons/scouter_lvl1.png"></td>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/do.gif" width="29" height="29"><img src="pages/movelists/files/buttons/dl.gif" width="29" height="29"><img src="pages/movelists/files/buttons/le.gif" width="29" height="29"><img src="pages/movelists/files/buttons/k.gif" width="29" height="29"><img src="pages/movelists/files/buttons/plus.png" width="23" height="23"><img src="pages/movelists/files/buttons/k.gif" width="29" height="29"></td>
+				</td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"><img src="pages/movelists/files/state_type_icons/air.png" width="15" height="15">|<img src="pages/movelists/files/state_type_icons/chain.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">Launch a very powerful energy beam! <b><u>Even PalNos only</u></b></p></td>
+				</tr>
+			</table>
+		</div>
+    </div>	
+	
+	<div id="movelist_row">
+		<div id="movelist_col1">
+			<table class = "movelist_table">
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/ba1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Burning Attack Combo</p></td>
+					<td class = "movelist_power_indicator"><img src="pages/movelists/files/state_type_icons/scouter_lvl2.png"></td>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/le.gif" width="29" height="29"><img src="pages/movelists/files/buttons/do.gif" width="29" height="29"><img src="pages/movelists/files/buttons/ri.gif" width="29" height="29"><img src="pages/movelists/files/buttons/p.gif" width="29" height="29"><img src="pages/movelists/files/buttons/plus.png" width="23" height="23"><img src="pages/movelists/files/buttons/p.gif" width="29" height="29"></td>
+				</td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"><img src="pages/movelists/files/state_type_icons/air.png" width="15" height="15">|<img src="pages/movelists/files/state_type_icons/chain.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">Rush into fierce combo, and finish with an intense energy blast! <b><u>Odd PalNos only</u></b>.</p></td>
+				</tr>
+			</table>
+        </div>
+		<div id="movelist_col2">
+			<table class = "movelist_table">		
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/bba1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Big Bang Attack Combo</p></td>
+					<td class = "movelist_power_indicator"><img src="pages/movelists/files/state_type_icons/scouter_lvl2.png"></td>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/le.gif" width="29" height="29"><img src="pages/movelists/files/buttons/do.gif" width="29" height="29"><img src="pages/movelists/files/buttons/ri.gif" width="29" height="29"><img src="pages/movelists/files/buttons/p.gif" width="29" height="29"><img src="pages/movelists/files/buttons/plus.png" width="23" height="23"><img src="pages/movelists/files/buttons/p.gif" width="29" height="29"></td>
+				</td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"><img src="pages/movelists/files/state_type_icons/air.png" width="15" height="15">|<img src="pages/movelists/files/state_type_icons/chain.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">Rush into fierce combo, and finish with an intense energy blast! <b><u>Even PalNos only</u></b></p></td>
+				</tr>
+			</table>
+		</div>
+    </div>
+	
+	<div id="movelist_row">
+		<div id="movelist_col1">
+			<table class = "movelist_table">
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/hd1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Heat Dome Attack</p></td>
+					<td class = "movelist_power_indicator"><img src="pages/movelists/files/state_type_icons/scouter_lvl3.png"></td>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/le.gif" width="29" height="29"><img src="pages/movelists/files/buttons/do.gif" width="29" height="29"><img src="pages/movelists/files/buttons/ri.gif" width="29" height="29"><img src="pages/movelists/files/buttons/k.gif" width="29" height="29"><img src="pages/movelists/files/buttons/plus.png" width="23" height="23"><img src="pages/movelists/files/buttons/k.gif" width="29" height="29"></td>
+				</td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">Knock the wind out of your opponent and finish them off with an immense beam of energy! <b><u>Odd PalNos only</u></b>.</p></td>
+				</tr>
+			</table>
+        </div>
+		<div id="movelist_col2">
+			<table class = "movelist_table">		
+				<tr>
+					<td class = "movelist_preview" rowspan="2"><img src="pages/movelists/files/chars/cellPerfect/preview/ff1.png" width="133" height="100"></td>
+					<td class = "movelist_name"><p class="movelist_header">Final Flash</p></td>
+					<td class = "movelist_power_indicator"><img src="pages/movelists/files/state_type_icons/scouter_lvl3.png"></td>
+				</tr> 
+				<tr>
+					<td class = "movelist_command" colspan="3"><img src="pages/movelists/files/buttons/le.gif" width="29" height="29"><img src="pages/movelists/files/buttons/do.gif" width="29" height="29"><img src="pages/movelists/files/buttons/ri.gif" width="29" height="29"><img src="pages/movelists/files/buttons/k.gif" width="29" height="29"><img src="pages/movelists/files/buttons/plus.png" width="23" height="23"><img src="pages/movelists/files/buttons/k.gif" width="29" height="29"></td>
+				</td>
+				</tr>
+				<tr>
+					<td class = "movelist_type"><img src="pages/movelists/files/state_type_icons/stand.png" width="15" height="15"></td>
+					<td class = "movelist_info" colspan="2"><p class="movelist_info_text">Knock the wind out of your opponent and finish them off with an immense beam of energy! <b><u>Even PalNos only</u></b></p></td>
+				</tr>
+			</table>
+		</div>
+    </div>
+</div>
+<br/>
+<img src="pages/movelists/files/news-border-image.png" class="divider1"><br/>
+<br/>
+<h3>Chains and Fighting Tips:</h3>
+<table class="text_block">
+	<tr>
+		<td>
+			<b>1.</b> When using the <b>Ki Repeater</b>, continue tapping any <b>P</b> button to chain more energy blasts. Each repeat will consume even more energy.</br>
+			<b>2.</b> <b>Instantaneous Chain Combo</b> (Teleport Attacks) can be used:</br>
+				--after a successful <b>Throw</b>.</br>
+				--after a successful <b>Launcher</b></br>
+			<b>3.</b> Avoid using energy consuming attacks when your power is low to avoid tiring out.</br>
+			<b>4.</b> Escape from Tired/Dizzy faster by tapping <b>P</b> and <b>K</b> buttons rapidly, if you succesfully recover, you will regain a small amount of power.</br>
+			<b>5.</b> Attacks do less damage after each successful hit in a combo. After 10 hits you can only do 20% damage per attack. Supers are not affected by this.</br>
+			<b>6.</b> Use air dash wisely, excessive use causes energy loss. When out of power you can only use a single air dash before landing.</br>
+			<b>7.</b> Use <b>Advance Guard</b> if you are caught in a corner and only able to block.</br>
+			<b>8.</b> <b>Recover</b> from certain falling states by pressing PP or KK.</br>
+			<b>9.</b> <b>Stance Shift</b> will improve or weaken Cell's base stats, primary energy/aura color, and change his moveset somewhat.</br>
+				--Hybrid Stance: A Balanced Stance with strong Saiyan Influence(Yellow). <b>Default Stats.</b>.</br>
+				--Melee Stance: A Melee focused stance with Earthling Influence(Blue). <b>STR+2, PWR-2, EFF-1, SPD+1.</b></br>
+				--Energy Stance: A Ranged focused stance with Alien Influence(Purple). <b>STR-2, PWR+2, EFF+1, SPD-1.</b></br>
+			<b>10.</b> <b>Stance Shift</b> can be used during some specials and combos to instantly chain into certain abilities in the new stance.</br>
+		</td>
+	</tr>
+</table>
+<br/>
+<img src="pages/movelists/files/news-border-image.png" class="divider1"><br/>
+<br/>
+<h3><a name="C5">Credits and Shout Outs:</a></h3>
+<table class="text_block">
+	<tr>
+		<td>
+			<b>Akira Toriyama</b> - Dragon Ball/Z/Kai/Super.</br>
+			<b>Elecbyte</b> - For MUGEN.</br>
+			<b>Bandai</b> - The Super Butouden series.</br>
+			<b>Atari/Dimps</b> - The Budokai and Xenoverse games.</br>
+			<b>Norio Wakamoto</b> - Japanese voice acting.</br>
+			<b>Dameon Clarke</b> - English voice acting.</br>
+			<b>GokuThePower</b> - The quality Perfect Cell sprites, and massive sheet!</br>
+			<b>Neocide</b> - The old days of bouncing ideas around about how to do Cell, Stances!</br>
+			<b>Chrono_Strife</b> - Code, most Visual FX, most Sound/Voice Rips.</br>
+			<b>VirtuallTek</b> - For Fighter Factory.</br>
+			<b>Cacuke</b> - The particle aura and base code for it.</br>
+			<b>ZGT/ZGTKai Team</b> - Inspiration and support.</br>
+			<b>Adam @ www.silver-dawn.net</b> - Buttons for the command list.</br>
+			<b>Drifter85m</b> - Scouter fanart used for the scouter sprite(s) in this ReadMe.</br></b>
+			</br>
+			Anyone else that I have missed.</br> E-mail or message me on Facebook if I forgot you.</br>
+		</td>
+	</tr>
+</table>
+<br/>
+<img src="pages/movelists/files/news-border-image.png" class="divider1"><br/>
+</div>

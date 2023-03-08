@@ -1,0 +1,1074 @@
+;Perfect Cell's CMD
+;-| Super Motions |--------------------------------------------------------
+[Command]
+name = "SuperProj1"
+command = ~D, DB, B, x+y
+time = 20
+[Command]
+name = "SuperProj2"
+command = ~D, DB, B, y+z
+time = 20
+[Command]
+name = "SuperProj3"
+command = ~D, DB, B, x+z
+time = 20
+[Command]
+name = "SuperProj1b"
+command = ~D, DB, x+y
+time = 20
+[Command]
+name = "SuperProj2b"
+command = ~D, DB, y+z
+time = 20
+[Command]
+name = "SuperProj3b"
+command = ~D, DB, x+z
+time = 20
+
+[Command]
+name = "Beam1"
+command = ~D, DB, B, a+b
+time = 20
+[Command]
+name = "Beam2"
+command = ~D, DB, B, b+c
+time = 20
+[Command]
+name = "Beam3"
+command = ~D, DB, B, a+c
+time = 20
+[Command]
+name = "Beam1b"
+command = ~D, DB, a+b
+time = 20
+[Command]
+name = "Beam2b"
+command = ~D, DB, b+c
+time = 20
+[Command]
+name = "Beam3b"
+command = ~D, DB, a+c
+time = 20
+
+[Command]
+name = "HDAttack1"
+command = ~B, D, F, a+c
+time = 20
+[Command]
+name = "HDAttack2"
+command = ~B, D, F, b+c
+time = 20
+[Command]
+name = "HDAttack3"
+command = ~B, D, F, a+c
+time = 20
+[Command]
+name = "HDAttack1b"
+command = ~DB, D, DF, a+b
+time = 20
+[Command]
+name = "HDAttack2b"
+command = ~DB, D, DF, b+c
+time = 20
+[Command]
+name = "HDAttack3b"
+command = ~DB, D, DF, a+c
+time = 20
+
+[Command]
+name = "WorldCutter1"
+command = ~B, D, F, x+y
+time = 30
+[Command]
+name = "WorldCutter2"
+command = ~B, D, F, y+z
+time = 30
+[Command]
+name = "WorldCutter3"
+command = ~B, D, F, x+z
+time = 30
+[Command]
+name = "WorldCutter1b"
+command = ~DB, D, DF, x+y
+time = 30
+[Command]
+name = "WorldCutter2b"
+command = ~DB, D, DF, y+z
+time = 30
+[Command]
+name = "WorldCutter3b"
+command = ~DB, D, DF, x+z
+time = 30
+
+[Command]
+name = "DeathBeam1"
+command = ~D, DB, B, F, x+y
+time = 30
+[Command]
+name = "DeathBeam2"
+command = ~D, DB, B, F, y+z
+time = 30
+[Command]
+name = "DeathBeam3"
+command = ~D, DB, B, F, x+z
+time = 30
+[Command]
+name = "DeathBeam1b"
+command = ~D, B, F, x+y
+time = 30
+[Command]
+name = "DeathBeam2b"
+command = ~D, B, F, y+z
+time = 30
+[Command]
+name = "DeathBeam3b"
+command = ~D, B, F, x+z
+time = 30
+
+;-| Half-Circle Motions |--------------------------------------------------
+[Command]
+name = "HCF_a"
+command = ~B, D, F, a
+time = 20
+[Command]
+name = "HCF_b"
+command = ~B, D, F, b
+time = 20
+[Command]
+name = "HCF_c"
+command = ~B, D, F, c
+time = 20
+[Command]
+name = "HCF_x"
+command = ~B, D, F, x
+time = 20
+[Command]
+name = "HCF_y"
+command = ~B, D, F, y
+time = 20
+[Command]
+name = "HCF_z"
+command = ~B, D, F, z
+time = 20
+
+[Command]
+name = "HCB_a"
+command = ~F, D, B, a
+time = 20
+[Command]
+name = "HCB_b"
+command = ~F, D, B, b
+time = 20
+[Command]
+name = "HCB_c"
+command = ~F, D, B, c
+time = 20
+[Command]
+name = "HCB_x"
+command = ~F, D, B, x
+time = 20
+[Command]
+name = "HCB_y"
+command = ~F, D, B, y
+time = 20
+[Command]
+name = "HCB_z"
+command = ~F, D, B, z
+time = 20
+;-| Quarter-Circle Motions |-----------------------------------------------
+[Command]
+name = "QCF_a"
+command = ~D, DF, F, a
+time = 20
+[Command]
+name = "QCF_b"
+command = ~D, DF, F, b
+time = 20
+[Command]
+name = "QCF_c"
+command = ~D, DF, F, c
+time = 20
+
+[Command]
+name = "QCF_x"
+command = ~D, DF, F, x
+time = 20
+[Command]
+name = "QCF_y"
+command = ~D, DF, F, y
+time = 20
+[Command]
+name = "QCF_z"
+command = ~D, DF, F, z
+time = 20
+
+[Command]
+name = "QCB_a"
+command = ~D, DB, B, a
+time = 20
+[Command]
+name = "QCB_b"
+command = ~D, DB, B, b
+time = 20
+[Command]
+name = "QCB_c"
+command = ~D, DB, B, c
+time = 20
+
+[Command]
+name = "QCB_x"
+command = ~D, DB, B, x
+time = 20
+[Command]
+name = "QCB_y"
+command = ~D, DB, B, y
+time = 20
+[Command]
+name = "QCB_z"
+command = ~D, DB, B, z
+time = 20
+
+;-| Special Motions |------------------------------------------------------
+;Solar Flare
+[Command]
+name = "QCBQCF_a"
+command = ~D, DB, B, D, DF, F, a
+time = 30
+[Command]
+name = "QCBQCF_b"
+command = ~D, DB, B, D, DF, F, b
+time = 30
+[Command]
+name = "QCBQCF_c"
+command = ~D, DB, B, D, DF, F, c
+time = 30
+
+[Command]
+name = "FBF_a"
+command = F, B, F, a
+time = 20
+[Command]
+name = "FBF_b"
+command = F, B, F, b
+time = 20
+[Command]
+name = "FBF_c"
+command = F, B, F, c
+time = 20
+
+[Command]
+name = "QCBF_a"
+command = ~D, DB, B, F, a
+time = 20
+[Command]
+name = "QCBF_b"
+command = ~D, DB, B, F, b
+time = 20
+[Command]
+name = "QCBF_c"
+command = ~D, DB, B, F, c
+time = 20
+
+[Command]
+name = "QCBF_x"
+command = ~D, DB, B, F, x
+time = 20
+[Command]
+name = "QCBF_y"
+command = ~D, DB, B, F, y
+time = 20
+[Command]
+name = "QCBF_z"
+command = ~D, DB, B, F, z
+time = 20
+
+;-| F,DF,D |-----------------------------------------------------------
+[Command]
+name = "FD_a"
+command = ~F, DF, a
+time = 10
+[Command]
+name = "FD_b"
+command = ~F, DF, b
+time = 10
+[Command]
+name = "FD_c"
+command = ~F, DF, c
+time = 10
+
+[Command]
+name = "FD_x"
+command = ~F, DF, x
+time = 10
+[Command]
+name = "FD_y"
+command = ~F, DF, y
+time = 10
+[Command]
+name = "FD_z"
+command = ~F, DF, z
+time = 10
+;-| Double Tap |-----------------------------------------------------------
+[Command]
+name = "FF"     ;Required (do not remove)
+command = F, F
+time = 10
+
+[Command]
+name = "BB"     ;Required (do not remove)
+command = B, B
+time = 10
+
+[Command]
+name = "UU" 
+command = U, U
+time = 10
+
+[Command]
+name = "DD" 
+command = D, D
+time = 10
+
+;-| 2/3 Button Combination |-----------------------------------------------
+[Command]
+name = "recovery"
+command = a+b
+time = 1
+[Command]
+name = "bc"
+command = b+c
+time = 1
+[Command]
+name = "ac"
+command = a+c
+time = 1
+
+[Command]
+name = "xy"
+command = x+y
+time = 1
+[Command]
+name = "yz"
+command = y+z
+time = 1
+[Command]
+name = "xz"
+command = x+z
+time = 1
+
+[Command]
+name = "fly"
+command = y+b
+time = 1
+
+[Command]
+name = "PPP"
+command = x+y+z
+time = 1
+[Command]
+name = "KKK"
+command = a+b+c
+time = 1
+
+;-| Dir + Button |---------------------------------------------------------
+[Command]
+name = "down_a"
+command = /$D,a
+time = 1
+[Command]
+name = "down_b"
+command = /$D,b
+time = 1
+[Command]
+name = "down_c"
+command = /$D,c
+time = 1
+
+;-| Single Button |---------------------------------------------------------
+[Command]
+name = "a"
+command = a
+time = 1
+[Command]
+name = "b"
+command = b
+time = 1
+[Command]
+name = "c"
+command = c
+time = 1
+
+[Command]
+name = "x"
+command = x
+time = 1
+[Command]
+name = "y"
+command = y
+time = 1
+[Command]
+name = "z"
+command = z
+time = 1
+
+[Command]
+name = "s"
+command = s
+time = 1
+
+;-| Hold Dir |--------------------------------------------------------------
+[Command]
+name = "holdfwd";Required (do not remove)
+command = /$F
+time = 1
+[Command]
+name = "holdback";Required (do not remove)
+command = /$B
+time = 1
+[Command]
+name = "holdup" ;Required (do not remove)
+command = /$U
+time = 1
+[Command]
+name = "holddown";Required (do not remove)
+command = /$D
+time = 1
+;-| Hold Button |--------------------------------------------------------------
+[Command]
+name = "hold_yb"
+command = /y+b
+time = 1
+[Command]
+name = "hold_xa"
+command = /x+a
+time = 1
+
+[Command]
+name = "hold_a"
+command = /a
+time = 1
+[Command]
+name = "hold_b"
+command = /b
+time = 1
+[Command]
+name = "hold_c"
+command = /c
+time = 1
+
+[Command]
+name = "hold_x"
+command = /x
+time = 1
+[Command]
+name = "hold_y"
+command = /y
+time = 1
+[Command]
+name = "hold_z"
+command = /z
+time = 1
+
+[Command]
+name = "hold_s"
+command = /s
+time = 1
+
+;---------------------------------------------------------------------------
+; 2. State entry
+; --------------
+; This is where you define what commands bring you to what states.
+;
+; Each state entry block looks like:
+;   [State -1, Label]           ;Change Label to any name you want to use to
+;                               ;identify the state with.
+;   type = ChangeState          ;Don't change this
+;   value = new_state_number
+;   trigger1 = command = command_name
+;   . . .  (any additional triggers)
+;
+; - new_state_number is the number of the state to change to
+; - command_name is the name of the command (from the section above)
+; - Useful triggers to know:
+;   - statetype
+;       S, C or A : current state-type of player (stand, crouch, air)
+;   - ctrl
+;       0 or 1 : 1 if player has control. Unless "interrupting" another
+;                move, you'll want ctrl = 1
+;   - stateno
+;       number of state player is in - useful for "move interrupts"
+;   - movecontact
+;       0 or 1 : 1 if player's last attack touched the opponent
+;                useful for "move interrupts"
+;
+; Note: The order of state entry is important.
+;   State entry with a certain command must come before another state
+;   entry with a command that is the subset of the first.  
+;   For example, command "fwd_a" must be listed before "a", and
+;   "fwd_ab" should come before both of the others.
+;
+; For reference on triggers, see CNS documentation.
+;
+; Just for your information (skip if you're not interested):
+; This part is an extension of the CNS. "State -1" is a special state
+; that is executed once every game-tick, regardless of what other state
+; you are in.
+
+
+; Don't remove the following line. It's required by the CMD standard.
+[Statedef -1]
+;===========================================================================
+;Hyper Attacks
+;---------------------------------------------------------------------------
+;World Cutter Death Beam {Lv2} [Stance:Range/Energy/Alien]
+[State -1, World Cutter Death Beam]
+type = ChangeState
+value = 2300
+triggerall = var(2)=2
+triggerall = (command = "WorldCutter1" || command = "WorldCutter2" || command = "WorldCutter3" || command = "WorldCutter1b" || command = "WorldCutter2b" || command = "WorldCutter3b") && power >= 2000
+trigger1 = (statetype = S) && ctrl
+;---------------------------------------------------------------------------
+;DeathBeam Hyper {Lv1} [Stance:Range/Energy/Alien]
+[State -1, DeathBeam.Hyper]
+type = ChangeState
+value = 2020
+triggerall = var(2)=2
+triggerall = (command = "DeathBeam1"||command = "DeathBeam2"||command = "DeathBeam3"||command = "DeathBeam1b"||command = "DeathBeam2b"||command = "DeathBeam3b") && power >= 1000
+trigger1 = (statetype = S||statetype = A||statetype = C) && ctrl
+
+;Chain DeathBeam Hyper [Stance:Range/Energy/Alien]
+[State -1, DeathBeam.Hyper.Chain]
+type = ChangeState
+value = 2025
+triggerall = var(2)=2
+triggerall = (command = "DeathBeam1"||command = "DeathBeam2"||command = "DeathBeam3"||command = "DeathBeam1b"||command = "DeathBeam2b"||command = "DeathBeam3b") && power >= 1000
+trigger1 = (stateno = [200, 299]) && (movecontact)
+trigger2 = (stateno = [400, 499]) && (movecontact)
+trigger3 = (stateno = [600, 699]) && (movecontact)
+;---------------------------------------------------------------------------
+;Special Beam Cannon Hyper {Lv1} [Stance:Range/Energy/Alien]
+[State -1, KHH.Hyper]
+type = ChangeState
+value = 12000
+triggerall = var(2)=2
+triggerall = (command = "Beam1"||command = "Beam2"||command = "Beam3"||command = "Beam1b"||command = "Beam2b"||command = "Beam3b") && power >= 1000
+trigger1 = (statetype = S||statetype = A||statetype = C) && ctrl
+
+;Chain Special Beam Cannon Hyper {Lv1} [Stance:Range/Energy/Alien]
+[State -1, KHH.Hyper.Chain]
+type = ChangeState
+value = 12005
+triggerall = var(2)=2
+triggerall = (command = "Beam1"||command = "Beam2"||command = "Beam3"||command = "Beam1b"||command = "Beam2b"||command = "Beam3b") && power >= 1000
+trigger1 = (stateno = [200, 299]) && (movecontact)
+trigger2 = (stateno = [400, 499]) && (movecontact)
+trigger3 = (stateno = [600, 699]) && (movecontact)
+;---------------------------------------------------------------------------
+;KamehameHa Hyper [Stance:Balance/Hybrid/Saiyan]
+[State -1, KHH.Hyper]
+type = ChangeState
+value = 2000
+triggerall = var(2)=[0,1]
+triggerall = (command = "Beam1"||command = "Beam2"||command = "Beam3"||command = "Beam1b"||command = "Beam2b"||command = "Beam3b") && power >= 1000
+trigger1 = (statetype = S||statetype = A||statetype = C) && ctrl
+
+;Chain KamehameHa Hyper [Stance:Balance/Hybrid/Saiyan]
+[State -1, KHH.Hyper.Chain]
+type = ChangeState
+value = 2005
+triggerall = var(2)=[0,1]
+triggerall = (command = "Beam1"||command = "Beam2"||command = "Beam3"||command = "Beam1b"||command = "Beam2b"||command = "Beam3b") && power >= 1000
+trigger1 = (stateno = [200, 299]) && (movecontact)
+trigger2 = (stateno = [400, 499]) && (movecontact)
+trigger3 = (stateno = [600, 699]) && (movecontact)
+;===========================================================================
+;-=Special Attacks/Special Abilities/Throws=-
+;---------------------------------------------------------------------------
+; Basic Pursuit
+[State -1, Basic Pursuit]
+type = null;ChangeState
+value = 3400
+triggerall = (command = "x" && command = "y" && command = "z") && var(23)<3
+trigger1 = ctrl && (statetype = S||statetype = C||statetype = A)
+trigger2 = (stateno = [200,799]) && time<=1
+trigger3 = (stateno = [200,799]) && movecontact
+trigger4 = (stateno = 1352||stateno = 1402||stateno = 1407) && animelemtime(2)>=0 && (movecontact)
+trigger5 = (stateno = 810) && animelemtime(3) >= 8
+trigger6 = (stateno = [3420,3439]) && movehit
+;---------------------------------------------------------------------------
+;Super Jump
+[State -1, SuperJump]
+type = ChangeState
+value = 41
+triggerall = pos y = 0
+trigger1 = (command = "KKK") && statetype = S && ctrl = 1
+trigger2 = (command = "holdup" || command = "KKK") && statetype = C && ctrl = 1
+trigger3 = (command = "holdup" || command = "KKK") && stateno = 350 && movehit
+;---------------------------------------------------------------------------
+; Run_Fwd
+[State -1, RunFwd]
+type = ChangeState
+value = 100
+trigger1 = (command = "FF") && statetype = S && ctrl && (stateno != 100 || stateno != 102)
+; Air Run_Fwd
+[State -1, AirRunFwd]
+type = ChangeState
+value = 102
+trigger1 = (command = "FF") && statetype = A && ctrl && (stateno != 100 || stateno != 102)
+
+; Run_Back
+[State -1, RunBack]
+type = ChangeState
+value = 105
+trigger1 = command = "BB" && statetype = S && ctrl
+; Air Run_Back
+[State -1, AirRunBack]
+type = ChangeState
+value = 107
+trigger1 = command = "BB" && statetype = A && ctrl && stateno != 105
+
+; Air Run_Up
+[State -1, AirUp]
+type = ChangeState
+value = 109
+triggerall = var(4) = 0
+trigger1 = command = "UU" && statetype = A && ctrl
+trigger2 = command = "UU" && (stateno = [600,650]) && time > 25
+;---------------------------------------------------------------------------
+; Zanzoken Forward
+[State -1, Zanzoken.F]
+type = ChangeState
+value = 3200
+triggerall = (command = "a"  && command = "x") && (prevstateno != [3200,3221]) && (stateno = [100,103])
+trigger1 = (statetype = S || statetype = A) && ctrl
+
+; Zanzoken Backward
+[State -1, Zanzoken.B]
+type = ChangeState
+value = 3210
+triggerall = (command = "a"  && command = "x") && (prevstateno != [3200,3221]) && (stateno = [105,108])
+trigger1 = (statetype = S || statetype = A) && ctrl
+
+; Zanzoken Upward
+[State -1, Zanzoken.U]
+type = ChangeState
+value = 3220
+triggerall = (command = "a"  && command = "x") && (prevstateno != [3200,3221]) &&  (stateno = [109,110])
+trigger1 = (statetype = S || statetype = A) && ctrl
+;---------------------------------------------------------------------------
+; Shoulder Throw
+[State -1, Throw]
+type = ChangeState
+value = 800
+triggerall = (command = "x" && command = "y") && statetype = S && ctrl && stateno != 100
+trigger1 = command = "holdfwd" && p2bodydist X < 7 && (p2statetype = S || p2statetype = C) && p2movetype != H
+trigger2 = command = "holdback" && p2bodydist X < 8 && (p2statetype = S || p2statetype = C) && p2movetype != H
+;---------------------------------------------------------------------------
+; Advance Guard
+[State -1, Advance Guard]
+type = ChangeState
+value = 3000
+triggerall = ((command = "x" && command = "y") || (command = "x" && command = "z") || (command = "z" && command = "y")) && command != "holddown"
+trigger1 = stateno = [150, 156]
+;trigger1 = statetype = S && ctrl
+;---------------------------------------------------------------------------
+; Launcher
+[State -1, Launcher]
+type = ChangeState
+value = 350
+triggerall = ((command = "x" && command = "y") || (command = "y" && command = "z")) && command != "holddown"
+trigger1 = (statetype = S||statetype = C) && ctrl
+trigger2 = stateno = 210 && movecontact
+trigger3 = stateno = 240 && movecontact
+;---------------------------------------------------------------------------
+; Basic Ki Attack
+[State -1, BasicKiAttack]
+type = ChangeState
+value = 1010
+triggerall = (command = "QCB_x"||command = "QCB_y"||command = "QCB_z")
+trigger1 = statetype = S && ctrl
+trigger2 = (stateno = [200, 260]) && (movecontact)
+;---------------------------------------------------------------------------
+; Solar Flare (Taiyoken)
+[State -1, SolarFlare]
+type = ChangeState
+value = 1600
+triggerall = (command = "QCBQCF_a" || command = "QCBQCF_b" || command = "QCBQCF_c") && !numhelper(70410)
+trigger1 = (statetype = S) && ctrl
+;---------------------------------------------------------------------------
+; Destructo Disc/Kienzan Special
+[State -1, DDisc.Kienzan]
+type = ChangeState
+value = 1050
+triggerall = var(2)=1 ;Stance = Brawler/Melee/Human
+triggerall = (command = "QCB_a"||command = "QCB_b"||command = "QCB_c")
+trigger1 = statetype = S && ctrl
+trigger2 = (stateno = [200, 260]) && (movecontact)
+
+; Destructo Disc/Kienzan Special Chain
+[State -1, Destructo.Disc.Chain]
+type = ChangeState
+value = 1050
+;I dont want to confuse the player with what direction Cell is technically or visually facing during the throw. So QCF & QCB.
+triggerall = var(2)=1 ;Stance = Brawler/Melee/Human
+triggerall = (command = "QCB_x")||(command = "QCB_y")||(command = "QCB_z")||(command = "QCF_x")||(command = "QCF_y")||(command = "QCF_z")
+trigger1 = (stateno = 810) && (time = [15,35])
+;---------------------------------------------------------------------------
+; Ground Slider/Sliding Double Kick
+[State -1, Ground Slider.W/M/S]
+type = ChangeState
+value = 1200
+triggerall = ((statetype = S || statetype = C) && ctrl) || ((stateno = [200,260]) && movecontact)
+trigger1 = (command = "FBF_a")
+trigger1 = var(20):=0||1
+trigger2 = (command = "FBF_b")
+trigger2 = var(20):=1||1
+trigger3 = (command = "FBF_c")
+trigger3 = var(20):=2||1
+;---------------------------------------------------------------------------
+; Spinning Kick
+[State -1, Spinning Kick.W/M/S]
+type = ChangeState
+value = 1230
+triggerall = (stateno = 1200 && movecontact && command = "holdback") && var(2)!=1
+trigger1 = (command = "a")
+trigger1 = var(20):=0||1
+trigger2 = (command = "b")
+trigger2 = var(20):=1||1
+trigger3 = (command = "c")
+trigger3 = var(20):=2||1
+;---------------------------------------------------------------------------
+; Sliding Double Kick Chain (from Ground Slider), Autocombo from Brawler Stance
+[State -1, Sliding Double Kick Chain]
+type = ChangeState
+value = 1240
+triggerall = (stateno = 1200 && movecontact && command = "holdback") && var(2)=1
+trigger1 = (command = "a")
+trigger1 = var(20):=0||1
+trigger2 = (command = "b")
+trigger2 = var(20):=1||1
+trigger3 = (command = "c")
+trigger3 = var(20):=2||1
+;---------------------------------------------------------------------------
+; Ascending Knee
+[State -1, Ascending Knee.W/M/S]
+type = ChangeState
+value = 1300
+triggerall = ((statetype = S || statetype = C) && ctrl) || ((stateno = [200,260]) && movecontact)
+trigger1 = (command = "FD_a")
+trigger1 = var(20):=0||1
+trigger2 = (command = "FD_b")
+trigger2 = var(20):=1||1
+trigger3 = (command = "FD_c")
+trigger3 = var(20):=2||1
+;---------------------------------------------------------------------------
+; Descending Drop Kick
+[State -1, Descending Drop Kick]
+type = ChangeState
+value = 1310
+triggerall = (stateno = 1300 && movecontact && command = "holddown")
+trigger1 = (command = "a")
+trigger1 = var(20):=0||1
+trigger2 = (command = "b")
+trigger2 = var(20):=1||1
+trigger3 = (command = "c")
+trigger3 = var(20):=2||1
+;===========================================================================
+; Chain Attacks
+;---------------------------------------------------------------------------
+; Standard Tele-Attack Chain 1
+[State -1, TKick.Chain]
+type = ChangeState
+value = 3300
+triggerall = (command = "a" && command = "x") && (var(23) = 0) && var(2)=[0,1]
+trigger1 = (stateno = 260) && movehit && time = [1,28]
+trigger2 = (stateno = 810) && animelemtime(3) >= 8
+
+; Standard Tele-Attack Chain 2
+[State -1, TKick2.Chain]
+type = ChangeState
+value = 3310
+triggerall = (command = "a" && command = "x") && (var(23) = 1) && var(2)=[0,1]
+trigger1 = (stateno = 3301) && movehit && time = [1,28]
+
+; Standard Tele-Attack Chain 3
+[State -1, TKickUp.Chain]
+type = ChangeState
+value = 3320
+triggerall = (command = "a" && command = "x") && (var(23) = 2) && var(2)=[0,1]
+trigger1 = (stateno = 3311) && movehit && time = [1,28]
+
+; Standard Tele-Attack Chain Final [Melee Stance]
+[State -1, TElbow.Chain]
+type = ChangeState
+value = 3330
+triggerall = (command = "a" && command = "x") && (var(23) = 3) && var(2)=1
+trigger1 = (stateno = 3321) && movehit && time = [1,28]
+
+; Single Tele-Attack Chain [Ranged Stance]
+[State -1, TElbow.Chain]
+type = ChangeState
+value = 3335
+triggerall = (command = "a" && command = "x") && (var(23) = 3) && var(2)=2
+trigger1 = (stateno = 265) && movehit && time = [1,28]
+
+; Sonic Kick Chain (From Rush Combo Finisher)
+;[State -1, SonicKick.Chain]
+;type = VarSet
+;triggerall = (command = "FD_a" || command = "FD_b" || command = "FD_c") && var(15) = 0 && var(1)
+;trigger1 = (stateno = 1402) && movehit && time = [1,20]
+;trigger2 = (stateno = 1407) && movehit && time = [1,20]
+;v=15
+;value = 1
+;ignorehitpause = 1
+;pausemovetime = 65535
+; Flying Zanzoken Kick (From Aura Smash)
+;[State -1, FZK.Chain]
+;type = VarSet
+;triggerall = (command = "QCF_a" || command = "QCF_b" || command = "QCF_c") && var(15) = 0
+;trigger1 = (stateno = 1452) && movehit && time = [1,20]
+;v=15
+;value = 1
+;ignorehitpause = 1
+;pausemovetime = 65535
+
+; Kakusan Energy Dan Chain (from Throw)
+;[State -1, KakusanEnergyDan.Chain]
+;type = ChangeState
+;value = 1005
+;triggerall = (command = "QCB_x"||command = "QCB_y"||command = "QCB_z"||command = "QCF_x"||command = "QCF_y"||command = "QCF_z")
+;trigger1 = (stateno = 810) && animelemtime(3) >= 8 && !AILevel
+
+; Rising Sonic Kick Strong
+;[State -1, RisingSonicKick]
+;type = ChangeState
+;value = 1230
+;triggerall = (command = "QCF_a"||command = "QCF_b"||command = "QCF_c") && var(1)
+;trigger1 = (stateno = [1200,1220]) && animelemtime(3)>=0 && !AILevel
+;trigger2 = stateno = 901 && animelemtime(5) >= 8 && !AILevel
+;===========================================================================
+; Power Up/Transform
+;---------------------------------------------------------------------------
+;Super Saiyan Transformation
+;[State -1, SSjTrans]
+;type = ChangeState
+;value = 4000
+;triggerall = Var(1) = 0
+;triggerall = (command = "b" && command = "y") && command != "holddown" && power >= 3000
+;trigger1 = statetype = S && ctrl
+
+; Reverse-Transformation 
+;[State -1, Revert]
+;type = ChangeState
+;value = 4001
+;triggerall = var(1) > 0 && !AILevel; && stateno != [190,192]
+;trigger1 = command = "c" && command = "z" && statetype = S && ctrl           ;Power Down Command
+;trigger2 = stateno = 5150 && !alive                                          ;Powerdown when KO'd
+;trigger1 = stateno = 5110 && alive = 1 && power <= 0
+;trigger2 = power <= 0 && (stateno != [1800,2299]) && (stateno != [42,59]) && movetype != H
+;---------------------------------------------------------------------------
+;Charge Up/Power Up
+[State -1, ChargePower]
+type = ChangeState
+value = 3100
+triggerall = power < 3000 && (command != "holdfwd" && command != "holdback") && !(AILevel)
+trigger1 = command = "hold_b" && command = "hold_y" && statetype = S && ctrl
+;Charge Up/Power Up AI
+[State -1, AI.ChargePower]
+type = ChangeState
+value = 3100
+triggerall = power < 3000 && (command != "holdfwd" && command != "holdback") && (AILevel) && p2bodydist x > 150 && enemy, numproj=0
+trigger1 = command = "hold_b" && command = "hold_y" && statetype = S && ctrl && random < 250
+;---------------------------------------------------------------------------
+;Stance Change
+[State -1, StanceChange]
+type = ChangeState
+value = 4050
+triggerall = (stateno=[0,29]) && !(AILevel)
+trigger1 = command = "hold_c" && command = "hold_z" && ctrl
+
+;Stance Change
+[State -1, StanceChange]
+type = Null
+triggerall = command = "hold_c" && command = "hold_z" && ctrl && !var(42) && !(AILevel) && stateno!=4050
+trigger1 = (command != "holdfwd" && command != "holdback") || command = "holdfwd"
+trigger1 = cond(var(2)=2,var(2):=0,var(2):=var(2)+1)||var(42):=12
+trigger2 = command = "holdback"
+trigger2 = cond(var(2)=0,var(2):=2,var(2):=var(2)-1)||var(42):=12
+
+;Stance Change (Destructo Disc/Kienzan Special) Brawler->Energy
+[State -1, StanceChange-Kienzan]
+type = Null
+triggerall = command = "hold_c" && command = "hold_z" && !var(42) && !(AILevel) && var(2)!=2
+trigger1 = stateno=1050 || (stateno=1051&&animelemtime(2)<0)
+trigger1 = var(2):=2||var(42):=12
+;---------------------------------------------------------------------------
+;===========================================================================
+;-=Basic Attacks=-
+;---------------------------------------------------------------------------
+;---------------------------------------------------------------------------
+; Elbow
+[State -1, Elbow]
+type = null;ChangeState
+value = 205
+triggerall = command = "x" && p2bodydist X <= 5 && command != "holddown"
+trigger1 = statetype = S && ctrl
+;---------------------------------------------------------------------------
+; Stand Light Punch
+[State -1, Stand Light Punch]
+type = ChangeState
+value = 200
+triggerall = command = "x" && command != "holddown"
+trigger1 = statetype = S && ctrl
+trigger2 = stateno = 205 && movecontact
+trigger3 = stateno = 400 && movecontact
+trigger4 = stateno = 200 && animelem = 3
+;---------------------------------------------------------------------------
+; Stand Medium Punch
+[State -1, Stand Medium Punch]
+type = ChangeState
+value = 210
+triggerall = command = "y" && command != "holddown"
+trigger1 = statetype = S && ctrl
+trigger2 = stateno = 200 && movecontact
+trigger3 = stateno = 230 && movecontact
+trigger4 = stateno = 205 && movecontact
+trigger5 = stateno = 235 && movecontact
+;---------------------------------------------------------------------------
+; Stand Strong Punch
+[State -1, Stand Strong Punch]
+type = ChangeState
+value = 220
+triggerall = command = "z" && command != "holddown"
+trigger1 = statetype = S && ctrl
+trigger2 = stateno = 210 && movecontact
+trigger3 = stateno = 240 && movecontact
+;---------------------------------------------------------------------------
+; Stand Light Kick (or Light Knee)
+[State -1, Stand Light Kick]
+type = ChangeState
+value = cond(var(2)=2,231,230)
+triggerall = command = "a" && command != "holddown"
+trigger1 = statetype = S && ctrl
+trigger2 = stateno = 200 && movecontact
+trigger3 = stateno = 400 && movecontact
+;---------------------------------------------------------------------------
+; Standing Medium Kick
+[State -1, Standing Medium Kick]
+type = ChangeState
+value = 240
+triggerall = command = "b" && command != "holddown"
+trigger1 = statetype = S && ctrl
+trigger2 = stateno = 210 && movecontact
+trigger3 = stateno = 230 && movecontact
+trigger4 = stateno = 410 && movecontact
+;---------------------------------------------------------------------------
+; Standing Strong Kick
+[State -1, Standing Strong Kick]
+type = ChangeState
+value = 250
+triggerall = command = "c" && command != "holddown"
+trigger1 = statetype = S && ctrl
+trigger2 = stateno = 220 && movecontact
+trigger3 = stateno = 240 && movecontact
+;---------------------------------------------------------------------------
+; Taunt
+[State -1, Taunt]
+type = ChangeState
+value = 195;ifelse(stateno=9999,199,9999)
+triggerall = command = "s"
+trigger1 = statetype != A && ctrl || stateno= 9999
+;---------------------------------------------------------------------------
+; Crouching Light Punch
+[State -1, Crouching Light Punch]
+type = ChangeState
+value = 400
+triggerall = (command = "x") && command = "holddown"
+trigger1 = statetype = C && ctrl
+
+; Crouching Medium Punch
+[State -1, Crouching Medium Punch]
+type = ChangeState
+value = 410
+triggerall = (command = "y") && command = "holddown"
+trigger1 = statetype = C && ctrl
+trigger2 = (stateno = 400||stateno = 430) && movecontact
+
+; Crouching Medium Punch
+[State -1, Crouching Medium Punch]
+type = ChangeState
+value = 420
+triggerall = (command = "z") && command = "holddown"
+trigger1 = statetype = C && ctrl
+trigger2 = (stateno = 410||stateno = 440) && movecontact
+;---------------------------------------------------------------------------
+; Crouching Light Kick
+[State -1, Crouching Light Kick]
+type = ChangeState
+value = 430
+triggerall = (command = "a") && command = "holddown"
+trigger1 = statetype = C && ctrl
+trigger2 = stateno = 400 && movecontact
+
+; Crouching Medium Kick
+[State -1, Crouching Medium Kick]
+type = ChangeState
+value = 440
+triggerall = (command = "b") && command = "holddown"
+trigger1 = statetype = C && ctrl
+trigger2 = (stateno = 410||stateno = 430) && movecontact
+
+; Crouching Strong Kick
+[State -1, Crouching Strong Kick]
+type = ChangeState
+value = 450
+triggerall = (command = "c") && command = "holddown"
+trigger1 = statetype = C && ctrl
+trigger2 = (stateno = 420||stateno = 440) && movecontact
+;---------------------------------------------------------------------------
+; Jump Light Punch
+[State -1, Jump.LPunch]
+type = ChangeState
+value = 600
+triggerall = (command = "x")
+trigger1 = statetype = A && ctrl
+
+; Jump Medium Punch
+[State -1, Jump.MPunch]
+type = ChangeState
+value = 610
+triggerall = (command = "y")
+trigger1 = statetype = A && ctrl
+trigger2 = (stateno = 600 || stateno = 630) && movecontact
+
+; Jump Strong Punch
+[State -1, Jump.SPunch]
+type = ChangeState
+value = 620
+triggerall = (command = "z")
+trigger1 = statetype = A && ctrl
+trigger2 = (stateno = 610 || stateno = 640) && movecontact
+;---------------------------------------------------------------------------
+; Jump Light Kick
+[State -1, Jump.LKick]
+type = ChangeState
+value = 630
+triggerall = (command = "a")
+trigger1 = statetype = A && ctrl
+trigger2 = stateno = 600 && movecontact
+
+; Jump Medium Kick
+[State -1, Jump.MKick]
+type = ChangeState
+value = 640
+triggerall = (command = "b")
+trigger1 = statetype = A && ctrl
+trigger2 = (stateno = 610 || stateno = 630) && movecontact
+
+; Jump Strong Kick
+[State -1, Jump.SKick]
+type = ChangeState
+value = 650
+triggerall = (command = "c")
+trigger1 = statetype = A && ctrl
+trigger2 = (stateno = 620 || stateno = 640) && movecontact

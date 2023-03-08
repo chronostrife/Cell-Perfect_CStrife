@@ -1,0 +1,39 @@
+[Info]
+name         = "Perfect Cell"
+displayname  = "Perfect Cell"
+versiondate  = 2022,12,04
+mugenversion = 1.1
+author       = "Chrono_Strife"
+pal.defaults = 1,4,2,5,3,6
+localcoord   = 320.00,240.00    ;Character Coords
+;localcoord  = 426.66,320.25    ;Alt Coords
+
+[Files]
+sprite       = graphics/Cell-PerfectSFF.sff ;Sprites
+anim         = code/Cell-PerfectAIR.air     ;Animations
+cmd          = code/Cell-PerfectCMD.cma     ;Commands
+cns          = code/Cell-PerfectCNS.cns     ;Constants
+stcommon     = code/commonCNS.cns           ;Common States
+st           = code/Cell-PerfectCNS.cns     ;Basic States,Special States,Super States,-2 States,-3 States
+st2          = code/Cell-PerfectHelperST.st ;Helpers
+st3          = code/CS_CmnFX.st             ;CommonFX Helpers
+st4          = code/CS_CmnSys.st            ;CommonSystem (Beams,Proj,HyperClash,FlashBattle,PursuitMath)
+st5          = code/CustomStates.st         ;CustomStates
+;ai           = code/Cell-Perfect.ai        ;Mugen AI (remove to save on the IO)
+;sound        = audio/Cell-PerfectSND_En.snd ;Sound - English Voice Acting
+sound        = audio/Cell-PerfectSND_Jp.snd ;Sound - Japanese Voice Acting
+
+; Maps character selection buttons to palette numbers.
+[Palette Keymap]
+a            = 1  ;Default
+b            = 2  ;
+c            = 6  ;
+x            = 1  ;
+y            = 5  ;
+z            = 6  ;
+a2           = 7  ;
+b2           = 8  ;
+c2           = 9  ;
+x2           = 10 ;
+y2           = 11 ;
+z2           = 12 ;Villainous
