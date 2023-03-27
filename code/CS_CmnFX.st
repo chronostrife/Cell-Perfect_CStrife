@@ -2184,9 +2184,9 @@ trigger1 = (var(25):= 1) ||1 ;Ring (Pick a value between 0-5, spawns one ring pe
 [State 60224, PalNo.VarSet]
 type = NULL
 trigger1 = (var(30):= var(55))||1 ;Core Hitspark
-trigger1 = (var(31):= var(55)-8)||1 ;Tracer Lines Emitter
-trigger1 = (var(32):= var(55)-8)||1 ;Small Line Spark Particles Emitter
-trigger1 = (var(33):= var(55)-8)||1 ;Explosion Debris Particle Emitter
+trigger1 = (var(31):= var(55)+162)||1 ;Tracer Lines Emitter
+trigger1 = (var(32):= var(55)+162)||1 ;Small Line Spark Particles Emitter
+trigger1 = (var(33):= var(55)+162)||1 ;Explosion Debris Particle Emitter
 trigger1 = (var(34):= 999)||1 ;Gradient Glow/Lighting Effect
 trigger1 = (var(35):= var(55))||1 ;Shockwave Circle
 [State 60224, PalNoAddRandom.VarSet]
@@ -12063,7 +12063,7 @@ trigger1 = (var(0):= 12)             || 1 ;Lifetime (Set to -1 for permanent)
 trigger1 = (var(1):= parent,stateno) || 1 ;Parent, StateNo
 trigger1 = (var(2):= 0)              || 1 ;
 ;triggerX =(var(3):= 0)              || 1 ;DeathTimer *Calculated Later*
-trigger1 = (var(5):= 2)              || 1 ;AfterImage Style (0 = Still(Mugen Default), 1 = Smooth, 2 = Shakey)   
+trigger1 = (var(5):= 1)              || 1 ;AfterImage Style (0 = Still(Mugen Default), 1 = Smooth, 2 = Shakey)   
 trigger1 = (var(6):= 2)              || 1 ;AfterImage X-Thickness
 trigger1 = (var(7):= 2)              || 1 ;AfterImage Y-Thickness
 trigger1 = (var(8):= 0)              || 1 ;AfterImage X-Offset (Used to offset on the X-Axis, Typically 0)
@@ -12184,7 +12184,7 @@ elem = parent,animelemno(0)
 [State 60959, AngleDraw]
 type = AngleDraw
 trigger1 = 1
-scale = 1.0+(time*0.02),1.0+(time*0.02)
+scale = 1.0+(time*0.015),1.0+(time*0.015)
 
 [State 60959, PalFX]
 type = Null
@@ -12284,6 +12284,230 @@ angle = random%360
 type = DestroySelf
 trigger1 = time>=999 || parent, var(1)=0
 trigger2 = (parent, movetype = H) && ((parent, stateno != [5000,5099]) && (parent, stateno != [120,179])) ;Kill Aura when Hit during any Fall/Liedown States, Custom Hit States, or Guard States.
+;------------------------------------------------------------------------------------------------------------------------------------------------------
+;Particle Aura - Budokai 3 Stytle - (Standard,SSj)
+[StateDef 60980]
+type = A
+physics = N
+movetype = I
+anim = 69999
+ctrl = 0
+sprpriority = 0
+
+[State 60980, Var(50-59): InitVars]
+type = NULL
+trigger1 = (var(50):=-1) ||1 ;LifeTime (should be atleast as high as NumExplodPerEmitter Max Value or animtime of primary spark animation)
+trigger1 = (var(51):= 0) ||1 ;Time (Always 0)
+trigger1 = (var(52):= 0) ||1 ;LoopCount (Always 0)
+trigger1 = (var(53):= parent,stateno)||1;Parent,StateNo
+trigger1 = (var(54):= parent,var(54))||1;Parent, Anim Var
+trigger1 = (var(55):= parent,var(55))||1;Parent, Primary FX PalNo
+trigger1 = (var(56):= parent,var(56))||1;Parent, Aura PalNo
+trigger1 = (var(57):= parent,var(57))||1;Parent, Optional Var (State Specific) [Aura Level Min Value]
+trigger1 = (var(58):= parent,var(58))||1;Parent, Optional Var (State Specific) [Aura Level Max Value]
+trigger1 = (var(59):= stateno) ||1 ;PrevStateNo
+
+;Pallette Map is based off a Hue Scale of 0-179.
+;After 179 it loops back to 0 to become base Red again.
+;Anything after 179, if the value exists, follows no pattern currently.
+;Default Pal GroupNo is 60000. Default Pallete for single color gradients is grayscale.
+;[Red      :000][Orange   :015][Yellow   :030]
+;[Ylw-Green:045][Green    :060][Turquoise:075]
+;[Cyan     :090][Cyan-Blue:105][Blue     :120]
+;[Blue-Viol:135][Violet   :150][Magenta  :165][Grayscale:999]
+[State 60980, VarSet: Aura Parameters]
+type = NULL
+trigger1 = !time
+trigger1 = (var(1):=   0)   || 1            ;Aura Mode
+trigger1 = (var(2):=  1000) || 1            ;Aura Display Min Power    (Minimum Power to start displaying aura and scaling brightness)
+trigger1 = (var(3):=  parent, powermax) || 1;Aura Display Max Power    (Maximum Power to show maximum aura brightness (Aura Level Max)
+trigger1 = (var(4):= var(3)-var(2))         ;*Aura Display Difference  *Do Not Change* (Used in Calculations as an adjusted Max Power)
+;trigger1 = (var(10):=  0)                  ;*Aura Level               *Calculated Later* (Affects Brightness) 
+trigger1 = (var(11):=cond(var(57),var(57),110))||1;Aura Level Min Value      (0 is invisible, 512 is full bright scales from Min-Max with Display Min-Max Power)
+trigger1 = (var(12):=cond(var(58),var(58),166))||1;Aura Level Max Value      (0 is invisible, 512 is full bright)
+trigger1 = (var(13):= var(12)-var(11)) || 1 ;Aura Level Difference     *Do Not Change*
+trigger1 = (var(14):=  20) || 1             ;Aura Level Super Add      (Amount to add to Max Aura Level Value while in a super state/power up state) (0 does nothing)
+;trigger1 = (var(20):=  0)                  ;*Aura Emission LoopTime   (Pick a value between 3 and X (3 is faster, 21 is slower) *Calculated Later*
+trigger1 = (var(21):=  07)  || 1            ;Aura Emission Min LoopTime(Pick a value between 3 and X (3 is faster, 21 is slower) [Default: 7]
+trigger1 = (var(22):=  20)  || 1            ;Aura Emission Max LoopTime(Pick a value between 3 and X (3 is faster, 21 is slower) [Default: 20]
+trigger1 = (var(23):=  var(22)-var(21)) || 1;*Aura Emission Difference *Do Not Change*
+trigger1 = (var(24):=  -1) || 1             ;Aura Emission Super Sub   (Amount to Subtract from the Emission Min Loop Time[var(21)] for super states) (lower number is faster emission)
+;trigger1 = (var(25):=  0)                  ;Adjusted Display Power    *Calculated Later*
+;trigger1 = (var(26):=  0)                  ;Power Ratio               *Calculated Later*
+trigger1 = (var(30):=   0)  || 1            ;Ownpal (Determines whether to RemapPal the Helper or each Explod. Keep at 0 unless you want a random/rainbow aura)
+trigger1 = (var(31):=cond(var(56),var(56),999))||1;Color: Based of CS Common FX Pallettes (60000,0-179 & 60000, 999).
+trigger1 = (var(32):=   0)  || 1            ;PalAddRange: (PalAddRange goes from var(31) to var(31)+var(32)[PalAdjMax]. If value > 0 pallette will increase to PalAdjMax, then decrease back to var(31). If 0 just loop 0-179 started at var(31))
+trigger1 = (var(33):=  var(31)+var(32)) || 1;*AdjustedMaxPal:          *Do Not Change*
+trigger1 = (fvar(34):=0.0)  || 1            ;PalAddPerTick: Adds to the palette over time. (Note: PalRange 0-179)
+trigger1 = (var(35):=   0)  || 1            ;PalOffset: Aura Bottom Left
+trigger1 = (var(36):=   0)  || 1            ;PalOffset: Aura Bottom Right  (Only used when OwnPal=1)
+trigger1 = (var(37):=   0)  || 1            ;PalOffset: Aura Diagonal Left (Only used when OwnPal=1)
+trigger1 = (var(38):=   0)  || 1            ;PalOffset: Aura Diagonal Right(Only used when OwnPal=1)
+trigger1 = (var(39):=   0)  || 1            ;PalOffset: Aura Top Center    (Only used when OwnPal=1)
+trigger1 = (var(40):=   0)  || 1            ;Electricity Explod: Electricity OFF[0]/ON[1]
+trigger1 = (var(41):= 105)  || 1            ;Electricity Explod: PalNo
+trigger1 = (var(42):= 000)  || 1            ;Electricity Explod: X Offset
+trigger1 = (var(43):= 030)  || 1            ;Electricity Explod: Y Offset
+trigger1 = (fvar(35):=1.3)  || 1            ;Electricity Explod: Height(Y-Axis) Spawn Range Multiplier (increase for a vertically stretched oval)
+trigger1 = (var(44):=    0) || 1            ;Rising Particle Explod: OFF[0]/Rising[1]
+trigger1 = (var(45):=60920) || 1            ;Rising Particle Explod: Anim
+trigger1 = (var(46):=    2) || 1            ;Rising Particle Explod: Anim RandomMod Adder (Set to 1 if only using single particle anim)
+trigger1 = (fvar(32):=0.025)|| 1            ;Rising Particle Explod: Scale
+;var(49) *Reserved*
+;fvar(33) && fvar(36-39) *Reserved*
+
+[State 60980, ChangeState: Emitter]
+type = ChangeState
+trigger1 = !time
+value = 60989
+;------------------------------------------------------------------------------------------------------------------------------------------------------
+;Particle Aura - Emitter
+[StateDef 60989]
+type = A
+physics = N
+movetype = I
+anim = 69999
+ctrl = 0
+sprpriority = 0
+
+[State 60989, VarSet: Check Parent Form]
+type = NULL
+trigger1 = !time
+trigger1 = var(48):=parent,var(2)
+
+[State 60989, VarSet: DestroyAura]
+type = DestroySelf
+trigger1 = var(48)!=parent,var(2)
+
+[State 60989, RemapPal: Palette]
+type = RemapPal
+trigger1 = var(30) = 0
+source = 60000,999
+dest = 60000, cond(var(31)>=180,999,cond(var(32)>0,(abs((floor(fvar(34)*time)%(2*(var(33)-var(31))))-(var(33)-var(31)))+var(31))%180,(floor(var(31)+fvar(34)*time)%180)))
+
+[State 60989, Explod: Particle]
+type = Explod
+triggerall = parent,alive && var(1)>=0 && var(44)
+trigger1 = gametime%3=0
+trigger1 = fvar(33):=0.0015*(fvar(32)*(random%1000))
+anim = var(45)+random%var(46)
+id = var(45)
+postype = p1
+pos = -16+random%33,0-random%25
+sprpriority = cond(random%2,-1,3)
+bindtime = 0
+ownpal = var(30)
+remappal = cond(var(31)>=180,999,cond(var(32)>0,(abs((floor(var(36)+fvar(34)*time)%(2*(var(33)-var(31))))-(var(33)-var(31)))+var(31))%180,(floor(var(31)+var(36)+fvar(34)*time)%180)))
+scale = fvar(32)+fvar(33),fvar(32)+fvar(33)
+angle = 0
+vel = -1.0+(2.0*0.001*(random%1000)),-3.5+(1.75*0.001*(random%1000))
+accel = 0.1-(0.2*0.001*(random%1000)),0-(0.05*0.001*(random%1000))
+pausemovetime   = 65535
+supermovetime  = 65535
+
+[State DEBUG, DisplayToClipboard]
+type = DisplayToClipboard
+trigger1 = 1
+text = "AjPw: %d, PwRat: %d, EmR: %d, ALev: %d, ALeD: %d, Pal: %d"
+params = fvar(25), fvar(26), var(20), var(10), var(13), cond(var(31)>=180,999,cond(var(32)>0,(abs((floor(fvar(34)*time)%(2*(var(33)-var(31))))-(var(33)-var(31)))+var(31))%180,(floor(var(31)+fvar(34)*time)%180)))
+
+[State 60989, VarSet: Parent,Power]
+type = VarSet
+trigger1 = 1
+v= 49
+value = parent, power
+
+[State 60989, VarSet: AuraMode- Default.Display]
+type = VarSet
+trigger1 = 1
+v = 1
+value = 0
+[State 60989, VarSet: AuraMode- NoAura.Display]
+type = VarSet
+trigger1 = var(49) < var(2)           ;No Aura when Power is Lower than [Aura Display Min Power]
+trigger2 = (parent, movetype = H) && ((parent, stateno != [5000,5099]) && (parent, stateno != [120,179])) ;No Aura when Hit during any Fall/Liedown States, Custom Hit States, or Guard States.
+trigger3 = (parent,stateno=[190,191])||(parent,stateno=[193,194])||(parent,stateno=[196,199]);No Aura during Intro States
+v = 1
+value = -1
+[State 60989, VarSet: AuraMode- FullAura.Display]
+type = VarSet
+trigger1 = (parent,stateno=3101)        ;PowerUp State
+trigger2 = (parent,stateno=[2000,2999]) ;Super States
+v = 1
+value = 1
+
+[State 60989, VarSet: EmissionRate]
+type = VarSet
+trigger1 = fvar(25):=(cond(var(49)<var(2),var(2),var(49))-var(2)) || 1 ;Current Ajusted Power of Parent (Adjusted means Max display power - Minimum display power)
+trigger1 = fvar(26):=(fvar(25)/var(4)) || 1                            ;Power Ratio
+v= 20
+value = cond(var(1)=1,var(21)+var(24),var(22)-floor(var(23)*fvar(26)))
+
+[State 60989, VarSet: PalFX - FullAura]
+type = VarSet
+trigger1 = var(1) = 1
+trigger2 = var(49)>=var(3) && (var(1) != -1)
+v = 10
+value = -256+var(12)+var(14)
+
+[State 60989, VarSet: PalFX - NormalAura]
+type = VarSet
+triggerall = var(1)= 0
+trigger1 = var(49)=[var(2),var(3)]
+v = 10
+value = -256+var(11)+floor(var(13)*fvar(26))
+
+[State 60989, PalFX: AuraBrightness]
+type = PalFX
+trigger1 = 1
+time=1
+add = var(10),var(10),var(10)
+persistant = 1
+
+[State 60989, Explod: AuraParticle.Top]
+type = Explod
+triggerall = parent,alive && var(1)>=0
+trigger1 = gametime%var(20)=floor(var(20)-(var(20)*0.6667))
+anim = 60985+random%2
+ID = 60900
+pos = -30+random%61,-28+ifelse(parent,statetype=A,-10,0)
+postype = p1
+facing = ifelse(random>500,-1,1)
+vfacing = 1
+bindtime = 1
+random = 10,50
+scale = .3,.15
+sprpriority = ifelse(random%2,-1,3)
+ownpal = var(30)
+remappal = 60000, cond(var(31)>=180,999,cond(var(32)>0,(abs((floor(var(39)+fvar(34)*time)%(2*(var(33)-var(31))))-(var(33)-var(31)))+var(31))%180,(floor(var(31)+var(39)+fvar(34)*time)%180)))
+pausemovetime   = 65535
+supermovetime  = 65535
+accel = 0, -0.05
+
+[State 60989, Explod: Electricity]
+type = Explod
+triggerall = var(40) && var(1)>=0
+triggerall = random%5=0
+trigger1 = fvar(38):=16||1
+trigger1 = fvar(39):=((random%360)*pi)/180||1;Angle_in_Radians
+anim = 60960+random%6
+id = 60960
+postype = p1
+pos=floor(var(42)+(fvar(38)*cos(fvar(39)))),-floor(var(43)+(fvar(38)*sin(fvar(39))))*fvar(35)
+facing = parent,facing
+sprpriority = 3
+removeongethit = 1
+ownpal = 1
+remappal = 60000,var(41)
+angle = random%360
+pausemovetime   = 65535
+supermovetime  = 65535
+
+[State 60989, BindToParent]
+type = BindToParent
+trigger1 = 1
+time = 1
+pos = 0,0
 ;------------------------------------------------------------------------------------------------------------------------------------------------------
 ;======================================================================================================================================================
 ;=----------------------------------------------------------------------------------------------------------------------------------------------------=
@@ -14507,7 +14731,7 @@ trigger1 = var(52)<=var(0)
 trigger1 = var(52):=var(52)+1
 value = stateno
 ;------------------------------------------------------------------------------------------------------------------------------------------------------
-;Directional Wind Force/Shockwave Params (Gray Pal) - Angle Z Calculated From Parent
+;Directional Wind Force/WindTunnel Params (Gray Pal) Backwards
 ;Ideally these params should be copy pasted into a new state, or pull the anim and palette from parent defined vars.
 [StateDef 61370]
 type = S
@@ -14531,32 +14755,32 @@ trigger1 = (var(9):=  1)    ||1            ;Facing for Base Wind
 trigger1 = (var(10):= 1)    ||1            ;Facing for Opposing Wind
 trigger1 = (var(11):= 1)    ||1            ;VFacing for Base Wind
 trigger1 = (var(12):=-1)    ||1            ;VFacing for Opposing Wind
-trigger1 = (var(20):= 6)    ||1            ;TimeMod of Explods (Default: 6)
-trigger1 = (var(21):= 3)    ||1            ;TimeMod=X of Base Wind Explod (Default: 1)
+trigger1 = (var(20):= 7)    ||1            ;TimeMod of Explods (Default: 6)
+trigger1 = (var(21):= 4)    ||1            ;TimeMod=X of Base Wind Explod (Default: 1)
 trigger1 = (var(22):= 0)    ||1            ;TimeMod=X of Opposing Wind Explod (Default: 0)
 trigger1 = (var(23):= 16)   ||1            ;Time before DestroySelf to stop spawning explods (should be AnimTime of explod anims, allows modifyexplod to run its course on the last explods spawned)
 trigger1 = (var(30):= -1)   ||1            ;Flip Base and Opposing Wind after spawning each aka Turn Helper to opposite Face. 0: Standard, 1: Start Facing Opposite direction, -1 Disable Turning. 
 trigger1 = (var(39):=parent,ID)||1         ;Parent,ID
 trigger1 = (fvar(0):= 0.2)  ||1            ;Scale X of Explods
 trigger1 = (fvar(1):= 0.2)  ||1            ;Scale Y of Explods
-trigger1 = (fvar(10):= -4.2) ||1            ;Vel X for Base Wind
+trigger1 = (fvar(10):= -5.2) ||1           ;Vel X for Base Wind
 trigger1 = (fvar(11):= 0.0) ||1            ;Vel Y for Base Wind
 trigger1 = (fvar(12):= -0.2) ||1           ;Accel X for Base Wind
 trigger1 = (fvar(13):= 0.0) ||1            ;Accel Y for Base Wind
-trigger1 = (fvar(14):= 0.0)||1             ;Angle(Z) for Base Wind (Standard Angle Param in Mugen)
-trigger1 = (fvar(15):= 0.0)||1             ;Angle(X) for Base Wind
+trigger1 = (fvar(14):= 000.0)||1           ;Angle(Z) for Base Wind (Standard Angle Param in Mugen)
+trigger1 = (fvar(15):= 000.0)||1           ;Angle(X) for Base Wind
 trigger1 = (fvar(16):= 060.0)||1           ;Angle(Y) for Base Wind
-trigger1 = (fvar(17):= 12.0)||1            ;Angle(Z) Change over Time Multiplier for Base Wind
+trigger1 = (fvar(17):= 9.0)||1             ;Angle(Z) Change over Time Multiplier for Base Wind
 trigger1 = (fvar(18):= 0.0)||1             ;Angle(X) Change over Time Multiplier for Base Wind
 trigger1 = (fvar(19):= 0.0)||1             ;Angle(Y) Change over Time Multiplier for Base Wind
-trigger1 = (fvar(20):= -4.2)||1             ;Vel X for Opposing Wind
+trigger1 = (fvar(20):= -5.2)||1            ;Vel X for Opposing Wind
 trigger1 = (fvar(21):= 0.0) ||1            ;Vel Y for Opposing Wind
 trigger1 = (fvar(22):=-0.2) ||1            ;Accel X for Opposing Wind
 trigger1 = (fvar(23):= 0.0) ||1            ;Accel Y for Opposing Wind
 trigger1 = (fvar(24):= 00.0)||1            ;Angle(Z) for Opposing Wind (Standard Angle Param in Mugen)
 trigger1 = (fvar(25):= 000.0)||1           ;Angle(X) for Opposing Wind
-trigger1 = (fvar(26):= 060.0)||1          ;Angle(Y) for Opposing Wind
-trigger1 = (fvar(27):= -12.0)||1            ;Angle(Z) Change over Time Multiplier for Opposing Wind
+trigger1 = (fvar(26):= 060.0)||1           ;Angle(Y) for Opposing Wind
+trigger1 = (fvar(27):= -9.0)||1            ;Angle(Z) Change over Time Multiplier for Opposing Wind
 trigger1 = (fvar(28):= 00.0)||1            ;Angle(X) Change over Time Multiplier for Opposing Wind
 trigger1 = (fvar(29):= 00.0)||1            ;Angle(Y) Change over Time Multiplier for Opposing Wind
 ;Extra Vars
@@ -14577,6 +14801,80 @@ source = 60000,999
 dest = 60000, 999
 
 [State 61370, ChangeState]
+type = ChangeState
+trigger1 = !time
+value = 61379
+;------------------------------------------------------------------------------------------------------------------------------------------------------
+;Directional Wind Force/WindTunnel Params (Gray Pal) Upwards
+;Ideally these params should be copy pasted into a new state, or pull the anim and palette from parent defined vars.
+[StateDef 61371]
+type = S
+movetype = I
+physics = N
+anim = 69999
+sprpriority = 2
+
+[State 61371, VarSet: WindExplod.Parameters]
+type = NULL
+trigger1 = (var(0):=  0)    ||1            ;*Reserved Explod Counter Always 0*
+trigger1 = (var(1):= 61370) ||1            ;Anim1: Base Wind  Animation
+trigger1 = (var(2):= 61371) ||1            ;Anim2: Opposing Wind  Animation (Will be a smaller wind effect to the opossite side of the base wind)
+trigger1 = (var(3):=6135000)||1            ;Base Wind Explod ID (opposing Wind is ID+1000)
+trigger1 = (var(4):= -1)    ||1            ;SprPriority of Base Wind Explod
+trigger1 = (var(5):=  3)    ||1            ;SprPriority of Opposing Wind Explod
+trigger1 = (var(6):=  0)    ||1            ;Bind to Parent 0:Off/1:On (Y origin is always [-parent, pos y], this keeps the wind effect on the ground)
+trigger1 = (var(7):=  10)    ||1            ;BindToParent X Offset
+trigger1 = (var(8):=-75)||1;BindToParent Y Offset
+trigger1 = (var(9):=  1)    ||1            ;Facing for Base Wind
+trigger1 = (var(10):= 1)    ||1            ;Facing for Opposing Wind
+trigger1 = (var(11):= 1)    ||1            ;VFacing for Base Wind
+trigger1 = (var(12):=-1)    ||1            ;VFacing for Opposing Wind
+trigger1 = (var(20):= 6)    ||1            ;TimeMod of Explods (Default: 6)
+trigger1 = (var(21):= 3)    ||1            ;TimeMod=X of Base Wind Explod (Default: 1)
+trigger1 = (var(22):= 0)    ||1            ;TimeMod=X of Opposing Wind Explod (Default: 0)
+trigger1 = (var(23):= 16)   ||1            ;Time before DestroySelf to stop spawning explods (should be AnimTime of explod anims, allows modifyexplod to run its course on the last explods spawned)
+trigger1 = (var(30):= -1)   ||1            ;Flip Base and Opposing Wind after spawning each aka Turn Helper to opposite Face. 0: Standard, 1: Start Facing Opposite direction, -1 Disable Turning. 
+trigger1 = (var(39):=parent,ID)||1         ;Parent,ID
+trigger1 = (fvar(0):= 0.35)  ||1            ;Scale X of Explods
+trigger1 = (fvar(1):= 0.35)  ||1            ;Scale Y of Explods
+trigger1 = (fvar(10):= 0.0) ||1            ;Vel X for Base Wind
+trigger1 = (fvar(11):=-2.4) ||1            ;Vel Y for Base Wind
+trigger1 = (fvar(12):= 0.0) ||1            ;Accel X for Base Wind
+trigger1 = (fvar(13):=-0.2) ||1            ;Accel Y for Base Wind
+trigger1 = (fvar(14):= 000.0)||1           ;Angle(Z) for Base Wind (Standard Angle Param in Mugen)
+trigger1 = (fvar(15):= 060.0)||1           ;Angle(X) for Base Wind
+trigger1 = (fvar(16):= 000.0)||1           ;Angle(Y) for Base Wind
+trigger1 = (fvar(17):= 12.0)||1            ;Angle(Z) Change over Time Multiplier for Base Wind
+trigger1 = (fvar(18):= 0.0)||1             ;Angle(X) Change over Time Multiplier for Base Wind
+trigger1 = (fvar(19):= 0.0)||1             ;Angle(Y) Change over Time Multiplier for Base Wind
+trigger1 = (fvar(20):= 0.0)||1             ;Vel X for Opposing Wind
+trigger1 = (fvar(21):=-2.4) ||1            ;Vel Y for Opposing Wind
+trigger1 = (fvar(22):= 0.0) ||1            ;Accel X for Opposing Wind
+trigger1 = (fvar(23):=-0.2) ||1           ;Accel Y for Opposing Wind
+trigger1 = (fvar(24):= 000.0)||1           ;Angle(Z) for Opposing Wind (Standard Angle Param in Mugen)
+trigger1 = (fvar(25):= 060.0)||1           ;Angle(X) for Opposing Wind
+trigger1 = (fvar(26):= 000.0)||1           ;Angle(Y) for Opposing Wind
+trigger1 = (fvar(27):= -12.0)||1           ;Angle(Z) Change over Time Multiplier for Opposing Wind
+trigger1 = (fvar(28):= 00.0)||1            ;Angle(X) Change over Time Multiplier for Opposing Wind
+trigger1 = (fvar(29):= 00.0)||1            ;Angle(Y) Change over Time Multiplier for Opposing Wind
+;Extra Vars
+trigger1 = (var(50):= 48)   ||1 ;LifeTime (should be atleast as high as NumExplodPerEmitter Max Value or animtime of primary spark animation)
+trigger1 = (var(51):= 0)    ||1 ;Time (Always 0)
+trigger1 = (var(52):= -1)    ||1 ;LoopCount (Always 0)
+trigger1 = (var(53):= parent,stateno) ||1   ;Parent, StateNo
+trigger1 = (var(54):= parent,var(54)) ||1   ;Parent, ChangeAnimVar that defines the animation to use for Explods (If less than or = 0 use hardcoded var(1) value).
+trigger1 = (var(55):= parent,var(55)) ||1   ;Parent, Primary FX PalNo
+trigger1 = (var(56):= parent,var(56)) ||1   ;Parent, Aura PalNo
+trigger1 = (var(57):= parent,var(57)) ||1   ;Parent, Optional Var (State Specific)
+trigger1 = (var(50):= cond(var(57),var(57),var(50)))||1;Optional LifeTime Update
+
+[State 61371, RemapPal: SharedPalette]
+type = RemapPal
+trigger1 = !time
+source = 60000,999
+dest = 60000, 999
+
+[State 61371, ChangeState]
 type = ChangeState
 trigger1 = !time
 value = 61379

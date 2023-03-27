@@ -3223,7 +3223,7 @@ name = "Wind Force"
 ID = 61370
 stateno = 61370
 postype = p1
-pos = 22,-52
+pos = 32,-52
 ownpal = 1
 ignorehitpause = 1
 facing = 1
@@ -3961,6 +3961,318 @@ velset = 0,0
 ctrl = 0
 
 [State 12011, ChangeState: Stance]
+type = ChangeState
+trigger1 = time = 16
+value = 0
+ctrl = 1
+;------------------------------------------------------------------------------------------------------------------------------------------------------
+;Energy Field (Energy Shield) Hyper - Start [Stance:Balance/Hybrid/Saiyan]
+[Statedef 12020]
+type    = S
+movetype= A
+physics = S
+juggle  = 0
+poweradd = -1000
+velset = 0,0
+ctrl = 0
+anim = 2080+var(1)
+
+[State 12020, Helper: AfterImage-Pulse]
+type = Helper
+triggerall = time%7=0
+trigger1 = time = [0,14]
+helpertype = normal
+name = "AfterImage Pulse Aura"
+ID = 60940
+stateno = 60940
+ignorehitpause = 1
+supermovetime = 9999
+pausemovetime = 9999
+
+[State 12020, ChangeState: Super Counter]
+type = ChangeState
+triggerall = !time
+trigger1 = NumEnemy>0
+trigger1 = EnemyNear(0),var(59)=180101 && EnemyNear(0),stateno=[2000,2199]
+trigger1 = var(20):=11
+trigger2 = NumEnemy>1
+trigger2 = EnemyNear(1),var(59)=180101 && EnemyNear(1),stateno=[2000,2199]
+trigger2 = var(20):=11
+value = stateno+5
+
+[State 12020, VarSet: CommonSys-PalFX]
+type = Null
+trigger1 = animelemtime(1)=0
+trigger1 = var(30):= 120 || 1
+trigger1 = var(31):= 120 || 1
+trigger1 = var(32):= 120 || 1
+
+[State 12020, Helper: SuperPort]
+type =null;Helper
+trigger1 = !time
+trigger1 = var(54):=65504||1;TextAnim: Buster Cannon
+name = "SuperPort"
+stateno = 60450
+id = 60450
+postype = left
+pos = 0,0
+keyctrl = 0
+ownpal = 1
+
+[State 12020, PlaySND: HyperCharge]
+type = PlaySnd
+trigger1 = animelemtime(1)=0
+value = 510,1
+volumescale = 100
+
+[State 12020, Helper: SuperFX]
+type = Helper
+trigger1 = animelemtime(1)=0
+trigger1 = var(55):= 147
+name = "SuperFX"
+stateno = 60401
+id = 60400
+postype = p1
+pos = 12,-65
+keyctrl = 0
+ownpal = 1
+[State 12020, Helper: SuperFX.FloorFX]
+type = Helper
+trigger1 = animelemtime(1)=0
+trigger1 = var(55):= 147
+name = "SuperFX.FloorFX"
+stateno = 60431
+id = 60430
+postype = p1
+pos = 2,0
+keyctrl = 0
+ownpal = 1
+
+[State 12020, ChangeState: Beam Execute]
+type = ChangeState
+trigger1 = time = 40
+value = 12030
+;---------------------------------------------------------------------------
+;Energy Field (Energy Shield) Hyper - Chain/Counter [Stance:Balance/Hybrid/Saiyan]
+[Statedef 12025]
+type    = S
+movetype= A
+physics = S
+juggle  = 0
+poweradd = -1000
+velset = 0,0
+ctrl = 0
+anim = 2085+var(1)
+
+[State 2020, Helper: AfterImage-Pulse]
+type = Helper
+triggerall = time%7=0
+trigger1 = time = [0,14]
+helpertype = normal
+name = "AfterImage Pulse Aura"
+ID = 60940
+stateno = 60940
+ignorehitpause = 1
+supermovetime = 9999
+pausemovetime = 9999
+
+[State 12025, PlaySnd: Voice-"KameHame"]
+type = PlaySnd
+trigger1 = !time
+value = 2,0
+volumescale = 100
+channel = 0
+
+[State 12025, VarSet: CommonSys-PalFX]
+type = Null
+trigger1 = !time
+trigger1 = var(30):= 120||1
+trigger1 = var(31):= 120||1
+trigger1 = var(32):= 120||1
+
+[State 12025, Helper: SuperPort]
+type =null;Helper
+trigger1 = !time
+trigger1 = var(54):=65504||1;TextAnim: Buster Cannon
+name = "SuperPort"
+stateno = 60450
+id = 60450
+postype = left
+pos = 0,0
+keyctrl = 0
+ownpal = 1
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 12025, PlaySND: HyperCharge]
+type = PlaySnd
+trigger1 = !time
+value = 510,1
+volumescale = 100
+
+[State 12025, Helper: SuperFX]
+type = Helper
+trigger1 = !time
+trigger1 = var(55):= 147
+name = "SuperFX"
+stateno = 60406+cond(var(20)=10,5,0)
+id = 60400
+postype = p1
+pos = -22,-49
+keyctrl = 0
+ownpal = 1
+supermovetime = 65535
+pausemovetime = 65535
+[State 12025, Helper: SuperFX.FloorFX]
+type = Helper
+trigger1 = !time
+trigger1 = var(55):= 147
+name = "SuperFX.FloorFX"
+stateno = 60431
+id = 60430
+postype = p1
+pos = -8,0
+keyctrl = 0
+ownpal = 1
+
+[State 12025, PlaySND: CounterSound]
+type = PlaySnd
+trigger1 = !time
+trigger1 = var(20)=11;Counter
+value = 510,3
+volumescale = 100
+
+[State 12025, SuperPause]
+type = SuperPause
+trigger1 = !time
+time = 35
+anim = -1
+sound = -1
+
+[State 12025, ChangeState: Beam Execute]
+type = ChangeState
+triggerall = time
+trigger1 = var(20)=10                      ;Chain/Cancel
+trigger2 = NumEnemy>0 && var(20)=11        ;Counter p1
+trigger2 = EnemyNear(0),var(59)=180101 && (EnemyNear(0),stateno=2010||EnemyNear(0),stateno=2060||EnemyNear(0),stateno=2110||EnemyNear(0),stateno=2160)||time>=40
+trigger3 = NumEnemy>1 && var(20)=11        ;Counter p3
+trigger3 = EnemyNear(1),var(59)=180101 && (EnemyNear(1),stateno=2010||EnemyNear(1),stateno=2060||EnemyNear(1),stateno=2110||EnemyNear(1),stateno=2160)||time>=40
+trigger4 = !NumEnemy || !(var(20)=[10,11]) ;Failsafe Trigger
+value = 12030
+;---------------------------------------------------------------------------
+;Energy Field (Energy Shield) Hyper - Execute [Stance:Balance/Hybrid/Saiyan]
+[Statedef 12030]
+type    = S
+movetype= A
+physics = S
+velset = 0,0
+ctrl = 0
+anim = 2081+var(1)
+
+[State 12030, SuperPause: P2DefMul]
+type = SuperPause
+trigger1 = !time
+time = 0
+anim = -1
+sound = -1
+sound = -1
+p2defmul = 1.0
+
+[State 12030, PlaySnd: Voice-"Field Open"]
+type = PlaySnd
+trigger1 = !time
+value = 2,2
+volumescale = 100
+channel = 0
+
+[State 12030, PlaySND: WindSound]
+type = PlaySnd
+trigger1 = !time
+value = 406,0
+volumescale = 100
+
+[State 12030, PlaySND: EnergySound]
+type = PlaySnd
+trigger1 = !time
+value = 506,2
+volumescale = 100
+[State 12030, PlaySND: EnergySound2]
+type = PlaySnd
+trigger1 = time=0
+trigger2 = time=20
+trigger3 = time=40
+value = 507,1
+volumescale = 60
+
+[State 12030, Helper: Beam.CMNSYS]
+type = Helper
+trigger1 = !time
+trigger1 = var(55):= 147
+name = "CSBS.EnergyField"
+stateno = 73000
+id = 50000
+postype = p1
+pos = 4,-51
+keyctrl = 0
+ownpal = 1
+
+[State 12030, Helper: Wind_Tunnel]
+type = Helper
+trigger1 = !time
+helpertype = normal
+name = "Wind Force"
+ID = 61370
+stateno = 73020
+postype = p1
+pos = 4,0
+ownpal = 1
+ignorehitpause = 1
+facing = 1
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 12030, PlaySND: WindBlast]
+type = PlaySnd
+trigger1 = !time
+value = 406,0
+volumescale = 100
+
+[State 12030, ChangeState: EndState]
+type = ChangeState
+;trigger1 = numhelper(50000)
+;trigger1 = time = (helper(50000), var(0)) && time > 10
+trigger1 = !numhelper(50000)
+trigger1 = time > 10
+value = 12031
+ctrl=1
+
+[State 12030, ChangeState: Tired]
+type = ChangeState
+trigger1 = time = 120 && power = 0
+value = 4001
+ctrl = 1
+
+[State 12030, ChangeState: EndState]
+type = ChangeState
+trigger1 = time = 120 &&  power > 0
+value = 12031
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;Energy Field (Energy Shield) Execute End [Stance:Balance/Hybrid/Saiyan]
+[Statedef 12031]
+type    = S
+movetype= I
+physics = S
+velset = 0,0
+ctrl = 0
+
+[State 12031, ChangeAnim: End]
+type = ChangeAnim
+trigger1 = time = 10
+value = 2089
+
+[State 12031, ChangeState: Stance]
 type = ChangeState
 trigger1 = time = 16
 value = 0

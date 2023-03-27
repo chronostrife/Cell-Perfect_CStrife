@@ -51,27 +51,27 @@ command = ~D, DB, a+c
 time = 20
 
 [Command]
-name = "HDAttack1"
+name = "EField1"
 command = ~B, D, F, a+c
 time = 20
 [Command]
-name = "HDAttack2"
+name = "EField2"
 command = ~B, D, F, b+c
 time = 20
 [Command]
-name = "HDAttack3"
+name = "EField3"
 command = ~B, D, F, a+c
 time = 20
 [Command]
-name = "HDAttack1b"
+name = "EField1b"
 command = ~DB, D, DF, a+b
 time = 20
 [Command]
-name = "HDAttack2b"
+name = "EField2b"
 command = ~DB, D, DF, b+c
 time = 20
 [Command]
-name = "HDAttack3b"
+name = "EField3b"
 command = ~DB, D, DF, a+c
 time = 20
 
@@ -581,6 +581,13 @@ triggerall = (command = "Beam1"||command = "Beam2"||command = "Beam3"||command =
 trigger1 = (stateno = [200, 299]) && (movecontact)
 trigger2 = (stateno = [400, 499]) && (movecontact)
 trigger3 = (stateno = [600, 699]) && (movecontact)
+;---------------------------------------------------------------------------
+;Energy Field Hyper (Energy Shield) [Stance:All]
+[State -1, EField.Hyper]
+type = ChangeState
+value = 12020
+triggerall = (command = "EField1"||command = "EField2"||command = "EField3"||command = "EField1b"||command = "EField2b"||command = "EField3b") && power >= 1000
+trigger1 = (statetype = S||statetype = A||statetype = C) && ctrl
 ;===========================================================================
 ;-=Special Attacks/Special Abilities/Throws=-
 ;---------------------------------------------------------------------------
