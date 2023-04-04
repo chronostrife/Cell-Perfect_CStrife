@@ -805,8 +805,10 @@ params = (pos x),(pos y)
 
 [State 22209, DestroySelf]
 type = DestroySelf
-trigger1 = time >= var(0)
-trigger2 = frontedgebodydist < -90
+trigger1 = root,var(2)!=2 ;Cell IS NOT in energy Stance
+trigger1 = time >= var(0) || frontedgebodydist < -90
+trigger2 = root,var(2)=2  ;Cell IS in energy Stance
+trigger2 = time >= var(0)+30 || frontedgebodydist < -390
 ;------------------------------------------------------------------------------------------------------------------------------------------------------
 ;DDisc/Kienzan Hit Calculations
 [StateDef 22210]
