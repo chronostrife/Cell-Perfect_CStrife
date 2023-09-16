@@ -1716,9 +1716,9 @@ trigger1 = (var(25):= 1) ||1 ;Ring (Pick a value between 0-5, spawns one ring pe
 [State 60220, PalNo.VarSet]
 type = NULL
 trigger1 = (var(30):= var(55))||1 ;Core Hitspark
-trigger1 = (var(31):= var(55)-8)||1 ;Tracer Lines Emitter
-trigger1 = (var(32):= var(55)-8)||1 ;Small Line Spark Particles Emitter
-trigger1 = (var(33):= var(55)-8)||1 ;Explosion Debris Particle Emitter
+trigger1 = (var(31):= var(55)+172)||1 ;Tracer Lines Emitter
+trigger1 = (var(32):= var(55)+172)||1 ;Small Line Spark Particles Emitter
+trigger1 = (var(33):= var(55)+172)||1 ;Explosion Debris Particle Emitter
 trigger1 = (var(34):= 999)||1 ;Gradient Glow/Lighting Effect
 trigger1 = (var(35):= var(55))||1 ;Shockwave Circle
 [State 60220, PalNoAddRandom.VarSet]
@@ -1833,9 +1833,9 @@ trigger1 = (var(25):= 1) ||1 ;Ring (Pick a value between 0-5, spawns one ring pe
 [State 60221, PalNo.VarSet]
 type = NULL
 trigger1 = (var(30):= var(55))||1 ;Core Hitspark
-trigger1 = (var(31):= var(55)-8)||1 ;Tracer Lines Emitter
-trigger1 = (var(32):= var(55)-8)||1 ;Small Line Spark Particles Emitter
-trigger1 = (var(33):= var(55)-8)||1 ;Explosion Debris Particle Emitter
+trigger1 = (var(31):= var(55)+172)||1 ;Tracer Lines Emitter
+trigger1 = (var(32):= var(55)+172)||1 ;Small Line Spark Particles Emitter
+trigger1 = (var(33):= var(55)+172)||1 ;Explosion Debris Particle Emitter
 trigger1 = (var(34):= 999)||1 ;Gradient Glow/Lighting Effect
 trigger1 = (var(35):= var(55))||1 ;Shockwave Circle
 [State 60221, PalNoAddRandom.VarSet]
@@ -1950,9 +1950,9 @@ trigger1 = (var(25):= 1) ||1 ;Ring (Pick a value between 0-5, spawns one ring pe
 [State 60222, PalNo.VarSet]
 type = NULL
 trigger1 = (var(30):= var(55))||1 ;Core Hitspark
-trigger1 = (var(31):= var(55)-8)||1 ;Tracer Lines Emitter
-trigger1 = (var(32):= var(55)-8)||1 ;Small Line Spark Particles Emitter
-trigger1 = (var(33):= var(55)-8)||1 ;Explosion Debris Particle Emitter
+trigger1 = (var(31):= var(55)+172)||1 ;Tracer Lines Emitter
+trigger1 = (var(32):= var(55)+172)||1 ;Small Line Spark Particles Emitter
+trigger1 = (var(33):= var(55)+172)||1 ;Explosion Debris Particle Emitter
 trigger1 = (var(34):= 999)||1 ;Gradient Glow/Lighting Effect
 trigger1 = (var(35):= var(55))||1 ;Shockwave Circle
 [State 60222, PalNoAddRandom.VarSet]
@@ -2067,9 +2067,9 @@ trigger1 = (var(25):= 1) ||1 ;Ring (Pick a value between 0-5, spawns one ring pe
 [State 60223, PalNo.VarSet]
 type = NULL
 trigger1 = (var(30):= var(55))||1 ;Core Hitspark
-trigger1 = (var(31):= var(55)-8)||1 ;Tracer Lines Emitter
-trigger1 = (var(32):= var(55)-8)||1 ;Small Line Spark Particles Emitter
-trigger1 = (var(33):= var(55)-8)||1 ;Explosion Debris Particle Emitter
+trigger1 = (var(31):= var(55)+172)||1 ;Tracer Lines Emitter
+trigger1 = (var(32):= var(55)+172)||1 ;Small Line Spark Particles Emitter
+trigger1 = (var(33):= var(55)+172)||1 ;Explosion Debris Particle Emitter
 trigger1 = (var(34):= 999)||1 ;Gradient Glow/Lighting Effect
 trigger1 = (var(35):= var(55))||1 ;Shockwave Circle
 [State 60223, PalNoAddRandom.VarSet]
@@ -2184,9 +2184,9 @@ trigger1 = (var(25):= 1) ||1 ;Ring (Pick a value between 0-5, spawns one ring pe
 [State 60224, PalNo.VarSet]
 type = NULL
 trigger1 = (var(30):= var(55))||1 ;Core Hitspark
-trigger1 = (var(31):= var(55)+162)||1 ;Tracer Lines Emitter
-trigger1 = (var(32):= var(55)+162)||1 ;Small Line Spark Particles Emitter
-trigger1 = (var(33):= var(55)+162)||1 ;Explosion Debris Particle Emitter
+trigger1 = (var(31):= var(55)+172)||1 ;Tracer Lines Emitter
+trigger1 = (var(32):= var(55)+172)||1 ;Small Line Spark Particles Emitter
+trigger1 = (var(33):= var(55)+172)||1 ;Explosion Debris Particle Emitter
 trigger1 = (var(34):= 999)||1 ;Gradient Glow/Lighting Effect
 trigger1 = (var(35):= var(55))||1 ;Shockwave Circle
 [State 60224, PalNoAddRandom.VarSet]
@@ -7952,7 +7952,7 @@ type = NULL
 trigger1 = !time
 trigger1 = (var(50):= 60600) || 1          ;Cracked Earth Anim (Set to -1 to disable crack effect)
 trigger1 = (var(51):= -096)  || 1          ;Starting Opacity (0 : default, - less opaque, + more opaque. Keep the value between [-256,256] for best results)
-trigger1 = (var(52):= 24)    || 1          ;Fade Time (Fade time starts after var(0) Lifetime, must be a positive integer [>=1])
+trigger1 = (var(52):= 32)    || 1          ;Fade Time (Fade time starts after var(0) Lifetime, must be a positive integer [>=1])
 trigger1 = (var(53):=var(51))|| 1          ;*Do Not Change* Initialize Fade Var
 trigger1 = (var(59):= 999)   || 1          ;Crack RemapPal
 trigger1 = (fvar(29):=  0.5) || 1          ;Scale X+Y
@@ -8028,7 +8028,7 @@ type = NULL
 trigger1 = !time
 trigger1 = (var(50):= 60600) || 1          ;Cracked Earth Anim (Set to -1 to disable crack effect)
 trigger1 = (var(51):= -064)  || 1          ;Starting Opacity (0 : default, - less opaque, + more opaque. Keep the value between [-256,256] for best results)
-trigger1 = (var(52):= 24)    || 1          ;Fade Time (Fade time starts after var(0) Lifetime, must be a positive integer [>=1])
+trigger1 = (var(52):= 32)    || 1          ;Fade Time (Fade time starts after var(0) Lifetime, must be a positive integer [>=1])
 trigger1 = (var(53):=var(51))|| 1          ;*Do Not Change* Initialize Fade Var
 trigger1 = (var(59):= 999)   || 1          ;Crack RemapPal
 trigger1 = (fvar(29):=  0.5) || 1          ;Scale X+Y

@@ -528,6 +528,14 @@ triggerall = var(2)=2
 triggerall = (command = "WorldCutter1" || command = "WorldCutter2" || command = "WorldCutter3" || command = "WorldCutter1b" || command = "WorldCutter2b" || command = "WorldCutter3b") && power >= 2000
 trigger1 = (statetype = S) && ctrl
 ;---------------------------------------------------------------------------
+;Desperation Assault Combo (Buff Combo) {Lv2} [Stance:Melee/Brawler/Human]
+[State -1, Desperation Assault Combo]
+type = ChangeState
+value = 2500
+triggerall = var(2)=1
+triggerall = (command = "WorldCutter1" || command = "WorldCutter2" || command = "WorldCutter3" || command = "WorldCutter1b" || command = "WorldCutter2b" || command = "WorldCutter3b") && power >= 2000
+trigger1 = (statetype = S) && ctrl
+;---------------------------------------------------------------------------
 ;DeathBeam Hyper {Lv1} [Stance:Range/Energy/Alien]
 [State -1, DeathBeam.Hyper]
 type = ChangeState

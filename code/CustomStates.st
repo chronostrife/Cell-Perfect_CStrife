@@ -2046,6 +2046,132 @@ y = GetHitVar(yaccel)
 type = SelfState
 trigger1 = pos y >= 0
 value = 5100
+;----------------------------------------------------------------------------
+; Get Smashed/Thrown In To Ground State, Create Hole (Used by Perfect Cell and 16-2.0)
+[Statedef 997600]
+type    = A
+movetype= H
+physics = N
+velset = facing*gethitvar(xvel),gethitvar(yvel);0,10
+ctrl = 0
+
+[State 997600, ChangeAnim2: Standard]
+type = ChangeAnim2
+trigger1 = !time
+value = 905032
+[State 997600, ChangeAnim2: AltCostume: Trunks]
+type = ChangeAnim2
+triggerall = !time
+trigger1 = name = "Trunks"
+trigger1 = authorname = "Chrono_Strife&Jedi&Benhazard"
+value = 905032+var(1)
+[State 997600, ChangeAnim2: AltCostume: Krillin]
+type = ChangeAnim2
+triggerall = !time
+trigger1 = name = "Krillin"
+trigger1 = authorname = "Chrono_Strife"
+value = 905032+var(0)-cond(var(0),10000,0)
+
+[State 997600, PosSet]
+type = PosSet
+trigger1 = pos y > 12
+y = 12
+[State 997600, State]
+type = ChangeState
+trigger1 = pos y = 12
+value = 997601
+;----------------------------------------------------------------------------
+; Get Smashed/Thrown In To Ground State, Underground/Vanished (Used by 16 and P Cell)
+[Statedef 997601]
+type    = A
+movetype= H
+physics = N
+velset = 0,0
+
+[State 997601, LifeAdd: Damage-HitGround]
+type = LifeAdd
+trigger1=time=0
+value = -30
+[State 997601, LifeAdd: DamageOverTime]
+type = LifeAdd
+trigger1=time%5=0
+value = -1
+
+[State 997601, ChangeAnim2: Invisible-NoAnim]
+type = ChangeAnim2
+trigger1 = !time
+value = 69999
+
+[State 997601, ChangeState: Next]
+type = ChangeState
+trigger1 = time = 320
+value = 997602
+
+[State 997601, PosSet]
+type = PosSet
+trigger1 = 1
+y = 12
+;----------------------------------------------------------------------------
+; Get Smashed/Thrown In To Ground State, Just Before Being Blasted Out of Ground
+[Statedef 997602]
+type    = A
+movetype= H
+physics = N
+velset = 0,0
+
+[State 997602, ChangeState: Next]
+type = ChangeState
+trigger1 = time = 9
+value = 997603
+
+[State 997602, PosSet]
+type = PosSet
+trigger1 = 1
+y = 12
+;----------------------------------------------------------------------------
+; Get Smashed/Thrown In To Ground State, Blasted Out of Ground (replace this state with 905050)
+[Statedef 997603]
+type    = A
+movetype= H
+physics = N
+velset = 0,-15
+
+[State 997603, ChangeAnim2: FallUp]
+type = ChangeAnim2
+trigger1 = !time
+value = 905050
+
+[State 997603, LifeAdd: Damage-BlastedFromGround]
+type = LifeAdd
+trigger1 = !time
+value = -66
+
+[State 997603, PosSet]
+type = PosSet
+trigger1 = !time
+y = 0
+
+[State 997603, P2Anim]
+type = ChangeAnim2
+trigger1 = Vel Y >= ifelse(anim = 5050, 1, -2)
+value = 5061
+persistent = 0
+
+[State 997603, Gravity]
+type = Gravity
+trigger1 = 1
+
+[State 997603, PosSet]
+type = PosSet
+triggerall = time > 0
+trigger1 = pos y >= 0
+y = 0
+
+[State 997603, Hit ground]
+type = SelfState
+triggerall = time > 0
+trigger1 = pos y = 0
+value = 5100
 ;------------------------------------------------------------------------------------------------------------------------------------------------------
 ; TEST: Pancake (testing something for Neocide)
 [Statedef 909999]
