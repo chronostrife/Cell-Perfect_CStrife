@@ -329,6 +329,721 @@ type = DestroySelf
 trigger1 = time = var(0)
 trigger2 = parent, stateno != [var(1),var(1)+1]
 ;---------------------------------------------------------------------------
+;Crater Helper
+[StateDef 20600]
+type = A
+physics = N
+movetype = I
+velset = 0,0
+anim = 20605
+ctrl = 0
+sprpriority = -3
+
+[State 20600, PosSet]
+type = PosSet
+trigger1 = !time
+y = 8
+
+[State 20600, AllPalFX]
+type = AllPalFX
+trigger1 = time < 10
+add = 40-(time*4),40-(time*4),40-(time*4)
+time = 1
+supermovetime = 9999
+pausemovetime = 9999
+
+[State 20600, PlaySound]
+type = PlaySnd
+trigger1 = !time
+value = 253,0
+
+[State 20600, No Shadow]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+supermovetime = 9999
+pausemovetime = 9999
+ignorehitpause=1
+
+[State 20600, Helper: CMNFX.Ground_Explosion]
+type = Helper
+trigger1 = time=1
+trigger1 = var(55):=15||1
+name = "CMNFX.Ground_Explosion"
+stateno = 60557
+id = 60550
+postype = p1
+pos = 0, 0
+ownpal = 1
+supermovetime  = 0
+pausemovetime  = 0
+ignorehitpause = 1
+
+[State 20600, Helper: Crack/Shockwave]
+type = Helper
+trigger1 = time=1
+trigger1 = var(55):=15||1
+name = "Crack/Shockwave"
+stateno = 20610
+id = 20610
+postype = p1
+pos = 0, 0
+ownpal = 1
+supermovetime  = 0
+pausemovetime  = 0
+ignorehitpause = 1
+
+[State 20600, CMNFX.Rocks Helper]
+type = null;Helper
+trigger1 = time = 2
+trigger2 = time = 6
+trigger3 = time = 10
+trigger4 = time = 14
+name = "CMNFX.Debris"
+stateno = 61050
+id = 61050
+postype = p1
+pos = -9+random%19, -4-random%6
+ownpal = 1
+supermovetime  = 0
+pausemovetime  = 0
+ignorehitpause = 1
+size.xscale = 0.5
+size.yscale = 0.5
+
+[State 20600, PlayerPush]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 20600, ChangeState]
+type = ChangeState
+trigger1 = time = 160
+;trigger2 = root, stateno != 2513
+value = 20601
+;---------------------------------------------------------------------------
+;Crater Helper - Fade
+[StateDef 20601]
+type = A
+physics = N
+movetype = I
+velset = 0,0
+anim = 20606
+ctrl = 0
+sprpriority = -3
+
+[State 20601, DestroySelf]
+type = DestroySelf
+trigger1 = !animtime
+;---------------------------------------------------------------------------
+;Hole Helper
+[StateDef 20605]
+type = A
+physics = N
+movetype = A
+velset = 0,0
+anim = 69999
+ctrl = 0
+sprpriority = 4
+
+[State 20605, Push]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 20605, DMG.Anim]
+type = ChangeAnim
+trigger1 = time=20
+value=15299
+
+[State 20605, Crater.Sprite]
+type = Explod
+trigger1 = !time
+id = 20607
+anim = 20607
+postype = p1
+pos = 0,0
+bindtime = -1
+sprpriority = 4
+removeongethit = 0
+ownpal = 1
+scale = 1,1
+
+
+
+[State 20605, PlaySND]
+type = PlaySnd
+trigger1 = time = 15
+value = 1005,0
+volume = 200
+
+[State 20605, GlowingBall]
+type = Explod
+trigger1 = time = 15
+Id = 15278
+Anim = 15278
+Postype = p1
+Pos = 0, -4
+Bindtime = -1
+sprpriority = 3
+removeongethit = 1
+ownpal = 0
+scale = 0.45,0.45
+
+[State 20605, VarSet.BeamScale]
+type = VarSet
+trigger1 = !time
+v = 1
+value = 1
+[State 20605, VarAdd.BeamScale]
+type = VarAdd
+trigger1 = time>=21
+v = 1
+value = 15
+
+[State 20605, BeamOfLight]
+type = Explod
+trigger1 = time = 21
+Id = 15287
+Anim = 15287
+Postype = p1
+Pos = 0, -2
+Bindtime = -1
+sprpriority = 3
+removeongethit = 1
+ownpal = 0
+scale = 0.4,var(1)
+[State 20605, Modify.BeamOfLight]
+type = ModifyExplod
+trigger1 = time > 21
+Id = 15287
+scale = 0.5,var(1)
+
+[State 20605, BoL_Top]
+type = Explod
+trigger1 = time = 21
+Id = 15288
+Anim = 15288
+Postype = p1
+Pos = 0, -18
+Bindtime = 1
+sprpriority = 3
+removeongethit = 1
+ownpal = 0
+scale = 0.5,0.5
+vel = 0, -15
+
+[State 20607, CMNFX.Rocks Helper]
+type = Helper
+trigger1 = time = 20
+trigger2 = time = 26
+trigger3 = time = 34
+trigger4 = time = 44
+name = "CMNFX.Rocks"
+stateno = 61050
+postype = p1
+pos = -9+random%19, -6-random%6
+keyctrl = 0
+ownpal = 0
+id = 61050
+size.xscale = 0.5
+size.yscale = 0.5
+
+[State 20605, VarSet]
+type = VarRandom
+triggerall = time >= 20
+trigger1 = time%4 = 0
+v = 23
+range = 2,7
+[State 20605, VarSet]
+type = VarSet
+triggerall = time >= 20
+trigger1 = time%4 = 0
+v = 23
+value = ifelse(random%2=0,var(23),-var(23))
+[State 20605, VarSet2]
+type = VarRandom
+triggerall = time >= 20
+trigger1 = time%4 = 0
+v = 24
+range = -18,-8
+[State 20605, VarSet2]
+type = VarRandom
+triggerall = time >= 20
+trigger1 = time%4 = 0
+v = 25
+range = 10,30
+
+[State 20605, Particles]
+type = Explod
+triggerall = time >= 20
+trigger1 = time%4 = 0
+anim = 10051+(random%4)
+id = 10050
+postype = p1
+pos = var(23), var(24)
+vel = var(23)*0.3, -abs(var(24)*0.5)
+accel = 0, 0.2
+scale = var(25)*0.004, var(25)*0.004
+sprpriority = 3
+persistant = 0
+
+[State 20605, VarSet.PalFX]
+type = VarSet
+trigger1 = !time
+v = 30
+value = 0
+[State 20605, VarAdd.PalFX]
+type = VarAdd
+trigger1 = time>=180
+v = 30
+value = -12
+[State 20605, AllPalFX]
+type = PalFX
+trigger1 = time=[180,199]
+add = var(30),var(30),var(30)
+time = 1
+
+[State 20605, HitDef]
+type = HitDef
+trigger1 = time%3=0
+attr = S, HP
+animtype  = Hard
+damage = 5,1
+getpower = 0
+givepower = 0
+hitflag = MAP
+guardflag = MA
+pausetime = 1,3
+sparkno = -1
+sparkxy = 0,0
+hitsound   = -1
+guardsound = 6,0
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 15
+ground.velocity = -1.0, -9   
+air.velocity = -1.0,-9
+ground.cornerpush.veloff = 0
+fall = 1
+
+[State 20605, Remove.GlowingBall]
+type = RemoveExplod
+trigger1 = time = 199
+trigger2 = root, stateno != [2513,2519]
+ID = 15278
+[State 20605, Remove.BeamOfLight]
+type = RemoveExplod
+trigger1 = time = 199
+trigger2 = root, stateno != [2513,2519]
+ID = 15287
+[State 20605, Remove.Bol_Top]
+type = RemoveExplod
+trigger1 = time = 199
+trigger2 = root, stateno != [2513,2519]
+ID = 15288
+
+[State 20605, ChangeState]
+type = ChangeState
+trigger1 = time = 201
+trigger2 = root, stateno != [2513,2519]
+value = 20606
+;---------------------------------------------------------------------------
+;Hole Helper - Fade
+[StateDef 20606]
+type = A
+physics = N
+movetype = I
+velset = 0,0
+anim = 20608
+ctrl = 0
+sprpriority = 4
+
+[State 20606, Remove.Hole]
+type = RemoveExplod
+trigger1 = time=1
+ID = 20607
+
+[State 20606, DestroySelf]
+type = DestroySelf
+trigger1 = !animtime
+;---------------------------------------------------------------------------
+;P2 Out of Ground Hole Helper
+[StateDef 20607]
+type = A
+physics = N
+movetype = I
+velset = 0,0
+anim = 69999
+ctrl = 0
+sprpriority = 5
+
+[State 20607, PosAdd]
+type = PosAdd
+trigger1 = !time
+y = -2
+
+[State 20607, Crater.Sprite]
+type = Explod
+trigger1 = !time
+Id = 20607
+Anim = 20607
+Postype = p1
+Pos = 0,0
+Bindtime = -1
+sprpriority = 4
+removeongethit = 0
+ownpal = 1
+scale = 1,1
+
+[State 20607, PlaySND]
+type = PlaySnd
+trigger1 = time = 2
+value = 1005,0
+volume = 200
+
+[State 20607, GlowingBall]
+type = Explod
+trigger1 = time = 2
+Id = 20608
+Anim = 20608
+Postype = p1
+Pos = 0, -4
+Bindtime = -1
+sprpriority = 3
+removeongethit = 1
+ownpal = 0
+scale = 0.45,0.45
+
+[State 20607, VarSet.BeamScale]
+type = VarSet
+trigger1 = !time
+v = 1
+value = 1
+[State 20607, VarAdd.BeamScale]
+type = VarAdd
+trigger1 = time>=5
+v = 1
+value = 15
+
+[State 20607, BeamOfLight]
+type = Explod
+trigger1 = time = 5
+Id = 15287
+Anim = 15287
+Postype = p1
+Pos = 0, -2
+Bindtime = -1
+sprpriority = 3
+removeongethit = 1
+ownpal = 0
+scale = 0.4,var(1)
+[State 20607, Modify.BeamOfLight]
+type = ModifyExplod
+trigger1 = time > 5
+Id = 15287
+scale = 0.5,var(1)
+
+[State 20607, BoL_Top]
+type = Explod
+trigger1 = time = 5
+Id = 15288
+Anim = 15288
+Postype = p1
+Pos = 0, -18
+Bindtime = 1
+sprpriority = 3
+removeongethit = 1
+ownpal = 0
+scale = 0.5,0.5
+vel = 0, -15
+
+[State 20607, CMNFX.Rocks Helper]
+type = Helper
+trigger1 = time = 4
+trigger2 = time = 10
+trigger3 = time = 18
+trigger4 = time = 26
+name = "CMNFX.Rocks"
+stateno = 61050
+postype = p1
+pos = -9+random%19, -6-random%6
+keyctrl = 0
+ownpal = 0
+id = 61050
+size.xscale = 0.5
+size.yscale = 0.5
+
+[State 20607, VarSet]
+type = VarRandom
+triggerall = time >= 4
+trigger1 = time%4 = 0
+v = 23
+range = 2,7
+[State 20607, VarSet]
+type = VarSet
+triggerall = time >= 4
+trigger1 = time%4 = 0
+v = 23
+value = ifelse(random%2=0,var(23),-var(23))
+[State 20607, VarSet2]
+type = VarRandom
+triggerall = time >= 4
+trigger1 = time%4 = 0
+v = 24
+range = -18,-8
+[State 20607, VarSet2]
+type = VarRandom
+triggerall = time >= 4
+trigger1 = time%4 = 0
+v = 25
+range = 10,30
+
+[State 20607, Particles]
+type = Explod
+triggerall = time >= 4
+trigger1 = time%4 = 0
+anim = 10051+(random%4)
+id = 10050
+postype = p1
+pos = var(23), var(24)
+vel = var(23)*0.3, -abs(var(24)*0.5)
+accel = 0, 0.2
+scale = var(25)*0.004, var(25)*0.004
+sprpriority = 3
+persistant = 0
+
+[State 20607, VarSet.PalFX]
+type = VarSet
+trigger1 = !time
+v = 30
+value = 0
+[State 20607, VarAdd.PalFX]
+type = VarAdd
+trigger1 = time>=40
+v = 30
+value = -12
+[State 20607, PalFX]
+type = PalFX
+trigger1 = time=[40,60]
+add = var(30),var(30),var(30)
+time = 1
+
+[State 20607, Remove.GlowingBall]
+type = RemoveExplod
+trigger1 = time = 60
+ID = 20608
+[State 20607, Remove.BeamOfLight]
+type = RemoveExplod
+trigger1 = time = 60
+ID = 15287
+[State 20607, Remove.Bol_Top]
+type = RemoveExplod
+trigger1 = time = 60
+ID = 15288
+
+[State 20607, ChangeState]
+type = ChangeState
+trigger1 = time = 61
+value = 20608
+;---------------------------------------------------------------------------
+;Hole Helper - Fade
+[StateDef 20608]
+type = A
+physics = N
+movetype = I
+velset = 0,0
+anim = 20608
+ctrl = 0
+sprpriority = 4
+
+[State 20608, Remove.Hole]
+type = RemoveExplod
+trigger1 = time=1
+ID = 20607
+
+[State 20608, DestroySelf]
+type = DestroySelf
+trigger1 = !animtime
+;------------------------------------------------------------------------------------------------------------------------------------------------------
+;Bounce Shockwave - Parameters - Hard Bounce
+[StateDef 20610]
+type = A
+physics = N
+movetype = I
+anim = 69999
+ctrl = 0
+sprpriority = -5
+
+[State 20610, VarSet: Dust Parameters]
+type = NULL
+trigger1 = !time
+trigger1 = (var(5):= 60660) || 1            ;Anim: Base Dust Animation
+trigger1 = (var(0):=  12)   || 1            ;LifeTime
+trigger1 = (var(1):=  0)    || 1            ;Offset X
+trigger1 = (var(2):=  0)    || 1            ;Offset Y
+trigger1 = (var(3):=  28)   || 1            ;Dust Spawn Radius: X-Axis
+trigger1 = (fvar(1):=0.500) || 1            ;Scale X
+trigger1 = (fvar(2):=0.500) || 1            ;Scale Y
+trigger1 = (fvar(3):=  -1.0)|| 1            ;Angle (Degrees): 0 or Positive value for static angle, negative for random angle.
+trigger1 = (fvar(4):=  0.0) || 1            ;Vel X
+trigger1 = (fvar(5):=  -0.4)|| 1            ;Vel Y
+trigger1 = (fvar(6):=  0.0) || 1            ;Accel X
+trigger1 = (fvar(7):=  0.1) || 1            ;Accel Y
+trigger1 = (fvar(8):=  0.7) || 1            ;Offset Y Over Time Multiplier
+trigger1 = (var(11):= 2)    || 1            ;NumAnims: Number of Animations to randomize dust (3 will select from Var(10), Var(10)+1, and Var(10)+2, ex (60640,60641,60642)
+;trigger1 = (fvar(10):= Parent, Vel X)|| 1  ;Parent, Vel X *Set in Emitter*
+;trigger1 = (fvar(11):=0.0) || 1            ;Parent, Vel Y *Set in Emitter*
+trigger1 = (fvar(12):=  0.018) || 1         ;Reduce XScale over Time
+trigger1 = (fvar(13):=  0.018) || 1         ;Reduce YScale over Time
+trigger1 = (var(37):= 999)  || 1            ;Color: Based of CS Common FX Pallettes (60000,0-179 & 60000, 999).
+trigger1 = (fvar(39):=0.0)  || 1            ;PalAddPerTick: Adds to the palette over time. (Note: PalRange 0-179)
+
+[State 20610, VarSet: Ring Style 1 Parameters]
+type = NULL
+trigger1 = !time
+trigger1 = (var(6):= 60891)  || 1           ;Anim: Ring 1 Animation
+trigger1 = (var(20):= 1)     || 1           ;Spawn Ring (0: Dont Spawn, non-zero: spawn)
+trigger1 = (var(21):=  0)    || 1           ;Offset X
+trigger1 = (var(22):=  0)    || 1           ;Offset Y
+trigger1 = (fvar(21):=  0.75)|| 1           ;Scale X
+trigger1 = (fvar(22):=  0.2) || 1           ;Scale Y
+trigger1 = (fvar(23):=  0.0) || 1           ;Angle
+trigger1 = (var(38):= 999)   || 1           ;Color: Based of CS Common FX Pallettes (60000,0-179 & 60000, 999).
+
+[State 20610, VarSet: Directional Shockwave Params]
+type = NULL
+trigger1 = !time
+trigger1 = (var(7):= 62850)  || 1           ;Anim: D.Shockwave Animation
+trigger1 = (var(30):= 2)     || 1           ;Spawn Shockwave (0: Dont Spawn, non-zero: spawn)
+trigger1 = (var(31):=  0)    || 1           ;Offset X
+trigger1 = (var(32):=  0)    || 1           ;Offset Y
+trigger1 = (fvar(31):=  0.5) || 1           ;Scale X
+trigger1 = (fvar(32):=  0.5) || 1           ;Scale Y
+trigger1 = (fvar(33):= 90.0) || 1           ;Angle
+trigger1 = (fvar(34):=  0.0) || 1           ;Vel X
+trigger1 = (fvar(35):= -2.0) || 1           ;Vel Y
+trigger1 = (fvar(36):=  0.0) || 1           ;Accel X
+trigger1 = (fvar(37):=  0.1) || 1           ;Accel Y
+trigger1 = (var(39):= 999)   || 1           ;Color: Based of CS Common FX Pallettes (60000,0-179 & 60000, 999)
+
+[State 20610, VarSet: Ground Crack Vars]
+type = NULL
+trigger1 = !time
+trigger1 = (var(50):= 60601)    || 1       ;Cracked Earth Anim (Set to -1 to disable crack effect)
+trigger1 = (var(51):= -064)  || 1          ;Starting Opacity (0 : default, - less opaque, + more opaque. Keep the value between [-256,256] for best results)
+trigger1 = (var(52):= 64)     || 1         ;Fade Time (Fade time starts after var(0) Lifetime, must be a positive integer [>=1])
+trigger1 = (var(53):=var(51))|| 1          ;*Do Not Change* Initialize Fade Var
+trigger1 = (var(59):= 999)   || 1          ;Crack RemapPal
+trigger1 = (fvar(29):=  0.4) || 1          ;Scale X+Y
+
+[State 20610, ChangeState: Emitter]
+type = ChangeState
+trigger1 = !time
+value = 20619
+;------------------------------------------------------------------------------------------------------------------------------------------------------
+;Big Crack - Emitter
+[StateDef 20619]
+type = A
+physics = N
+movetype = I
+
+[State 20619, RemapPal: Crack Palette]
+type = RemapPal
+trigger1 = 1
+source = 60000,999
+dest = 60000,var(59)
+
+[State 20619, VarSet: Ground Crack FadeVar]
+type = NULL
+triggerall = time > var(0) && var(52)>0
+trigger1 = var(53):= (var(53)-(var(51)+256)/var(52)) || 1
+[State 20619, PalFX: FadeOut_CrackEffect]
+type = PalFX
+trigger1 = 1
+time = 1
+add = var(53),var(53),var(53)
+
+[State 20619, Explod: Cracks]
+type = Explod
+triggerall = var(50)>=0
+trigger1 = !time
+anim = var(50)
+id = 20619
+Postype = p1
+Pos = 0,0
+sprpriority = -5
+Bindtime = 0
+removetime = (var(0)+var(52))
+ownpal = 0
+scale = fvar(29),fvar(29)*0.75
+
+[State 20619, VarSet: Parent, Vels]
+type = NULL
+trigger1 = (fvar(10):= Parent,Vel X*0.35)|| 1;Parent, Vel X
+trigger1 = (fvar(11):=0.0)  || 1             ;Parent, Vel Y
+
+[State 20619, Explod: Dust]
+type = Explod
+trigger1 = time <= var(0)
+anim = var(5)+random%var(11)
+id = 60669
+Postype = p1
+Pos = floor(var(1)+(fvar(10)*time)+(-abs(var(3))+random%(var(3)*2-1))),floor((fvar(11)*time)+var(2)-time*fvar(8))
+sprpriority = -2+random%5
+Bindtime = 0
+ownpal = 1
+remappal = 60000, cond(var(37)<180,floor(var(37)+fvar(39))%180,var(37))
+scale = fvar(1)-(time*fvar(12)),fvar(2)-(time*fvar(13))
+angle = cond(fvar(3)>=0.000,fvar(3),random%360)
+vel = fvar(4),fvar(5)
+accel = fvar(6),fvar(7)
+
+[State 20619, Explod: Ring.1]
+type = Explod
+triggerall = var(20)!=0
+trigger1 = !time
+anim = var(6)
+id = 60609
+Postype = p1
+Pos = var(21),var(22)
+sprpriority = -4
+Bindtime = 0
+ownpal = 1
+remappal = 60000, var(38)
+angle = fvar(23)
+scale = fvar(21),fvar(22)
+vel = 0, 0
+accel = 0, 0
+
+[State 20619, Explod: Shockwave]
+type = Explod
+triggerall = var(30)!=0
+trigger1 = time%4=0 && time < 4*var(30)
+anim = var(7)
+id = 60609
+Postype = p1
+Pos = var(31),var(32)
+sprpriority = 2
+Bindtime = 0
+ownpal = 1
+remappal = 60000, var(39)
+angle = fvar(33)
+scale = fvar(31),fvar(32)
+vel = fvar(34), fvar(35)
+accel = fvar(36), fvar(37)
+
+[State 20619, AssertSpecial: NoShadow]
+type = AssertSpecial
+trigger1 = 1
+persistent = 1
+ignorehitpause = 1
+flag = noshadow
+
+[State 20619, DestroySelf]
+type = DestroySelf
+trigger1 = time >= var(0)+var(52)
+;---------------------------------------------------------------------------
 ;Destructo Disc/Kienzan Special
 [StateDef 22200]
 type = A
@@ -1466,9 +2181,9 @@ pausemovetime   = 65535
 supermovetime  = 65535
 accel = 0, -0.05
 
-[State 20919, Explod: Electricity]
+[State 20919, Explod: Electricity];Customized for PCell
 type = Explod
-triggerall = var(40) && var(1)>=0
+triggerall = (var(40) || stateno=[2510,2519]) && var(1)>=0
 triggerall = random%5=0
 trigger1 = fvar(38):=16||1
 trigger1 = fvar(39):=((random%360)*pi)/180||1;Angle_in_Radians
@@ -2202,7 +2917,7 @@ time = 1
 type = HitOverride
 trigger1 = 1
 attr = SCA,NP,SP,HP
-time = 1
+time = -1
 stateno = 73010
 ignorehitpause = 1
 
@@ -2210,10 +2925,10 @@ ignorehitpause = 1
 type = ChangeState
 trigger1 = MoveContact
 value = 73010
-;[State 73009, ChangeState:CommonFX-Explosion]
-;type = ChangeState
-;trigger1 = MoveReversed
-;value = var(4)+random%var(5)
+[State 73009, ChangeState:CommonFX-Explosion]
+type = ChangeState
+trigger1 = MoveReversed
+value = 70010;var(4)+random%var(5)
 
 [State 73009, PosSet]
 type = PosSet
@@ -2324,7 +3039,7 @@ value = var(4)+random%var(5)
 type = Changestate
 trigger1 = !time
 ;trigger1 = var(58) > 0
-value = prevstateno
+value = 73009
 ;------------------------------------------------------------------------------------------------------------------------------------------------------
 ;CUSTOM Directional Wind Force/WindTunnel Params (Gray Pal) Upwards
 ;Ideally these params should be copy pasted into a new state, or pull the anim and palette from parent defined vars.

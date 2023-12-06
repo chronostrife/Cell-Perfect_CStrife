@@ -733,7 +733,7 @@ trigger1 = (stateno = 810) && (time = [15,35])
 [State -1, Ground Slider.W/M/S]
 type = ChangeState
 value = 1200
-triggerall = ((statetype = S || statetype = C) && ctrl) || ((stateno = [200,260]) && movecontact)
+triggerall = ((statetype = S || statetype = C) && ctrl) || (((stateno = [200,260])||(stateno = [400,450])) && movecontact)
 trigger1 = (command = "FBF_a")
 trigger1 = var(20):=0||1
 trigger2 = (command = "FBF_b")
@@ -769,7 +769,7 @@ trigger3 = var(20):=2||1
 [State -1, Ascending Knee.W/M/S]
 type = ChangeState
 value = 1300
-triggerall = ((statetype = S || statetype = C) && ctrl) || ((stateno = [200,260]) && movecontact)
+triggerall = ((statetype = S || statetype = C) && ctrl) || (((stateno = [200,260])||(stateno = [400,450])) && movecontact)
 trigger1 = (command = "FD_a")
 trigger1 = var(20):=0||1
 trigger2 = (command = "FD_b")
@@ -825,7 +825,7 @@ trigger1 = (stateno = 3321) && movehit && time = [1,28]
 type = ChangeState
 value = 3335
 triggerall = (command = "a" && command = "x") && (var(23) = 3) && var(2)=2
-trigger1 = (stateno = 265) && movehit && time = [1,28]
+trigger1 = (stateno = 260) && movehit && time = [1,28]
 
 ; Sonic Kick Chain (From Rush Combo Finisher)
 ;[State -1, SonicKick.Chain]

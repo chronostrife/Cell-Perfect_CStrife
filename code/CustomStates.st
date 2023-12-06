@@ -2047,7 +2047,7 @@ type = SelfState
 trigger1 = pos y >= 0
 value = 5100
 ;----------------------------------------------------------------------------
-; Get Smashed/Thrown In To Ground State, Create Hole (Used by Perfect Cell and 16-2.0)
+; Get Smashed/Thrown In To Ground State, Create Hole (Used by Perfect Cell and 16 v2.0)
 [Statedef 997600]
 type    = A
 movetype= H
@@ -2081,7 +2081,7 @@ type = ChangeState
 trigger1 = pos y = 12
 value = 997601
 ;----------------------------------------------------------------------------
-; Get Smashed/Thrown In To Ground State, Underground/Vanished (Used by 16 and P Cell)
+; Get Smashed/Thrown In To Ground State, Underground/Vanished (Used by Perfect Cell and 16 v2.0)
 [Statedef 997601]
 type    = A
 movetype= H
@@ -2112,7 +2112,7 @@ type = PosSet
 trigger1 = 1
 y = 12
 ;----------------------------------------------------------------------------
-; Get Smashed/Thrown In To Ground State, Just Before Being Blasted Out of Ground
+; Get Smashed/Thrown In To Ground State, Just Before Being Blasted Out of Ground (Used by Perfect Cell and 16 v2.0)
 [Statedef 997602]
 type    = A
 movetype= H
