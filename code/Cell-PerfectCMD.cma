@@ -528,12 +528,28 @@ triggerall = var(2)=2
 triggerall = (command = "WorldCutter1" || command = "WorldCutter2" || command = "WorldCutter3" || command = "WorldCutter1b" || command = "WorldCutter2b" || command = "WorldCutter3b") && power >= 2000
 trigger1 = (statetype = S) && ctrl
 ;---------------------------------------------------------------------------
-;Desperation Assault Combo (Buff Combo) {Lv2} [Stance:Melee/Brawler/Human]
+;Desperation Assault Combo (Buff Combo) {Lv3} [Stance:Melee/Brawler/Human]
 [State -1, Desperation Assault Combo]
 type = ChangeState
 value = 2500
 triggerall = var(2)=1
-triggerall = (command = "WorldCutter1" || command = "WorldCutter2" || command = "WorldCutter3" || command = "WorldCutter1b" || command = "WorldCutter2b" || command = "WorldCutter3b") && power >= 2000
+triggerall = (command = "WorldCutter1" || command = "WorldCutter2" || command = "WorldCutter3" || command = "WorldCutter1b" || command = "WorldCutter2b" || command = "WorldCutter3b") && power >= 3000
+trigger1 = (statetype = S) && ctrl
+
+;Power Eruption (Standalone) {Lv3} [Stance:Melee/Brawler/Human] ;Testing Only
+[State -1, Power Eruption-StandAlone]
+type = null;ChangeState
+value = 2510
+triggerall = var(2)=1
+triggerall = (command = "DeathBeam1" || command = "DeathBeam2" || command = "DeathBeam2" || command = ""DeathBeam1b" || command = ""DeathBeam2b" || command = ""DeathBeam3b") && power >= 1000
+trigger1 = (statetype = S) && ctrl
+
+;Spirit Bomb (Standalone) {Lv3} [Stance:Melee/Brawler/Human] ;Testing Only
+[State -1, Spirit Bomb-StandAlone]
+type = ChangeState
+value = 2520
+triggerall = var(2)=1
+triggerall = (command = "DeathBeam1" || command = "DeathBeam2" || command = "DeathBeam2" || command = ""DeathBeam1b" || command = ""DeathBeam2b" || command = ""DeathBeam3b") && power >= 1000
 trigger1 = (statetype = S) && ctrl
 ;---------------------------------------------------------------------------
 ;DeathBeam Hyper {Lv1} [Stance:Range/Energy/Alien]
