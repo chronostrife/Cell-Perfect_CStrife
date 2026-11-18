@@ -3,6 +3,7 @@ name         = "Perfect Cell"
 displayname  = "Perfect Cell"
 versiondate  = 2022,12,04
 mugenversion = 1.1
+ikemenversion= 0.99
 author       = "Chrono_Strife"
 pal.defaults = 1,4,2,5,3,6
 localcoord   = 320.00,240.00    ;Character Coords

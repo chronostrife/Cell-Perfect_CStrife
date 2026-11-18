@@ -135,6 +135,334 @@
 ;Complete .AIR Animations Change--
 ;Find: "\[Begin Action 60"
 ;Replace: "[Begin Action 71"
+
+
+;------------------------------------------------------------------------------------------------------------------------------------------------------
+;Nu Explosion () - [] - Parameters
+[StateDef 60520]
+type = S
+movetype = I
+physics = N
+anim = 69999
+sprpriority = 2
+
+;-----------------
+;Init Constants
+;-----------------
+;Scale                - Typically X-Scale should always = Y-Scale. Increase/decrease values to resize sprites.
+;Angle Emitter Offset - Change the initial angle the emitters start shooting at. [0 is right facing, 90 is up.]
+;VelSet               - X and Y Velocity for something specific (ex. Lightning Strike). [rarely used]
+;Explosion Radius     - Maximum radius of explosion circle, use this in conjunction with scale.
+;Explosion Divider    - 'fvar(5)/fvar(6)' is the start size of the explosion [set 1.0 if unused]
+;Explosion Growth Mul - 'time*fvar(7)' is the rate of growth the explosion will have until it reaches max radius fvar(5) [set 0.0 if unused]
+;Note: The divider and growth multiplier can be used to create/prevent 'doughnut explosions'. 
+;An explosion will start at the origin and burst outwards, otherwise set to 1 and 0 respectively.
+[State 60520, FVar(0-7): Scale-Angle-Vel]
+type = NULL
+triggerall = !time
+trigger1 = (fvar(0):= 01.00)           || 1 ;X-Scale
+trigger1 = (fvar(1):= 01.00)           || 1 ;Y-Scale
+trigger1 = (fvar(2):= parent,fvar(30)) || 1 ;Angle Emitter Offset (degrees)
+trigger1 = (fvar(3):= 00.0)            || 1 ;VelSet X
+trigger1 = (fvar(4):=-02.0)            || 1 ;VelSet Y
+trigger1 = (fvar(5):= 20.0)            || 1 ;Explosion Radius 
+trigger1 = (fvar(6):= 1.0)             || 1 ;Explosion Radius Start Size Divider
+trigger1 = (fvar(7):= 2.0)             || 1 ;Explosion Radius Growth Multiplier
+
+[State 60520, Var(50-59): Init]
+type = NULL
+trigger1 = (var(50):= 48)||1 ;LifeTime (should be atleast as high as NumExplodPerEmitter Max Value)
+trigger1 = (var(51):= 0) ||1 ;Time (Always 0)
+trigger1 = (var(52):= 0) ||1 ;LoopCount (Always 0)
+trigger1 = (var(58):= 9) ||1 ;Emission Cone Modifier (1-9 for wider cone of sparks)
+trigger1 = (var(59):= stateno) ||1 ;PrevStateNo
+
+;Animation variables, change these to replace animations no other ChangeAnim, or Explod Anim changes necessary beyond this
+[State 60520, AnimNo.VarSet(0-9)]
+type = NULL
+trigger1 = (var(0):= 60854) ||1 ;Burst Flash
+trigger1 = (var(1):= 60510) ||1 ;Explosion Emitter
+trigger1 = (var(2):= 60196) ||1 ;Tracer Lines Emitter Anim
+trigger1 = (var(3):= 60197) ||1 ;Disperse Shards Anim
+trigger1 = (var(4):= 60194) ||1 ;Light Effect Anim
+trigger1 = (var(5):= 60195) ||1 ;Ring Effect Anim
+trigger1 = (var(6):= 60690) ||1 ;Smoke Effect Anim
+
+;Number of Emitters Per Emitter Type (Number of Explod States active per effect)
+[State 60520, NumEmitter.VarSet(10-19)]
+type = NULL
+trigger1 = (var(10):= 1) ||1 ;Burst Flash         (0: Disable or 1: Enable)
+trigger1 = (var(11):= 4) ||1 ;Explosion Emitter   (Pick a value between 0-X) X can be no greater than 999 (mugen limitation)
+trigger1 = (var(12):= 2) ||1 ;Tracer Lines Emitter(Pick a value between 0-X)
+trigger1 = (var(13):= 3) ||1 ;Disperse Shards     (Pick a value between 0-X)
+trigger1 = (var(14):= 1) ||1 ;Light Effect        (0: Disable or 1: Enable)
+trigger1 = (var(15):= 3) ||1 ;Ring Emitter        (Pick a value between 0-3) (The Ring emitter is special, 1-3 angle differently, at +90 and +45 degrees)
+trigger1 = (var(16):= 4) ||1 ;Smoke Effect Emitter(Pick a value between 0-X)
+
+;Number of Explods to spawn per emitter (1 explod per tick per emitter)
+;If Hitspark Lifetime is exceeded by these values, then it will go by lifetime
+[State 60520, NumExplodPerEmitter.VarSet(20-29)]
+type = NULL
+trigger1 = (var(20):= 1) ||1 ;Burst Flash         {not used}
+trigger1 = (var(21):=36) ||1 ;Explosion Emitter   (Pick a value between 1-lifetime)
+trigger1 = (var(22):= 16)||1 ;Tracer Lines Emitter(Pick a value between 1-lifetime)
+trigger1 = (var(23):= 14)||1 ;Disperse Shards     (Pick a value between 1-lifetime)
+trigger1 = (var(24):= 1) ||1 ;Light Effect        {not used}
+trigger1 = (var(25):= 0) ||1 ;Ring Emitter        {not used}
+trigger1 = (var(26):=26) ||1 ;Smoke Effect Emitter(Pick a value between lifetime-1), will start spawning at {lifetime}-{value}
+
+;Pallette Map is based off a Hue Scale of 0-179.
+;After 179 it loops back to 0 to become base Red again.
+;Anything after 179, if the value exists, follows no pattern currently.
+;Default Pal GroupNo is 60000. Default Pallete for single color gradients is grayscale.
+;[Red      :000][Orange   :015][Yellow   :030]
+;[Ylw-Green:045][Green    :060][Turquoise:075]
+;[Cyan     :090][Cyan-Blue:105][Blue     :120]
+;[Blue-Viol:135][Violet   :150][Magenta  :165]
+;[Grayscale:999]
+[State 60520, PalNo.VarSet(30-39)]
+type = NULL
+trigger1 = (var(30):= 999)||1 ;Burst Flash
+trigger1 = (var(31):= 100)||1 ;Gradient Glow/Lighting Effect (centered on hitspark)
+trigger1 = (var(32):= 100)||1 ;Explosion Emitter    {var(10)>=1} [Explosion Emitter]
+trigger1 = (var(33):= 008)||1 ;Tracer Lines Emitter {var(11)>=1} [Tracer Shock]
+trigger1 = (var(34):= 000)||1 ;Disperse Shard   {var(12)>=1} [Disperse Shard]
+trigger1 = (var(35):= 999)||1 ;Ring Emitter
+[State 60520, RandomPalAdd.VarSet(40-49)]
+type = NULL
+trigger1 = (var(40):= 000)||1 ;Burst Flash PalAdd Random
+trigger1 = (var(41):= 000)||1 ;Gradient Glow/Lighting Effect PalAdd Random
+trigger1 = (var(42):= 002)||1 ;Explosion PalAdd Random
+trigger1 = (var(43):= 014)||1 ;Tracer PalAdd Random
+trigger1 = (var(44):= 008)||1 ;Disperse Shard PalAdd Random
+trigger1 = (var(45):= 000)||1 ;Ring Emitter PalAdd Random
+[State 60520, PalAddOverTime.FVarSet(30-39)]
+type = NULL
+trigger1 = (fvar(30):= 0.0)||1 ;{not used}
+trigger1 = (fvar(31):= 0.0)||1 ;{not used}
+trigger1 = (fvar(32):= 0.1)||1 ;Explosion PalAdd over time ('time*fvar(35)' per tick)
+trigger1 = (fvar(33):= 0.0)||1 ;Tracer PalAdd over time
+trigger1 = (fvar(34):= 0.0)||1 ;Disperse Shard over time
+trigger1 = (fvar(35):= 0.0)||1 ;{not used}
+
+;In Use Vars - {not used} vars are free to use for whatever you need. 
+;Check the code above to see if the are free animation, emitter, an pallette variables too.
+;If variable could be called "var(x_scale)" or "$cs_xscale" this code would be alot nicer. Elecbyte, please deliver us from variable hell!
+;var(00-09)    -- Animations for Emitters
+;var(10-19)  -- Num Emitter of a Given Anim Type
+;var(20-29)  -- Num Explods per Emitter
+;var(30-39)  -- PalNo
+;var(40-49)  -- PalAdd Random
+;var(50)     -- Lifetime
+;var(51)     -- Time
+;var(52)     -- LoopCount
+;var(58)     -- Cone of Emission Multiplier
+;var(59)     -- Range Correction
+;fvar(01-07)   -- Scale/Angle/Vel/Radius/Radius Divide/Radius Growth Multiplier
+;fvar(08-09)   -- {not used}
+;fvar(10-13) -- Emitter Angle/Vel/Scale/Pos
+;fvar(19) -- Emitter VelMul Randomizer
+;fvar(14-18) -- {not used}
+;fvar(20-29) -- {not used}
+;fvar(30-39) -- PalAdd Over Time
+
+[State 60520, ChangeState]
+type = ChangeState
+trigger1 = !time
+value = 60529
+
+;------------------------------------------------------------------------------------------------------------------------------------------------------
+;nu Explosion - Emitter
+[StateDef 60529]
+type = A
+physics = N
+movetype = A
+velset = fvar(3), fvar(4)
+anim = 69999
+ctrl = 0
+sprpriority = 3
+
+;The x,y coords on the circumfrence are:
+;x = cx + (r * cos(a))
+;y = cy + (r * sin(a))
+;Where cx,cy are the origin/offset of the circle.
+;r: is the radius [var(2)]
+;a: is the angle (in radians) [fvar(0)]
+
+;Growing circle: trigger1 = fvar(25):= ((random%360)*pi)/180 || 1      ;Angle_in_Radians
+;         pos=-floor(0 + ((fvar(5)+time) * cos(fvar(25)))),-floor(0 + ((fvar(5)+time) * sin(fvar(25))))
+;Spiral: trigger1 = fvar(25):= ((time*5)*pi)/180 || 1                  ;Angle_in_Radians
+;         pos=-floor(0 + ((fvar(5)+time) * cos(fvar(25)))),-floor(0 + ((fvar(5)+time) * sin(fvar(25))))
+;Twin Dragon Semi Spiral: trigger1 = fvar(25):= ((fvar(5):=time)*pi)/180 || 1                  ;Angle_in_Radians
+;		pos = floor(0 + ((fvar(5)+time) * cos(fvar(25)))),floor(0 + ((fvar(5)+time) * sin(fvar(25))))
+;Basic Small:
+;trigger1 = fvar(25):= ((random%360)*pi)/180 || 1                      ;Angle_in_Radians
+;pos=-floor(0 + ((fvar(5)) * cos(fvar(25)))),-floor(0 + ((fvar(5)) * sin(fvar(25))))
+;vel = 0,-(2.4*fvar(1))+random%ceil(240*fvar(1))*0.001
+;accel = -(0.4*fvar(0))+random%ceil(810*fvar(0))*0.001,-(0.4*fvar(1))+random%ceil(810*fvar(1))*0.001
+
+[State 60529, VarSet: PrevStateNo]
+type = Null
+triggerall = !var(51) && !var(52)
+trigger1 = var(59):=PrevStateNo
+
+[State 60529, ChangeState: TimeLoop]
+type = ChangeState
+triggerall = time
+trigger1 = var(51):=var(51)+1
+trigger1 = var(52):=0 ||1
+value = stateno
+
+[State 60529, Explod: Burst Flash]
+type = Explod
+triggerall = !var(51)
+trigger1 = var(52)<var(10)
+anim = var(0)
+id = 60500
+Postype = p1
+Pos = 0, floor(-4*fvar(1))
+sprpriority = 4
+Bindtime = 0
+ownpal = 1
+remappal = 60000, (var(30)+random%(var(40)+1))%180
+scale = fvar(0),fvar(1)
+		 
+[State 60529, Explod: Explosion];Emitter
+type = Explod
+triggerall = var(52)<var(11)                             ;Number of Emitters
+trigger1 = var(51)<var(21)                               ;Number to Spawn per Emitter
+trigger1 = fvar(10):= ((random%360)*pi)/180||1           ;Angle_in_Radians
+trigger1 = fvar(13):= (var(51)*fvar(7)+(fvar(5)/fvar(6)))||1;Explosion Radius Resize
+anim = var(1)+random%4
+id = 60510
+facing = 1*(random%2*-1)
+postype = p1
+pos=floor(0 + fvar(13) * cos(fvar(10))),-floor(0 + fvar(13) * sin(fvar(10)));floor(0 + (cond(fvar(13)<=fvar(5),fvar(13),fvar(5)) * cos(fvar(10)))),-floor(0 + (cond(fvar(13)<=fvar(5),fvar(13),fvar(5)) * sin(fvar(10))))*(1.0-(var(51)*0.08))
+sprpriority = 2
+ownpal=1
+remappal = 60000, (var(32)+random%(var(42)+1)+floor(var(51)*fvar(32))+180)%180
+angle = random%360
+scale = fvar(0),fvar(1)
+vel = 0,-(2.4*fvar(1))+random%ceil(240*fvar(1))*0.001
+accel = 0,-(0.4*fvar(1))+random%ceil(810*fvar(1))*0.001
+
+[State DEBUG: DisplayToClipboard]
+type = DisplayToClipboard
+trigger1 = 1
+text = "var(51)=%d,<var(21)=%d,fvar(13)=%d,x=%d,pal=%d"
+params = var(51),var(21),fvar(13),floor(0 + fvar(13) * cos(fvar(10))),(var(32)+random%(var(42)+1)+floor(var(51)*fvar(32)))%180;floor(0 + (cond(fvar(13)<=fvar(5),fvar(13),fvar(5)) * cos(fvar(10)))),-floor(0 + (cond(fvar(13)<=fvar(5),fvar(13),fvar(5)) * sin(fvar(10))))
+
+[State 60529, Explod: Tracer];Emitter
+type = null;Explod
+triggerall = var(52)<var(12)                             ;Number of Emitters
+trigger1 = var(51)<var(22)                               ;Number to Spawn per Emitter
+trigger1 = fvar(10):= random%360||1                      ;Angle (TracerShock/TracerLine)
+trigger1 = fvar(11):= (fvar(10)*(3.142/180))||1          ;Vel/Accel (TracerShock/TracerLine)
+trigger1 = fvar(12):= ((random%11)*0.005)||1             ;Scale Adjuster (random)
+trigger1 = fvar(19):= 5.0-((random)*0.0015)||1           ;Velocity Randomize Multiplier VarSet
+anim = var(2)
+id = 60520
+Postype = p1
+Pos = 0, 0
+sprpriority = 3
+Bindtime = 0
+ownpal = 1
+remappal = 60000, (var(33)+random%(var(43)+1)+floor(var(51)*fvar(33))+180)%180
+scale = fvar(0)-fvar(12),fvar(1)-fvar(12)
+angle = fvar(10)
+vel = cos(fvar(11))*fvar(19), -sin(fvar(11))*fvar(19)
+accel = -cos(fvar(11))*fvar(19)*0.08, sin(fvar(11))*fvar(19)*0.08
+
+[State 60529, Explod: DisperseShards];Emitter
+type = null;Explod
+triggerall = var(52)<var(13)                              ;Number of Emitters
+trigger1 = var(51)<var(23)                                ;Number to Spawn per Emitter
+trigger1 = fvar(10):= ((random%360)*pi)/180||1            ;Angle
+trigger1 = fvar(11):= (random%360)*(3.142/180)||1         ;Vel/Accel
+trigger1 = fvar(12):=(fvar(0)*0.3)+((random%11)*0.01)||1  ;Scale
+trigger1 = fvar(19):= (20.0*fvar(12))-((random)*0.0015)||1;Velocity Randomize Multiplier VarSet
+anim = var(3)
+id = 60530
+Postype = p1
+pos=floor(0 + ((fvar(5)) * cos(fvar(10)))),-floor(0 + ((fvar(5)) * sin(fvar(10))))
+sprpriority = 3
+Bindtime = 0
+ownpal = 1
+remappal = 60000, (var(34)+random%(var(44)+1)+floor(var(51)*fvar(34))+180)%180
+scale = fvar(12),fvar(12)
+vel = cos(fvar(11))*fvar(19),-sin(fvar(11))*fvar(19)
+accel = -cos(fvar(11))*0.075, 0.06
+angle = random%360
+
+[State 60529, Explod: Light Effect]
+type = Explod
+triggerall = !var(51)
+trigger1 = var(52)<var(14)
+anim = var(4)
+id = 60540
+Postype = p1
+Pos = 0, floor(-8*fvar(1))
+sprpriority = 2
+Bindtime = 0
+ownpal = 1
+remappal = 60000, (var(31)+random%(var(31)+1))%180
+scale = fvar(0),fvar(1)
+
+[State 60529, Explod: Pulse_Rings]
+type = Explod
+triggerall = var(51)=1
+trigger1 = var(15)>=1 && var(52)=1 && (fvar(10):=(-60+random%121)||1)
+trigger2 = var(15)>=2 && var(52)=2 && (fvar(10):=fvar(10)+120.0||1)
+trigger3 = var(15)>=3 && var(52)=3 && (fvar(10):=fvar(10)-60.0||1)
+anim = var(5)
+id = 60550
+Postype = p1
+Pos = 0,floor(-8*fvar(1));cond(var(51)<=20,0,floor(-14+random%29*fvar(0))), cond(var(51)<=20,0,floor(-14+random%29*fvar(1)))+floor(-8*fvar(1))
+sprpriority = 3
+Bindtime = 0
+ownpal = 1
+remappal = 60000, (var(35)+random%(var(45)+1)+180)%180
+scale = fvar(0),fvar(1)
+angle = fvar(10)
+
+[State 60529, Explod: Smoke];Emitter
+type = Explod
+;triggerall = var(51)>=var(50)-var(26)                    ;Start spawning when time > {lifetime}-{emitterVar}
+triggerall = var(52)<var(16)                             ;Number of Emitters
+trigger1 = var(51)<var(26)                               ;Number to Spawn per Emitter
+trigger1 = fvar(10):= ((random%360)*pi)/180||1           ;Angle_in_Radians
+trigger1 = fvar(13):= (var(51)*fvar(7)+(fvar(5)/fvar(6)))||1;Explosion Radius Resize
+anim = var(6)+random%2
+id = 60690
+postype = p1
+pos=floor(0 + fvar(13) * cos(fvar(10))),-abs(floor(0 + fvar(13) * sin(fvar(10))))
+sprpriority = 2
+ownpal=1
+;remappal = 60000, 999
+angle = -26+random%59
+scale = fvar(0)*0.5,fvar(1)*0.5
+vel = 0,-(2.4*fvar(1))+random%ceil(240*fvar(1))*0.002
+accel = 0,-(0.4*fvar(1))+random%ceil(810*fvar(1))*0.002
+
+[State 60529, AssertSpecial: NoShadow]
+type = AssertSpecial
+trigger1 = 1
+persistent = 1
+ignorehitpause = 1
+flag = noshadow
+
+[State 60529, ChangeState: EmitterLoop];Loop within single tick
+type = ChangeState
+trigger1 = var(52)<var(10) || var(52)<var(11) || var(52)<var(12) || var(52)<var(13) || var(52)<var(14)
+trigger1 = var(52):=var(52)+1 ||1
+value = stateno
+
+[State 60529, DestroySelf]
+type = DestroySelf
+trigger1 = var(51)>var(50)
+
+
+
 ;======================================================================================================================================================
 ;Hit Sparks
 ;======================================================================================================================================================
@@ -1387,7 +1715,7 @@ value = (parent, facing)
 type = Explod
 trigger1 = !var(56) && !var(57)
 Anim = var(1)
-Id = 11070
+id = 11070
 Postype = p1
 Pos = 0, 0
 sprpriority = 3
@@ -1406,7 +1734,7 @@ trigger1 = fvar(10):=fvar(2)+(-(var(58)*50)+random%(var(58)*100+5))*0.2 ||1   ;A
 trigger1 = fvar(11):=fvar(10)*(3.142/180) ||1                                 ;Velocity/Accel
 trigger1 = fvar(19):= 6.5-((random)*0.001) || 1                               ;Velocity Randomize Multiplier VarSet
 anim = var(2)
-Id = 11072
+id = 11072
 Postype = p1
 Pos = 0, 0
 sprpriority = 3
@@ -1426,7 +1754,7 @@ trigger1 = fvar(10):= (random%360)*(3.142/180) ||1                            ;T
 trigger1 = fvar(11):= 3.0-((random)*0.0025) ||1                               ;Trajectory VelMul
 trigger1 = fvar(12):=(fvar(0)*0.3)+((random%11)*0.01) ||1                     ;Scale VarSet
 anim = var(3)
-Id = 11080
+id = 11080
 Postype = p1
 Pos = 0, 0
 sprpriority = 3
@@ -2774,7 +3102,7 @@ value = (fvar(14)*(3.142/180))
 type = Explod
 trigger1 = !time
 Anim = var(1)
-Id = 11159
+id = 11159
 Postype = p1
 Pos = 0, 0
 sprpriority = 3
@@ -2792,7 +3120,7 @@ trigger1 = (time = [0,(var(10)-1)])
 trigger1 = var(59) :=((var(33)-var(50))+random%(var(50)*2+1)) || 1;Remappal VarSet
 trigger1 = fvar(39):= 6.5-((random)*0.001) || 1                   ;Velocity Randomize Multiplier VarSet
 anim = var(2)
-Id = 11072
+id = 11072
 Postype = p1
 Pos = 0, 0
 sprpriority = 3
@@ -2810,7 +3138,7 @@ trigger1 = (time = [0,(var(10)-1)])
 trigger1 = var(59) :=((var(34)-var(50))+random%(var(50)*2+1)) || 1;Remappal VarSet
 trigger1 = fvar(39):= 6.5-((random)*0.001) || 1                   ;Velocity Randomize Multiplier VarSet
 anim = var(2)
-Id = 11072
+id = 11072
 Postype = p1
 Pos = 0, 0
 sprpriority = 3
@@ -2828,7 +3156,7 @@ trigger1 = (time = [0,(var(10)-1)])
 trigger1 = var(59) :=((var(35)-var(50))+random%(var(50)*2+1)) || 1;Remappal VarSet
 trigger1 = fvar(39):= 6.5-((random)*0.001) || 1                   ;Velocity Randomize Multiplier VarSet
 anim = var(2)
-Id = 11072
+id = 11072
 Postype = p1
 Pos = 0, 0
 sprpriority = 3
@@ -2849,7 +3177,7 @@ trigger1 = fvar(29):=(fvar(0)*0.3)+((random%11)*0.01) || 1        ;Scale VarSet
 trigger1 = fvar(27):= (random%360)*(3.142/180) || 1               ;Trajectory Angle
 trigger1 = fvar(28):= 3.0-((random)*0.0025) || 1                  ;Trajectory VelMul
 anim = var(3)
-Id = 11080
+id = 11080
 Postype = p1
 Pos = 0, 0
 sprpriority = 3
@@ -2869,7 +3197,7 @@ trigger1 = fvar(29):=(fvar(0)*0.3)+((random%11)*0.01) || 1        ;Scale VarSet
 trigger1 = fvar(27):= (random%360)*(3.142/180) || 1               ;Trajectory Angle
 trigger1 = fvar(28):= 3.0-((random)*0.0025) || 1                  ;Trajectory VelMul
 anim = var(3)
-Id = 11080
+id = 11080
 Postype = p1
 Pos = 0, 0
 sprpriority = 3
@@ -2889,7 +3217,7 @@ trigger1 = fvar(29):=(fvar(0)*0.3)+((random%11)*0.01) || 1        ;Scale VarSet
 trigger1 = fvar(27):= (random%360)*(3.142/180) || 1               ;Trajectory Angle
 trigger1 = fvar(28):= 3.0-((random)*0.0025) || 1                  ;Trajectory VelMul
 anim = var(3)
-Id = 11080
+id = 11080
 Postype = p1
 Pos = 0, 0
 sprpriority = 3
@@ -5505,6 +5833,7 @@ trigger1 = (var(2):= 60196) ||1 ;Tracer Lines Emitter Anim
 trigger1 = (var(3):= 60197) ||1 ;Disperse Shards Anim
 trigger1 = (var(4):= 60194) ||1 ;Light Effect Anim
 trigger1 = (var(5):= 60195) ||1 ;Ring Effect Anim
+trigger1 = (var(6):= 60690) ||1 ;Smoke Effect Anim
 
 ;Number of Emitters Per Emitter Type (Number of Explod States active per effect)
 [State 60500, NumEmitter.VarSet(10-19)]
@@ -5515,6 +5844,7 @@ trigger1 = (var(12):= 0) ||1 ;Tracer Lines Emitter(Pick a value between 0-X)
 trigger1 = (var(13):= 2) ||1 ;Disperse Shards     (Pick a value between 0-X)
 trigger1 = (var(14):= 1) ||1 ;Light Effect        (0: Disable or 1: Enable)
 trigger1 = (var(15):= 0) ||1 ;Ring Emitter        (Pick a value between 0-3) (The Ring emitter is special, 1-3 angle differently, at +90 and +45 degrees)
+trigger1 = (var(16):= 1) ||1 ;Smoke Effect Emitter(Pick a value between 0-X)
 
 ;Number of Explods to spawn per emitter (1 explod per tick per emitter)
 ;If Explosion Lifetime is exceeded by these values, then it will go by lifetime
@@ -5526,6 +5856,7 @@ trigger1 = (var(22):= 1) ||1 ;Tracer Lines Emitter(Pick a value between 1-lifeti
 trigger1 = (var(23):= 2) ||1 ;Disperse Shards     (Pick a value between 1-lifetime)
 trigger1 = (var(24):= 1) ||1 ;Light Effect        {not used}
 trigger1 = (var(25):= 0) ||1 ;Ring Emitter        {not used}
+trigger1 = (var(26):= 3) ||1 ;Smoke Effect Emitter(Pick a value between lifetime-1), will start spawning at {lifetime}-{value}
 
 ;Pallette Map is based off a Hue Scale of 0-179.
 ;After 179 it loops back to 0 to become base Red again.
@@ -5634,6 +5965,7 @@ trigger1 = (var(2):= 60196) ||1 ;Tracer Lines Emitter Anim
 trigger1 = (var(3):= 60197) ||1 ;Disperse Shards Anim
 trigger1 = (var(4):= 60194) ||1 ;Light Effect Anim
 trigger1 = (var(5):= 60195) ||1 ;Ring Effect Anim
+trigger1 = (var(6):= 60690) ||1 ;Smoke Effect Anim
 
 ;Number of Emitters Per Emitter Type (Number of Explod States active per effect)
 [State 60501, NumEmitter.VarSet(10-19)]
@@ -5644,6 +5976,7 @@ trigger1 = (var(12):= 1) ||1 ;Tracer Lines Emitter(Pick a value between 0-X)
 trigger1 = (var(13):= 3) ||1 ;Disperse Shards     (Pick a value between 0-X)
 trigger1 = (var(14):= 1) ||1 ;Light Effect        (0: Disable or 1: Enable)
 trigger1 = (var(15):= 1) ||1 ;Ring Emitter        (Pick a value between 0-3) (The Ring emitter is special, 1-3 angle differently, at +90 and +45 degrees)
+trigger1 = (var(16):= 1) ||1 ;Smoke Effect Emitter(Pick a value between 0-X)
 
 ;Number of Explods to spawn per emitter (1 explod per tick per emitter)
 ;If Hitspark Lifetime is exceeded by these values, then it will go by lifetime
@@ -5655,6 +5988,7 @@ trigger1 = (var(22):= 3) ||1 ;Tracer Lines Emitter(Pick a value between 1-lifeti
 trigger1 = (var(23):= 2) ||1 ;Disperse Shards     (Pick a value between 1-lifetime)
 trigger1 = (var(24):= 1) ||1 ;Light Effect        {not used}
 trigger1 = (var(25):= 0) ||1 ;Ring Emitter        {not used}
+trigger1 = (var(26):= 4) ||1 ;Smoke Effect Emitter(Pick a value between lifetime-1), will start spawning at {lifetime}-{value}
 
 ;Pallette Map is based off a Hue Scale of 0-179.
 ;After 179 it loops back to 0 to become base Red again.
@@ -5764,6 +6098,7 @@ trigger1 = (var(2):= 60196) ||1 ;Tracer Lines Emitter Anim
 trigger1 = (var(3):= 60197) ||1 ;Disperse Shards Anim
 trigger1 = (var(4):= 60194) ||1 ;Light Effect Anim
 trigger1 = (var(5):= 60195) ||1 ;Ring Effect Anim
+trigger1 = (var(6):= 60690) ||1 ;Smoke Effect Anim
 
 ;Number of Emitters Per Emitter Type (Number of Explod States active per effect)
 [State 60502, NumEmitter.VarSet(10-19)]
@@ -5774,6 +6109,7 @@ trigger1 = (var(12):= 2) ||1 ;Tracer Lines Emitter(Pick a value between 0-X)
 trigger1 = (var(13):= 3) ||1 ;Disperse Shards     (Pick a value between 0-X)
 trigger1 = (var(14):= 1) ||1 ;Light Effect        (0: Disable or 1: Enable)
 trigger1 = (var(15):= 2) ||1 ;Ring Emitter        (Pick a value between 0-3) (The Ring emitter is special, 1-3 angle differently, at +90 and +45 degrees)
+trigger1 = (var(16):= 2) ||1 ;Smoke Effect Emitter(Pick a value between 0-X)
 
 ;Number of Explods to spawn per emitter (1 explod per tick per emitter)
 ;If Hitspark Lifetime is exceeded by these values, then it will go by lifetime
@@ -5785,6 +6121,7 @@ trigger1 = (var(22):= 2) ||1 ;Tracer Lines Emitter(Pick a value between 1-lifeti
 trigger1 = (var(23):= 3) ||1 ;Disperse Shards     (Pick a value between 1-lifetime)
 trigger1 = (var(24):= 1) ||1 ;Light Effect        {not used}
 trigger1 = (var(25):= 0) ||1 ;Ring Emitter        {not used}
+trigger1 = (var(26):= 3) ||1 ;Smoke Effect Emitter(Pick a value between lifetime-1), will start spawning at {lifetime}-{value}
 
 ;Pallette Map is based off a Hue Scale of 0-179.
 ;After 179 it loops back to 0 to become base Red again.
@@ -5893,6 +6230,7 @@ trigger1 = (var(2):= 60196) ||1 ;Tracer Lines Emitter Anim
 trigger1 = (var(3):= 60197) ||1 ;Disperse Shards Anim
 trigger1 = (var(4):= 60194) ||1 ;Light Effect Anim
 trigger1 = (var(5):= 60195) ||1 ;Ring Effect Anim
+trigger1 = (var(6):= 60690) ||1 ;Smoke Effect Anim
 
 ;Number of Emitters Per Emitter Type (Number of Explod States active per effect)
 [State 60503, NumEmitter.VarSet(10-19)]
@@ -5903,6 +6241,7 @@ trigger1 = (var(12):= 2) ||1 ;Tracer Lines Emitter(Pick a value between 0-X)
 trigger1 = (var(13):= 4) ||1 ;Disperse Shards     (Pick a value between 0-X)
 trigger1 = (var(14):= 1) ||1 ;Light Effect        (0: Disable or 1: Enable)
 trigger1 = (var(15):= 2) ||1 ;Ring Emitter        (Pick a value between 0-3) (The Ring emitter is special, 1-3 angle differently, at +90 and +45 degrees)
+trigger1 = (var(16):= 2) ||1 ;Smoke Effect Emitter(Pick a value between 0-X)
 
 ;Number of Explods to spawn per emitter (1 explod per tick per emitter)
 ;If Hitspark Lifetime is exceeded by these values, then it will go by lifetime
@@ -5914,6 +6253,7 @@ trigger1 = (var(22):= 3) ||1 ;Tracer Lines Emitter(Pick a value between 1-lifeti
 trigger1 = (var(23):= 3) ||1 ;Disperse Shards     (Pick a value between 1-lifetime)
 trigger1 = (var(24):= 1) ||1 ;Light Effect        {not used}
 trigger1 = (var(25):= 0) ||1 ;Ring Emitter        {not used}
+trigger1 = (var(26):= 5) ||1 ;Smoke Effect Emitter(Pick a value between lifetime-1), will start spawning at {lifetime}-{value}
 
 ;Pallette Map is based off a Hue Scale of 0-179.
 ;After 179 it loops back to 0 to become base Red again.
@@ -6022,6 +6362,7 @@ trigger1 = (var(2):= 60196) ||1 ;Tracer Lines Emitter Anim
 trigger1 = (var(3):= 60197) ||1 ;Disperse Shards Anim
 trigger1 = (var(4):= 60194) ||1 ;Light Effect Anim
 trigger1 = (var(5):= 60195) ||1 ;Ring Effect Anim
+trigger1 = (var(6):= 60690) ||1 ;Smoke Effect Anim
 
 ;Number of Emitters Per Emitter Type (Number of Explod States active per effect)
 [State 60504, NumEmitter.VarSet(10-19)]
@@ -6032,6 +6373,7 @@ trigger1 = (var(12):= 2) ||1 ;Tracer Lines Emitter(Pick a value between 0-X)
 trigger1 = (var(13):= 3) ||1 ;Disperse Shards     (Pick a value between 0-X)
 trigger1 = (var(14):= 1) ||1 ;Light Effect        (0: Disable or 1: Enable)
 trigger1 = (var(15):= 3) ||1 ;Ring Emitter        (Pick a value between 0-3) (The Ring emitter is special, 1-3 angle differently, at +90 and +45 degrees)
+trigger1 = (var(16):= 3) ||1 ;Smoke Effect Emitter(Pick a value between 0-X)
 
 ;Number of Explods to spawn per emitter (1 explod per tick per emitter)
 ;If Hitspark Lifetime is exceeded by these values, then it will go by lifetime
@@ -6043,6 +6385,7 @@ trigger1 = (var(22):= 5) ||1 ;Tracer Lines Emitter(Pick a value between 1-lifeti
 trigger1 = (var(23):= 5) ||1 ;Disperse Shards     (Pick a value between 1-lifetime)
 trigger1 = (var(24):= 1) ||1 ;Light Effect        {not used}
 trigger1 = (var(25):= 0) ||1 ;Ring Emitter        {not used}
+trigger1 = (var(26):= 7) ||1 ;Smoke Effect Emitter(Pick a value between lifetime-1), will start spawning at {lifetime}-{value}
 
 ;Pallette Map is based off a Hue Scale of 0-179.
 ;After 179 it loops back to 0 to become base Red again.
@@ -6151,6 +6494,7 @@ trigger1 = (var(2):= 60196) ||1 ;Tracer Lines Emitter Anim
 trigger1 = (var(3):= 60197) ||1 ;Disperse Shards Anim
 trigger1 = (var(4):= 60194) ||1 ;Light Effect Anim
 trigger1 = (var(5):= 60195) ||1 ;Ring Effect Anim
+trigger1 = (var(6):= 60690) ||1 ;Smoke Effect Anim
 
 ;Number of Emitters Per Emitter Type (Number of Explod States active per effect)
 [State 60505, NumEmitter.VarSet(10-19)]
@@ -6161,6 +6505,7 @@ trigger1 = (var(12):= 2) ||1 ;Tracer Lines Emitter(Pick a value between 0-X)
 trigger1 = (var(13):= 3) ||1 ;Disperse Shards     (Pick a value between 0-X)
 trigger1 = (var(14):= 1) ||1 ;Light Effect        (0: Disable or 1: Enable)
 trigger1 = (var(15):= 3) ||1 ;Ring Emitter        (Pick a value between 0-3) (The Ring emitter is special, 1-3 angle differently, at +90 and +45 degrees)
+trigger1 = (var(16):= 4) ||1 ;Smoke Effect Emitter(Pick a value between 0-X)
 
 ;Number of Explods to spawn per emitter (1 explod per tick per emitter)
 ;If Hitspark Lifetime is exceeded by these values, then it will go by lifetime
@@ -6172,6 +6517,7 @@ trigger1 = (var(22):= 6) ||1 ;Tracer Lines Emitter(Pick a value between 1-lifeti
 trigger1 = (var(23):= 6) ||1 ;Disperse Shards     (Pick a value between 1-lifetime)
 trigger1 = (var(24):= 1) ||1 ;Light Effect        {not used}
 trigger1 = (var(25):= 0) ||1 ;Ring Emitter        {not used}
+trigger1 = (var(26):= 9) ||1 ;Smoke Effect Emitter(Pick a value between lifetime-1), will start spawning at {lifetime}-{value}
 
 ;Pallette Map is based off a Hue Scale of 0-179.
 ;After 179 it loops back to 0 to become base Red again.
@@ -6233,7 +6579,7 @@ type = ChangeState
 trigger1 = !time
 value = 60549
 ;------------------------------------------------------------------------------------------------------------------------------------------------------
-;Standard Explosion (Orange) - [Massive] - Parameters
+;Standard Explosion (Orange) - [Very Large+] - Parameters
 [StateDef 60506]
 type = S
 movetype = I
@@ -6281,6 +6627,7 @@ trigger1 = (var(2):= 60196) ||1 ;Tracer Lines Emitter Anim
 trigger1 = (var(3):= 60197) ||1 ;Disperse Shards Anim
 trigger1 = (var(4):= 60194) ||1 ;Light Effect Anim
 trigger1 = (var(5):= 60195) ||1 ;Ring Effect Anim
+trigger1 = (var(6):= 60690) ||1 ;Smoke Effect Anim
 
 ;Number of Emitters Per Emitter Type (Number of Explod States active per effect)
 [State 60506, NumEmitter.VarSet(10-19)]
@@ -6291,6 +6638,7 @@ trigger1 = (var(12):= 2) ||1 ;Tracer Lines Emitter(Pick a value between 0-X)
 trigger1 = (var(13):= 3) ||1 ;Disperse Shards     (Pick a value between 0-X)
 trigger1 = (var(14):= 1) ||1 ;Light Effect        (0: Disable or 1: Enable)
 trigger1 = (var(15):= 3) ||1 ;Ring Emitter        (Pick a value between 0-3) (The Ring emitter is special, 1-3 angle differently, at +90 and +45 degrees)
+trigger1 = (var(16):= 4) ||1 ;Smoke Effect Emitter(Pick a value between 0-X)
 
 ;Number of Explods to spawn per emitter (1 explod per tick per emitter)
 ;If Hitspark Lifetime is exceeded by these values, then it will go by lifetime
@@ -6302,6 +6650,7 @@ trigger1 = (var(22):= 8) ||1 ;Tracer Lines Emitter(Pick a value between 1-lifeti
 trigger1 = (var(23):= 7) ||1 ;Disperse Shards     (Pick a value between 1-lifetime)
 trigger1 = (var(24):= 1) ||1 ;Light Effect        {not used}
 trigger1 = (var(25):= 0) ||1 ;Ring Emitter        {not used}
+trigger1 = (var(26):= 11)||1 ;Smoke Effect Emitter(Pick a value between lifetime-1), will start spawning at {lifetime}-{value}
 
 ;Pallette Map is based off a Hue Scale of 0-179.
 ;After 179 it loops back to 0 to become base Red again.
@@ -6363,12 +6712,279 @@ type = ChangeState
 trigger1 = !time
 value = 60549
 ;------------------------------------------------------------------------------------------------------------------------------------------------------
+;Standard Explosion (Orange) - [Massive] - Parameters
+[StateDef 60507]
+type = S
+movetype = I
+physics = N
+anim = 69999
+sprpriority = 2
+
+;-----------------
+;Init Constants
+;-----------------
+;Scale                - Typically X-Scale should always = Y-Scale. Increase/decrease values to resize sprites.
+;Angle Emitter Offset - Change the initial angle the emitters start shooting at. [0 is right facing, 90 is up.]
+;VelSet               - X and Y Velocity for something specific (ex. Lightning Strike). [rarely used]
+;Explosion Radius     - Maximum radius of explosion circle, use this in conjunction with scale.
+;Explosion Divider    - 'fvar(5)/fvar(6)' is the start size of the explosion [set 1.0 if unused]
+;Explosion Growth Mul - 'time*fvar(7)' is the rate of growth the explosion will have until it reaches max radius fvar(5) [set 0.0 if unused]
+;Note: The divider and growth multiplier can be used to create/prevent 'doughnut explosions'. 
+;An explosion will start at the origin and burst outwards, otherwise set to 1 and 0 respectively.
+[State 60507, FVar(0-7): Scale-Angle-Vel]
+type = NULL
+triggerall = !time
+trigger1 = (fvar(0):= 00.64)           || 1 ;X-Scale
+trigger1 = (fvar(1):= 00.64)           || 1 ;Y-Scale
+trigger1 = (fvar(2):= parent,fvar(30)) || 1 ;Angle Emitter Offset (degrees)
+trigger1 = (fvar(3):= 00.0)            || 1 ;VelSet X
+trigger1 = (fvar(4):=-02.0)            || 1 ;VelSet Y
+trigger1 = (fvar(5):= 33.0)            || 1 ;Explosion Radius 
+trigger1 = (fvar(6):= 6.0)             || 1 ;Explosion Radius Start Size Divider
+trigger1 = (fvar(7):= 1.6)             || 1 ;Explosion Radius Growth Multiplier
+
+[State 60507, Var(50-59): Init]
+type = NULL
+trigger1 = (var(50):= 20)||1 ;LifeTime (should be atleast as high as NumExplodPerEmitter Max Value)
+trigger1 = (var(51):= 0) ||1 ;Time (Always 0)
+trigger1 = (var(52):= 0) ||1 ;LoopCount (Always 0)
+trigger1 = (var(58):= 9) ||1 ;Emission Cone Modifier (1-9 for wider cone of sparks)
+trigger1 = (var(59):= stateno) ||1 ;PrevStateNo
+
+;Animation variables, change these to replace animations no other ChangeAnim, or Explod Anim changes necessary beyond this
+[State 60507, AnimNo.VarSet(0-9)]
+type = NULL
+trigger1 = (var(0):= 60841) ||1 ;Burst Flash
+trigger1 = (var(1):= 60090) ||1 ;Explosion Emitter
+trigger1 = (var(2):= 60196) ||1 ;Tracer Lines Emitter Anim
+trigger1 = (var(3):= 60197) ||1 ;Disperse Shards Anim
+trigger1 = (var(4):= 60194) ||1 ;Light Effect Anim
+trigger1 = (var(5):= 60195) ||1 ;Ring Effect Anim
+trigger1 = (var(6):= 60690) ||1 ;Smoke Effect Anim
+
+;Number of Emitters Per Emitter Type (Number of Explod States active per effect)
+[State 60507, NumEmitter.VarSet(10-19)]
+type = NULL
+trigger1 = (var(10):= 1) ||1 ;Burst Flash         (0: Disable or 1: Enable)
+trigger1 = (var(11):= 4) ||1 ;Explosion Emitter   (Pick a value between 0-X) X can be no greater than 999 (mugen limitation)
+trigger1 = (var(12):= 2) ||1 ;Tracer Lines Emitter(Pick a value between 0-X)
+trigger1 = (var(13):= 3) ||1 ;Disperse Shards     (Pick a value between 0-X)
+trigger1 = (var(14):= 1) ||1 ;Light Effect        (0: Disable or 1: Enable)
+trigger1 = (var(15):= 3) ||1 ;Ring Emitter        (Pick a value between 0-3) (The Ring emitter is special, 1-3 angle differently, at +90 and +45 degrees)
+trigger1 = (var(16):= 4) ||1 ;Smoke Effect Emitter(Pick a value between 0-X)
+
+;Number of Explods to spawn per emitter (1 explod per tick per emitter)
+;If Hitspark Lifetime is exceeded by these values, then it will go by lifetime
+[State 60507, NumExplodPerEmitter.VarSet(20-29)]
+type = NULL
+trigger1 = (var(20):= 1) ||1 ;Burst Flash         {not used}
+trigger1 = (var(21):= 20) ||1 ;Explosion Emitter   (Pick a value between 1-lifetime)
+trigger1 = (var(22):= 12) ||1 ;Tracer Lines Emitter(Pick a value between 1-lifetime)
+trigger1 = (var(23):= 11) ||1 ;Disperse Shards     (Pick a value between 1-lifetime)
+trigger1 = (var(24):= 1) ||1 ;Light Effect        {not used}
+trigger1 = (var(25):= 0) ||1 ;Ring Emitter        {not used}
+trigger1 = (var(26):= 12)||1 ;Smoke Effect Emitter(Pick a value between lifetime-1), will start spawning at {lifetime}-{value}
+
+;Pallette Map is based off a Hue Scale of 0-179.
+;After 179 it loops back to 0 to become base Red again.
+;Anything after 179, if the value exists, follows no pattern currently.
+;Default Pal GroupNo is 60000. Default Pallete for single color gradients is grayscale.
+;[Red      :000][Orange   :015][Yellow   :030]
+;[Ylw-Green:045][Green    :060][Turquoise:075]
+;[Cyan     :090][Cyan-Blue:105][Blue     :120]
+;[Blue-Viol:135][Violet   :150][Magenta  :165]
+;[Grayscale:999]
+[State 60507, PalNo.VarSet(30-39)]
+type = NULL
+trigger1 = (var(30):= 999)||1 ;Burst Flash
+trigger1 = (var(31):= 000)||1 ;Gradient Glow/Lighting Effect (centered on hitspark)
+trigger1 = (var(32):= 020)||1 ;Explosion Emitter    {var(10)>=1} [Explosion Emitter]
+trigger1 = (var(33):= 008)||1 ;Tracer Lines Emitter {var(11)>=1} [Tracer Shock]
+trigger1 = (var(34):= 000)||1 ;Disperse Shard   {var(12)>=1} [Disperse Shard]
+trigger1 = (var(35):= 999)||1 ;Ring Emitter
+[State 60507, RandomPalAdd.VarSet(40-49)]
+type = NULL
+trigger1 = (var(40):= 000)||1 ;Burst Flash PalAdd Random
+trigger1 = (var(41):= 000)||1 ;Gradient Glow/Lighting Effect PalAdd Random
+trigger1 = (var(42):= 002)||1 ;Explosion PalAdd Random
+trigger1 = (var(43):= 014)||1 ;Tracer PalAdd Random
+trigger1 = (var(44):= 008)||1 ;Disperse Shard PalAdd Random
+trigger1 = (var(45):= 000)||1 ;Ring Emitter PalAdd Random
+[State 60507, PalAddOverTime.FVarSet(30-39)]
+type = NULL
+trigger1 = (fvar(30):= 0.0)||1 ;{not used}
+trigger1 = (fvar(31):= 0.0)||1 ;{not used}
+trigger1 = (fvar(32):= 0.1)||1 ;Explosion PalAdd over time ('time*fvar(35)' per tick)
+trigger1 = (fvar(33):= 0.0)||1 ;Tracer PalAdd over time
+trigger1 = (fvar(34):= 0.0)||1 ;Disperse Shard over time
+trigger1 = (fvar(35):= 0.0)||1 ;{not used}
+
+;In Use Vars - {not used} vars are free to use for whatever you need. 
+;Check the code above to see if the are free animation, emitter, an pallette variables too.
+;If variable could be called "var(x_scale)" or "$cs_xscale" this code would be alot nicer. Elecbyte, please deliver us from variable hell!
+;var(00-09)    -- Animations for Emitters
+;var(10-19)  -- Num Emitter of a Given Anim Type
+;var(20-29)  -- Num Explods per Emitter
+;var(30-39)  -- PalNo
+;var(40-49)  -- PalAdd Random
+;var(50)     -- Lifetime
+;var(51)     -- Time
+;var(52)     -- LoopCount
+;var(58)     -- Cone of Emission Multiplier
+;var(59)     -- Range Correction
+;fvar(01-07)   -- Scale/Angle/Vel/Radius/Radius Divide/Radius Growth Multiplier
+;fvar(08-09)   -- {not used}
+;fvar(10-13) -- Emitter Angle/Vel/Scale/Pos
+;fvar(19) -- Emitter VelMul Randomizer
+;fvar(14-18) -- {not used}
+;fvar(20-29) -- {not used}
+;fvar(30-39) -- PalAdd Over Time
+
+[State 60507, ChangeState]
+type = ChangeState
+trigger1 = !time
+value = 60549
+;------------------------------------------------------------------------------------------------------------------------------------------------------
+;Standard Explosion (Orange) - [Massive2] - Parameters
+[StateDef 60508]
+type = S
+movetype = I
+physics = N
+anim = 69999
+sprpriority = 2
+
+;-----------------
+;Init Constants
+;-----------------
+;Scale                - Typically X-Scale should always = Y-Scale. Increase/decrease values to resize sprites.
+;Angle Emitter Offset - Change the initial angle the emitters start shooting at. [0 is right facing, 90 is up.]
+;VelSet               - X and Y Velocity for something specific (ex. Lightning Strike). [rarely used]
+;Explosion Radius     - Maximum radius of explosion circle, use this in conjunction with scale.
+;Explosion Divider    - 'fvar(5)/fvar(6)' is the start size of the explosion [set 1.0 if unused]
+;Explosion Growth Mul - 'time*fvar(7)' is the rate of growth the explosion will have until it reaches max radius fvar(5) [set 0.0 if unused]
+;Note: The divider and growth multiplier can be used to create/prevent 'doughnut explosions'. 
+;An explosion will start at the origin and burst outwards, otherwise set to 1 and 0 respectively.
+[State 60508, FVar(0-7): Scale-Angle-Vel]
+type = NULL
+triggerall = !time
+trigger1 = (fvar(0):= 01.00)           || 1 ;X-Scale
+trigger1 = (fvar(1):= 01.00)           || 1 ;Y-Scale
+trigger1 = (fvar(2):= parent,fvar(30)) || 1 ;Angle Emitter Offset (degrees)
+trigger1 = (fvar(3):= 00.0)            || 1 ;VelSet X
+trigger1 = (fvar(4):=-02.0)            || 1 ;VelSet Y
+trigger1 = (fvar(5):= 20.0)            || 1 ;Explosion Radius 
+trigger1 = (fvar(6):= 1.0)             || 1 ;Explosion Radius Start Size Divider
+trigger1 = (fvar(7):= 2.0)             || 1 ;Explosion Radius Growth Multiplier
+
+[State 60508, Var(50-59): Init]
+type = NULL
+trigger1 = (var(50):= 48)||1 ;LifeTime (should be atleast as high as NumExplodPerEmitter Max Value)
+trigger1 = (var(51):= 0) ||1 ;Time (Always 0)
+trigger1 = (var(52):= 0) ||1 ;LoopCount (Always 0)
+trigger1 = (var(58):= 9) ||1 ;Emission Cone Modifier (1-9 for wider cone of sparks)
+trigger1 = (var(59):= stateno) ||1 ;PrevStateNo
+
+;Animation variables, change these to replace animations no other ChangeAnim, or Explod Anim changes necessary beyond this
+[State 60508, AnimNo.VarSet(0-9)]
+type = NULL
+trigger1 = (var(0):= 60854) ||1 ;Burst Flash
+trigger1 = (var(1):= 60090) ||1 ;Explosion Emitter
+trigger1 = (var(2):= 60196) ||1 ;Tracer Lines Emitter Anim
+trigger1 = (var(3):= 60197) ||1 ;Disperse Shards Anim
+trigger1 = (var(4):= 60194) ||1 ;Light Effect Anim
+trigger1 = (var(5):= 60195) ||1 ;Ring Effect Anim
+trigger1 = (var(6):= 60690) ||1 ;Smoke Effect Anim
+
+;Number of Emitters Per Emitter Type (Number of Explod States active per effect)
+[State 60508, NumEmitter.VarSet(10-19)]
+type = NULL
+trigger1 = (var(10):= 1) ||1 ;Burst Flash         (0: Disable or 1: Enable)
+trigger1 = (var(11):= 4) ||1 ;Explosion Emitter   (Pick a value between 0-X) X can be no greater than 999 (mugen limitation)
+trigger1 = (var(12):= 2) ||1 ;Tracer Lines Emitter(Pick a value between 0-X)
+trigger1 = (var(13):= 3) ||1 ;Disperse Shards     (Pick a value between 0-X)
+trigger1 = (var(14):= 1) ||1 ;Light Effect        (0: Disable or 1: Enable)
+trigger1 = (var(15):= 3) ||1 ;Ring Emitter        (Pick a value between 0-3) (The Ring emitter is special, 1-3 angle differently, at +90 and +45 degrees)
+trigger1 = (var(16):= 4) ||1 ;Smoke Effect Emitter(Pick a value between 0-X)
+
+;Number of Explods to spawn per emitter (1 explod per tick per emitter)
+;If Hitspark Lifetime is exceeded by these values, then it will go by lifetime
+[State 60508, NumExplodPerEmitter.VarSet(20-29)]
+type = NULL
+trigger1 = (var(20):= 1) ||1 ;Burst Flash         {not used}
+trigger1 = (var(21):=36) ||1 ;Explosion Emitter   (Pick a value between 1-lifetime)
+trigger1 = (var(22):= 16)||1 ;Tracer Lines Emitter(Pick a value between 1-lifetime)
+trigger1 = (var(23):= 14)||1 ;Disperse Shards     (Pick a value between 1-lifetime)
+trigger1 = (var(24):= 1) ||1 ;Light Effect        {not used}
+trigger1 = (var(25):= 0) ||1 ;Ring Emitter        {not used}
+trigger1 = (var(26):=26) ||1 ;Smoke Effect Emitter(Pick a value between lifetime-1), will start spawning at {lifetime}-{value}
+
+;Pallette Map is based off a Hue Scale of 0-179.
+;After 179 it loops back to 0 to become base Red again.
+;Anything after 179, if the value exists, follows no pattern currently.
+;Default Pal GroupNo is 60000. Default Pallete for single color gradients is grayscale.
+;[Red      :000][Orange   :015][Yellow   :030]
+;[Ylw-Green:045][Green    :060][Turquoise:075]
+;[Cyan     :090][Cyan-Blue:105][Blue     :120]
+;[Blue-Viol:135][Violet   :150][Magenta  :165]
+;[Grayscale:999]
+[State 60508, PalNo.VarSet(30-39)]
+type = NULL
+trigger1 = (var(30):= 999)||1 ;Burst Flash
+trigger1 = (var(31):= 100)||1 ;Gradient Glow/Lighting Effect (centered on hitspark)
+trigger1 = (var(32):= 100)||1 ;Explosion Emitter    {var(10)>=1} [Explosion Emitter]
+trigger1 = (var(33):= 008)||1 ;Tracer Lines Emitter {var(11)>=1} [Tracer Shock]
+trigger1 = (var(34):= 000)||1 ;Disperse Shard   {var(12)>=1} [Disperse Shard]
+trigger1 = (var(35):= 999)||1 ;Ring Emitter
+[State 60508, RandomPalAdd.VarSet(40-49)]
+type = NULL
+trigger1 = (var(40):= 000)||1 ;Burst Flash PalAdd Random
+trigger1 = (var(41):= 000)||1 ;Gradient Glow/Lighting Effect PalAdd Random
+trigger1 = (var(42):= 002)||1 ;Explosion PalAdd Random
+trigger1 = (var(43):= 014)||1 ;Tracer PalAdd Random
+trigger1 = (var(44):= 008)||1 ;Disperse Shard PalAdd Random
+trigger1 = (var(45):= 000)||1 ;Ring Emitter PalAdd Random
+[State 60508, PalAddOverTime.FVarSet(30-39)]
+type = NULL
+trigger1 = (fvar(30):= 0.0)||1 ;{not used}
+trigger1 = (fvar(31):= 0.0)||1 ;{not used}
+trigger1 = (fvar(32):= 0.1)||1 ;Explosion PalAdd over time ('time*fvar(35)' per tick)
+trigger1 = (fvar(33):= 0.0)||1 ;Tracer PalAdd over time
+trigger1 = (fvar(34):= 0.0)||1 ;Disperse Shard over time
+trigger1 = (fvar(35):= 0.0)||1 ;{not used}
+
+;In Use Vars - {not used} vars are free to use for whatever you need. 
+;Check the code above to see if the are free animation, emitter, an pallette variables too.
+;If variable could be called "var(x_scale)" or "$cs_xscale" this code would be alot nicer. Elecbyte, please deliver us from variable hell!
+;var(00-09)    -- Animations for Emitters
+;var(10-19)  -- Num Emitter of a Given Anim Type
+;var(20-29)  -- Num Explods per Emitter
+;var(30-39)  -- PalNo
+;var(40-49)  -- PalAdd Random
+;var(50)     -- Lifetime
+;var(51)     -- Time
+;var(52)     -- LoopCount
+;var(58)     -- Cone of Emission Multiplier
+;var(59)     -- Range Correction
+;fvar(01-07)   -- Scale/Angle/Vel/Radius/Radius Divide/Radius Growth Multiplier
+;fvar(08-09)   -- {not used}
+;fvar(10-13) -- Emitter Angle/Vel/Scale/Pos
+;fvar(19) -- Emitter VelMul Randomizer
+;fvar(14-18) -- {not used}
+;fvar(20-29) -- {not used}
+;fvar(30-39) -- PalAdd Over Time
+
+[State 60508, ChangeState]
+type = ChangeState
+trigger1 = !time
+value = 60549
+
+;------------------------------------------------------------------------------------------------------------------------------------------------------
 ;Standard Explosion - Emitter
 [StateDef 60549]
 type = A
 physics = N
 movetype = A
-velset = 0, 0
+velset = fvar(3), fvar(4)
 anim = 69999
 ctrl = 0
 sprpriority = 3
@@ -6380,14 +6996,14 @@ sprpriority = 3
 ;r: is the radius [var(2)]
 ;a: is the angle (in radians) [fvar(0)]
 
-;Growing circle: trigger1 = fvar(25):= ((random%360)*pi)/180 || 1                  ;Angle_in_Radians
+;Growing circle: trigger1 = fvar(25):= ((random%360)*pi)/180 || 1      ;Angle_in_Radians
 ;         pos=-floor(0 + ((fvar(5)+time) * cos(fvar(25)))),-floor(0 + ((fvar(5)+time) * sin(fvar(25))))
 ;Spiral: trigger1 = fvar(25):= ((time*5)*pi)/180 || 1                  ;Angle_in_Radians
 ;         pos=-floor(0 + ((fvar(5)+time) * cos(fvar(25)))),-floor(0 + ((fvar(5)+time) * sin(fvar(25))))
 ;Twin Dragon Semi Spiral: trigger1 = fvar(25):= ((fvar(5):=time)*pi)/180 || 1                  ;Angle_in_Radians
 ;		pos = floor(0 + ((fvar(5)+time) * cos(fvar(25)))),floor(0 + ((fvar(5)+time) * sin(fvar(25))))
 ;Basic Small:
-;trigger1 = fvar(25):= ((random%360)*pi)/180 || 1                  ;Angle_in_Radians
+;trigger1 = fvar(25):= ((random%360)*pi)/180 || 1                      ;Angle_in_Radians
 ;pos=-floor(0 + ((fvar(5)) * cos(fvar(25)))),-floor(0 + ((fvar(5)) * sin(fvar(25))))
 ;vel = 0,-(2.4*fvar(1))+random%ceil(240*fvar(1))*0.001
 ;accel = -(0.4*fvar(0))+random%ceil(810*fvar(0))*0.001,-(0.4*fvar(1))+random%ceil(810*fvar(1))*0.001
@@ -6423,18 +7039,24 @@ type = Explod
 triggerall = var(52)<var(11)                             ;Number of Emitters
 trigger1 = var(51)<var(21)                               ;Number to Spawn per Emitter
 trigger1 = fvar(10):= ((random%360)*pi)/180||1           ;Angle_in_Radians
-trigger1 = fvar(13):= (time*fvar(7)+(fvar(5)/fvar(6)))||1;Explosion Radius Resize
+trigger1 = fvar(13):= (var(51)*fvar(7)+(fvar(5)/fvar(6)))||1;Explosion Radius Resize
 anim = var(1)+random%8
 id = 60510
 postype = p1
-pos=floor(0 + (cond(fvar(13)<=fvar(5),fvar(13),fvar(5)) * cos(fvar(10)))),-floor(0 + (cond(fvar(13)<=fvar(5),fvar(13),fvar(5)) * sin(fvar(10))))
+pos=floor(0 + fvar(13) * cos(fvar(10))),-floor(0 + fvar(13) * sin(fvar(10)));floor(0 + (cond(fvar(13)<=fvar(5),fvar(13),fvar(5)) * cos(fvar(10)))),-floor(0 + (cond(fvar(13)<=fvar(5),fvar(13),fvar(5)) * sin(fvar(10))))*(1.0-(var(51)*0.08))
 sprpriority = 2
 ownpal=1
-remappal = 60000, (var(32)+random%(var(42)+1)+floor(time*fvar(32)))%180
+remappal = 60000, (var(32)+random%(var(42)+1)+floor(var(51)*fvar(32))+180)%180
 angle = random%360
 scale = fvar(0),fvar(1)
 vel = 0,-(2.4*fvar(1))+random%ceil(240*fvar(1))*0.001
 accel = 0,-(0.4*fvar(1))+random%ceil(810*fvar(1))*0.001
+
+[State DEBUG: DisplayToClipboard]
+type = DisplayToClipboard
+trigger1 = 1
+text = "var(51)=%d,<var(21)=%d,fvar(13)=%d,x=%d,pal=%d"
+params = var(51),var(21),fvar(13),floor(0 + fvar(13) * cos(fvar(10))),(var(32)+random%(var(42)+1)+floor(var(51)*fvar(32)))%180;floor(0 + (cond(fvar(13)<=fvar(5),fvar(13),fvar(5)) * cos(fvar(10)))),-floor(0 + (cond(fvar(13)<=fvar(5),fvar(13),fvar(5)) * sin(fvar(10))))
 
 [State 60549, Explod: Tracer];Emitter
 type = Explod
@@ -6445,13 +7067,13 @@ trigger1 = fvar(11):= (fvar(10)*(3.142/180))||1          ;Vel/Accel (TracerShock
 trigger1 = fvar(12):= ((random%11)*0.005)||1             ;Scale Adjuster (random)
 trigger1 = fvar(19):= 5.0-((random)*0.0015)||1           ;Velocity Randomize Multiplier VarSet
 anim = var(2)
-Id = 60520
+id = 60520
 Postype = p1
 Pos = 0, 0
 sprpriority = 3
 Bindtime = 0
 ownpal = 1
-remappal = 60000, (var(33)+random%(var(43)+1)+floor(time*fvar(33)))%180
+remappal = 60000, (var(33)+random%(var(43)+1)+floor(var(51)*fvar(33))+180)%180
 scale = fvar(0)-fvar(12),fvar(1)-fvar(12)
 angle = fvar(10)
 vel = cos(fvar(11))*fvar(19), -sin(fvar(11))*fvar(19)
@@ -6466,13 +7088,13 @@ trigger1 = fvar(11):= (random%360)*(3.142/180)||1         ;Vel/Accel
 trigger1 = fvar(12):=(fvar(0)*0.3)+((random%11)*0.01)||1  ;Scale
 trigger1 = fvar(19):= (20.0*fvar(12))-((random)*0.0015)||1;Velocity Randomize Multiplier VarSet
 anim = var(3)
-Id = 60530
+id = 60530
 Postype = p1
 pos=floor(0 + ((fvar(5)) * cos(fvar(10)))),-floor(0 + ((fvar(5)) * sin(fvar(10))))
 sprpriority = 3
 Bindtime = 0
 ownpal = 1
-remappal = 60000, (var(34)+random%(var(44)+1)+floor(time*fvar(34)))%180
+remappal = 60000, (var(34)+random%(var(44)+1)+floor(var(51)*fvar(34))+180)%180
 scale = fvar(12),fvar(12)
 vel = cos(fvar(11))*fvar(19),-sin(fvar(11))*fvar(19)
 accel = -cos(fvar(11))*0.075, 0.06
@@ -6501,13 +7123,32 @@ trigger3 = var(15)>=3 && var(52)=3 && (fvar(10):=fvar(10)-60.0||1)
 anim = var(5)
 id = 60550
 Postype = p1
-Pos = 0,floor(-8*fvar(1));cond(time<=20,0,floor(-14+random%29*fvar(0))), cond(time<=20,0,floor(-14+random%29*fvar(1)))+floor(-8*fvar(1))
+Pos = 0,floor(-8*fvar(1));cond(var(51)<=20,0,floor(-14+random%29*fvar(0))), cond(var(51)<=20,0,floor(-14+random%29*fvar(1)))+floor(-8*fvar(1))
 sprpriority = 3
 Bindtime = 0
 ownpal = 1
-remappal = 60000, (var(35)+random%(var(45)+1))%180
+remappal = 60000, (var(35)+random%(var(45)+1)+180)%180
 scale = fvar(0),fvar(1)
 angle = fvar(10)
+
+[State 60549, Explod: Smoke];Emitter
+type = Explod
+;triggerall = var(51)>=var(50)-var(26)                    ;Start spawning when time > {lifetime}-{emitterVar}
+triggerall = var(52)<var(16)                             ;Number of Emitters
+trigger1 = var(51)<var(26)                               ;Number to Spawn per Emitter
+trigger1 = fvar(10):= ((random%360)*pi)/180||1           ;Angle_in_Radians
+trigger1 = fvar(13):= (var(51)*fvar(7)+(fvar(5)/fvar(6)))||1;Explosion Radius Resize
+anim = var(6)+random%2
+id = 60690
+postype = p1
+pos=floor(0 + fvar(13) * cos(fvar(10))),-abs(floor(0 + fvar(13) * sin(fvar(10))))
+sprpriority = 2
+ownpal=1
+;remappal = 60000, 999
+angle = -26+random%59
+scale = fvar(0)*0.5,fvar(1)*0.5
+vel = 0,-(2.4*fvar(1))+random%ceil(240*fvar(1))*0.002
+accel = 0,-(0.4*fvar(1))+random%ceil(810*fvar(1))*0.002
 
 [State 60549, AssertSpecial: NoShadow]
 type = AssertSpecial
@@ -7778,7 +8419,7 @@ trigger1 = fvar(11):= (fvar(10)*(3.142/180))||1          ;Vel/Accel (TracerShock
 trigger1 = fvar(12):= ((random%11)*0.005)||1             ;Scale Adjuster (random)
 trigger1 = fvar(19):= 5.0-((random)*0.0015)||1           ;Velocity Randomize Multiplier VarSet
 anim = var(2)
-Id = 60520
+id = 60520
 Postype = p1
 Pos = 0, -pos y
 sprpriority = 3
@@ -7799,7 +8440,7 @@ trigger1 = fvar(11):= (random%360)*(3.142/180)||1         ;Vel/Accel
 trigger1 = fvar(12):=(fvar(0)*0.3)+((random%11)*0.01)||1  ;Scale
 trigger1 = fvar(19):= (20.0*fvar(12))-((random)*0.0015)||1;Velocity Randomize Multiplier VarSet
 anim = var(3)
-Id = 60530
+id = 60530
 Postype = p1
 pos=floor(0 + ((fvar(5)) * cos(fvar(10)))), (-pos y)-floor(0 + ((fvar(5)) * sin(fvar(10))))
 sprpriority = 3
@@ -9831,7 +10472,7 @@ trigger1 = time = 11
 type = Explod
 trigger1 = 1
 Anim = 3290+(parent,var(1))
-Id = 60740
+id = 60740
 Postype = p1
 Pos = 0, 0
 sprpriority = -2
@@ -9882,7 +10523,7 @@ trigger1 = time = 11
 type = Explod
 trigger1 = 1
 Anim = 3291+(parent,var(1))
-Id = 60740
+id = 60740
 Postype = p1
 Pos = 0, 0
 sprpriority = -2
@@ -9933,7 +10574,7 @@ trigger1 = time = 11
 type = Explod
 trigger1 = 1
 Anim = 3292+(parent,var(1))
-Id = 60740
+id = 60740
 Postype = p1
 Pos = 0, 0
 sprpriority = -2
@@ -10276,7 +10917,7 @@ dest = 60000,25
 type = Explod
 trigger1 = !time
 Anim = 60860
-Id = 60860
+id = 60860
 Pos = 0,0
 velocity = 0,0
 sprpriority = 3
@@ -10393,7 +11034,7 @@ dest = 60000,25
 type = Explod
 trigger1 = !time
 Anim = 60860
-Id = 60860
+id = 60860
 Pos = 0,0
 velocity = 0,0
 sprpriority = 3
@@ -13142,7 +13783,7 @@ trigger1 = (time = [0,(var(11)-1)])
 trigger1 = var(59) :=((var(36)-var(51))+random%(var(51)*2+1)) || 1;Remappal VarSet
 trigger1 = fvar(39):= 11.0-((random)*0.002) || 1                  ;Velocity Randomize Multiplier VarSet
 anim = var(3)
-Id = 61014
+id = 61014
 Postype = p1
 Pos = 0, 0
 sprpriority = 3
@@ -13160,7 +13801,7 @@ trigger1 = (time = [0,(var(11)-1)])
 trigger1 = var(59) :=((var(37)-var(51))+random%(var(51)*2+1)) || 1;Remappal VarSet
 trigger1 = fvar(39):= 11.0-((random)*0.002) || 1                  ;Velocity Randomize Multiplier VarSet
 anim = var(3)
-Id = 61014
+id = 61014
 Postype = p1
 Pos = 0, 0
 sprpriority = 3
@@ -13178,7 +13819,7 @@ trigger1 = (time = [0,(var(11)-1)])
 trigger1 = var(59) :=((var(38)-var(51))+random%(var(51)*2+1)) || 1;Remappal VarSet
 trigger1 = fvar(39):= 11.0-((random)*0.002) || 1                  ;Velocity Randomize Multiplier VarSet
 anim = var(3)
-Id = 61014
+id = 61014
 Postype = p1
 Pos = 0, 0
 sprpriority = 3
@@ -13196,7 +13837,7 @@ trigger1 = (time = [0,(var(11)-1)])
 trigger1 = var(59) :=((var(39)-var(51))+random%(var(51)*2+1)) || 1;Remappal VarSet
 trigger1 = fvar(39):= 11.0-((random)*0.002) || 1                  ;Velocity Randomize Multiplier VarSet
 anim = var(3)
-Id = 61014
+id = 61014
 Postype = p1
 Pos = 0, 0
 sprpriority = 3
@@ -13214,7 +13855,7 @@ trigger1 = (time = [0,(var(11)-1)])
 trigger1 = var(59) :=((var(40)-var(51))+random%(var(51)*2+1)) || 1;Remappal VarSet
 trigger1 = fvar(39):= 11.0-((random)*0.002) || 1                  ;Velocity Randomize Multiplier VarSet
 anim = var(3)
-Id = 61014
+id = 61014
 Postype = p1
 Pos = 0, 0
 sprpriority = 3
@@ -13235,7 +13876,7 @@ trigger1 = fvar(29):=(fvar(0)*0.04)+((random%11)*0.003) || 1      ;Scale VarSet
 ;trigger1 = fvar(27):= 20+((random%140)*(3.142/180)) || 1          ;Trajectory Angle
 ;trigger1 = fvar(28):= 8.0-((random)*0.004) || 1                   ;Trajectory VelMul
 anim = var(4)
-Id = 61015
+id = 61015
 Postype = p1
 Pos = 0, 0
 sprpriority = 3
@@ -13252,7 +13893,7 @@ trigger1 = (time = [0,(var(12)-1)])
 trigger1 = var(59) :=((var(42)-var(51))+random%(var(51)*2+1)) || 1;Remappal VarSet
 trigger1 = fvar(29):=(fvar(0)*0.04)+((random%11)*0.003) || 1      ;Scale VarSet
 anim = var(4)
-Id = 61015
+id = 61015
 Postype = p1
 Pos = 0, 0
 sprpriority = 3
@@ -13269,7 +13910,7 @@ trigger1 = (time = [0,(var(12)-1)])
 trigger1 = var(59) :=((var(43)-var(51))+random%(var(51)*2+1)) || 1;Remappal VarSet
 trigger1 = fvar(29):=(fvar(0)*0.025)+((random%11)*0.003) || 1     ;Scale VarSet
 anim = var(4)
-Id = 61015
+id = 61015
 Postype = p1
 Pos = 0, 0
 sprpriority = 3
@@ -13611,7 +14252,7 @@ trigger1 = fvar(25):= ((random%360)*pi)/180 || 1                  ;Angle_in_Radi
 trigger1 = fvar(27):= (random%360)*(3.142/180) || 1               ;Trajectory Angle
 trigger1 = fvar(28):= (20.0*fvar(29))-((random)*0.0015) || 1      ;Trajectory VelMul
 anim = var(4)
-Id = 11080
+id = 11080
 Postype = p1
 pos=floor(0 + ((fvar(5)) * cos(fvar(25)))),-floor(0 + ((fvar(5)) * sin(fvar(25))))
 sprpriority = 3
@@ -13631,7 +14272,7 @@ trigger1 = fvar(25):= ((random%360)*pi)/180 || 1                  ;Angle_in_Radi
 trigger1 = fvar(27):= (random%360)*(3.142/180) || 1               ;Trajectory Angle
 trigger1 = fvar(28):= (20.0*fvar(29))-((random)*0.0015) || 1      ;Trajectory VelMul
 anim = var(4)
-Id = 11081
+id = 11081
 Postype = p1
 pos=floor(0 + ((fvar(5)) * cos(fvar(25)))),-floor(0 + ((fvar(5)) * sin(fvar(25))))
 sprpriority = 3
@@ -13651,7 +14292,7 @@ trigger1 = fvar(25):= ((random%360)*pi)/180 || 1                  ;Angle_in_Radi
 trigger1 = fvar(27):= (random%360)*(3.142/180) || 1               ;Trajectory Angle
 trigger1 = fvar(28):= (20.0*fvar(29))-((random)*0.0015) || 1      ;Trajectory VelMul
 anim = var(4)
-Id = 11082
+id = 11082
 Postype = p1
 pos=floor(0 + ((fvar(5)) * cos(fvar(25)))),-floor(0 + ((fvar(5)) * sin(fvar(25))))
 sprpriority = 3
@@ -13671,7 +14312,7 @@ trigger1 = fvar(25):= ((random%360)*pi)/180 || 1                  ;Angle_in_Radi
 trigger1 = fvar(27):= (random%360)*(3.142/180) || 1               ;Trajectory Angle
 trigger1 = fvar(28):= (20.0*fvar(29))-((random)*0.0015) || 1      ;Trajectory VelMul
 anim = var(4)
-Id = 11082
+id = 11082
 Postype = p1
 pos=floor(0 + ((fvar(5)) * cos(fvar(25)))),-floor(0 + ((fvar(5)) * sin(fvar(25))))
 sprpriority = 3
