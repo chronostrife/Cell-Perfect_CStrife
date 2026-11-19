@@ -979,8 +979,8 @@ trigger1 = (var(2):= 60013) ||1 ;Line Spark Anim
 trigger1 = (var(3):= 60016) ||1 ;Disperse Ball Anim
 trigger1 = (var(4):= 60017) ||1 ;Flash Effect Anim
 trigger1 = (var(5):= 60018) ||1 ;Ring Shockwave Anim
-trigger1 = (var(6):= 60891) ||1 ;Circular Distortion Shockwave Anim
-trigger1 = (var(7):= 60897) ||1 ;Circular Asymetric Double Shockwave Anim
+trigger1 = (var(6):= 60892) ||1 ;Circular Distortion Shockwave Anim
+trigger1 = (var(7):= 60898) ||1 ;Circular Asymetric Double Shockwave Anim
 trigger1 = (var(8):= 60062) ||1 ;Big Hit/Guard Spark Impact Line Particles Anim
 
 ;Number of Emitters
@@ -1253,10 +1253,37 @@ ownpal = 1
 remappal = 60000, cond(var(38)>=180,var(38),(var(38)+random%(var(48)+1)+floor(var(52)*fvar(38)))%180)
 scale = fvar(0)*1.25,fvar(1)*1.25
 angle = fvar(10)
-xangle = fvar(13):=-45+(random%91)
+;xangle = fvar(13):=-45+(random%91)
 ;yangle = fvar(14):=-45+(random%91)
 vel = cos(fvar(11))*fvar(19), -sin(fvar(11))*fvar(19);*abs(fvar(13)/45.0)
 accel = -cos(fvar(11))*0.4, sin(fvar(11))*0.4
+
+[State 60019, Explod: Big Hit/Guard Spark Impact Line Particles (3D)]
+type = null;Explod
+triggerall = var(52)<var(18)
+trigger1 = var(51)<var(28)
+trigger1 = fvar(10):=random%360 || 1                                           ; 2D Angle (0-360)
+trigger1 = fvar(11):=fvar(10)*(3.142/180) || 1                                 ; 2D Angle in Radians
+trigger1 = fvar(13):=0+(random%45) || 1                                        ; Xangle (-45 to +45 degrees)
+trigger1 = fvar(14):=0+(random%45) || 1                                        ; Yangle (-45 to +45 degrees)
+trigger1 = fvar(15):=fvar(13)*(3.142/180) || 1                                 ; Xangle in Radians
+trigger1 = fvar(16):=fvar(14)*(3.142/180) || 1                                 ; Yangle in Radians
+trigger1 = fvar(17):=cos(fvar(15))*cos(fvar(16)) || 1                          ; 3D Depth Scaling Factor
+trigger1 = fvar(19):=(13.0-((random)*0.0025))*fvar(17) || 1                    ; Velocity Multiplier scaled by depth
+anim = var(8)
+id = var(8)
+postype = p1
+pos = 0, 0
+sprpriority = 3
+bindtime = 0
+ownpal = 1
+remappal = 60000, cond(var(38)>=180,var(38),(var(38)+random%(var(48)+1)+floor(var(52)*fvar(38)))%180)
+scale = fvar(0)*1.25*fvar(17), fvar(1)*1.25*fvar(17)
+angle = fvar(10)
+xangle = fvar(13)
+yangle = fvar(14)
+vel = cos(fvar(11))*fvar(19), -sin(fvar(11))*fvar(19)
+accel = -cos(fvar(11))*0.4*fvar(17), sin(fvar(11))*0.4*fvar(17)
 
 ;-----------------
 ;Explod/Emitter Code - END
@@ -15857,6 +15884,127 @@ yangle = (fvar(26)+(var(51)-(var(52)*var(20)))*fvar(29))
 
 
 [State 61379, ChangeState: Loop&Iterate]
+type = ChangeState
+trigger1 = var(52)<=var(0)
+trigger1 = var(52):=var(52)+1
+value = stateno
+
+;------------------------------------------------------------------------------------------------------------------------------------------------------
+;Wind Force Emitter: Dynamic (Velocity-based)
+[StateDef 61389]
+type = S
+movetype = I
+physics = N
+anim = 69999
+velset = 0,0
+
+[State 61389, Turn]
+type = Turn
+triggerall = time
+trigger1 = var(30)=1
+trigger1 = var(30):=0||1
+
+[State 61389, BindToParent]
+type = BindToParent
+triggerall = PlayerIDExist(var(39))
+trigger1 = var(6)
+time = -1
+pos = var(7), var(8)
+
+[State 61389, DestroySelf]
+type = DestroySelf
+trigger1 = var(51)>var(50)
+trigger2 = !PlayerIDExist(var(39))
+trigger3 = PlayerIDExist(var(39)) 
+trigger3 = parent,movetype=H && root,ID=var(39)
+trigger4 = parent,stateno != var(53) 
+
+[State 61389, ChangeState: ResetLoopCount&IterateTime]
+type = ChangeState
+triggerall = time
+trigger1 = var(51):= var(51)+1
+trigger1 = var(52):=0||1
+value = stateno
+
+[State 61389, Explod: Wind_Shockwave]
+type = Explod
+trigger1 = var(51)%var(20)=var(21) && var(51)<=var(50)-var(23)
+trigger1 = var(52)=0
+trigger1 = var(0):=var(0)+1
+trigger1 = (fvar(5):= parent, vel x) ||1
+trigger1 = (fvar(6):= parent, vel y) ||1
+anim = var(1)
+id = var(3)+var(0)
+postype = p1
+pos = var(9),var(10)
+sprpriority = var(4)
+removeongethit = 1
+bindtime = 0
+ownpal = 0
+remappal = 60000, 999
+scale = fvar(0),fvar(1)
+supermovetime  = 65535
+pausemovetime  = 65535
+ignorehitpause = 1
+facing = var(9)
+vfacing = var(11)
+vel = fvar(5)*0.25,fvar(6)*0.25;fvar(10),fvar(11)
+accel = fvar(12),fvar(13)
+angle = fvar(14)+var(51)*fvar(17)
+xangle = fvar(15)+var(51)*fvar(18)
+yangle = fvar(16)+var(51)*fvar(19)
+
+[State 61389, ModifyExplod: Wind_Shockwave]
+type = ModifyExplod
+trigger1 = NumExplod(var(3)+var(52))
+; --- VELOCITY-DRIVEN 3D TILT CALCULATIONS ---
+; Capture Parent velocities safely into fvars for manipulation
+trigger1 = (fvar(5):= parent, vel x) ||1
+trigger1 = (fvar(6):= parent, vel y) ||1
+trigger1 = (fvar(7):= ((fvar(5)*fvar(5)) + (fvar(6)*fvar(6)))**0.5 + 0.0001) ||1 ; Total speed magnitude (avoid div by 0)
+; Map velocity vector ratios to X and Y rotational intensity (scaling up to a max 45-degree whip magnitude)
+trigger1 = (fvar(15):= (fvar(6) / fvar(7)) * 60.0) ||1  ; Xangle intensity driven by Y velocity (Vertical movement whips around X-axis)
+trigger1 = (fvar(16):= (-fvar(5) / fvar(7)) * 60.0) ||1 ; Yangle intensity driven by X velocity (Horizontal movement whips around Y-axis)
+id = var(3)+var(52)
+angle = fvar(14)+var(51)*fvar(17)
+xangle = fvar(15)+var(51)*fvar(18)
+yangle = fvar(16)+var(51)*fvar(19)
+
+[State 61389, Explod: Opposing_Wind_Shockwave]
+type = Explod
+trigger1 = var(51)%var(20)=var(22) && var(51)<=var(50)-var(23)
+trigger1 = var(52)=0
+trigger1 = cond(var(30)>=0,var(30):=var(30)+1,1)
+anim = var(2)
+id = var(3)+1000+var(0)
+postype = p1
+pos = var(9),var(10)
+sprpriority = var(5)
+removeongethit = 1
+bindtime = 0
+ownpal = 0
+remappal = 60000, 999
+scale = fvar(0),fvar(1)
+supermovetime  = 65535
+pausemovetime  = 65535
+ignorehitpause = 1
+facing = var(9)
+vfacing = var(11)
+vel = fvar(5)*0.25,fvar(6)*0.25;fvar(20),fvar(21)
+accel = fvar(12),fvar(13)
+angle = fvar(24)-var(51)*fvar(27)
+xangle = fvar(15)-var(51)*fvar(28)
+yangle = fvar(16)-var(51)*fvar(29)
+
+[State 61389, ModifyExplod: Opposing_Wind_Shockwave]
+type = ModifyExplod
+trigger1 = NumExplod(var(3)+1000+var(52))
+id = var(3)+1000+var(52)
+angle = fvar(24)-var(51)*fvar(27)
+xangle = fvar(15)-var(51)*fvar(28)
+yangle = fvar(16)-var(51)*fvar(29)
+
+[State 61389, ChangeState: Loop&Iterate]
 type = ChangeState
 trigger1 = var(52)<=var(0)
 trigger1 = var(52):=var(52)+1

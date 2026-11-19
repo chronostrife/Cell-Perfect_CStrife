@@ -4268,7 +4268,7 @@ trigger1 = var(52) < 4 && root, stateno != [2700,2709]
 x = cond(var(6),fvar(2)*fvar(6),fvar(4))
 y = cond(var(7),fvar(3)*fvar(7),fvar(5))
 
-[State 2710, Helper: Wind_Tunnel: Diagonal]
+[State 76009, Helper: Wind_Tunnel: Diagonal]
 type = Helper
 trigger1 = var(52) < 4 && root, stateno != [2700,2709]
 trigger1 = var(51)%3=0  && !numhelper(61370)
@@ -4277,7 +4277,7 @@ name = "Wind Force"
 ID = 61370
 stateno = 76110
 postype = p1
-pos = 30,-60
+pos = 0,0
 ownpal = 1
 ignorehitpause = 1
 facing = 1
@@ -4828,7 +4828,7 @@ value = stateno
 type = DestroySelf
 trigger1 = var(51)>var(50)+var(49)
 ;------------------------------------------------------------------------------------------------------------
-;Directional Wind Force/WindTunnel Params (Gray Pal) Backwards
+;Directional Wind Force/WindTunnel Params (Gray Pal) Backwards - Spirit Bomb
 ;Ideally these params should be copy pasted into a new state, or pull the anim and palette from parent defined vars.
 [StateDef 76110]
 type = S
@@ -4840,14 +4840,14 @@ sprpriority = 2
 [State 76110, VarSet: WindExplod.Parameters]
 type = NULL
 trigger1 = (var(0):=  0)    ||1            ;*Reserved Explod Counter Always 0*
-trigger1 = (var(1):= 61370) ||1            ;Anim1: Base Wind  Animation
-trigger1 = (var(2):= 61371) ||1            ;Anim2: Opposing Wind  Animation (Will be a smaller wind effect to the opossite side of the base wind)
+trigger1 = (var(1):= 61372) ||1            ;Anim1: Base Wind  Animation
+trigger1 = (var(2):= 61373) ||1            ;Anim2: Opposing Wind  Animation (Will be a smaller wind effect to the opossite side of the base wind)
 trigger1 = (var(3):=6135000)||1            ;Base Wind Explod ID (opposing Wind is ID+1000)
 trigger1 = (var(4):= -1)    ||1            ;SprPriority of Base Wind Explod
 trigger1 = (var(5):=  3)    ||1            ;SprPriority of Opposing Wind Explod
-trigger1 = (var(6):=  0)    ||1            ;Bind to Parent 0:Off/1:On (Y origin is always [-parent, pos y], this keeps the wind effect on the ground)
-trigger1 = (var(7):=  60)   ||1            ;BindToParent X Offset
-trigger1 = (var(8):=  60)   ||1            ;BindToParent Y Offset
+trigger1 = (var(6):=  1)    ||1            ;Bind to Parent 0:Off/1:On (Y origin is always [-parent, pos y], this keeps the wind effect on the ground)
+trigger1 = (var(7):=  45)   ||1            ;BindToParent X Offset
+trigger1 = (var(8):=  45)   ||1            ;BindToParent Y Offset
 trigger1 = (var(9):=  1)    ||1            ;Facing for Base Wind
 trigger1 = (var(10):= 1)    ||1            ;Facing for Opposing Wind
 trigger1 = (var(11):= 1)    ||1            ;VFacing for Base Wind
@@ -4858,28 +4858,31 @@ trigger1 = (var(22):= 0)    ||1            ;TimeMod=X of Opposing Wind Explod (D
 trigger1 = (var(23):= 16)   ||1            ;Time before DestroySelf to stop spawning explods (should be AnimTime of explod anims, allows modifyexplod to run its course on the last explods spawned)
 trigger1 = (var(30):= -1)   ||1            ;Flip Base and Opposing Wind after spawning each aka Turn Helper to opposite Face. 0: Standard, 1: Start Facing Opposite direction, -1 Disable Turning. 
 trigger1 = (var(39):=parent,ID)||1         ;Parent,ID
-trigger1 = (fvar(0):= 0.5)  ||1            ;Scale X of Explods
-trigger1 = (fvar(1):= 0.5)  ||1            ;Scale Y of Explods
+trigger1 = (fvar(0):= 0.33)  ||1           ;Scale X of Explods
+trigger1 = (fvar(1):= 0.33)  ||1           ;Scale Y of Explods
+trigger1 = (fvar(2):= 0.01)  ||1           ;ScaleMulX of Explods
+trigger1 = (fvar(3):= 0.01)  ||1           ;ScaleMulY of Explods
+;trigger1 =(fvar(5-7):= 1.03)||1           ;Parent Vel (init/calculated by execution state)
 trigger1 = (fvar(10):= -5.2) ||1           ;Vel X for Base Wind
 trigger1 = (fvar(11):= -5.2) ||1           ;Vel Y for Base Wind
 trigger1 = (fvar(12):= -0.2) ||1           ;Accel X for Base Wind
 trigger1 = (fvar(13):= -0.2) ||1           ;Accel Y for Base Wind
-trigger1 = (fvar(14):= 00.0)||1           ;Angle(Z) for Base Wind (Standard Angle Param in Mugen)
-trigger1 = (fvar(15):= 000.0)||1           ;Angle(X) for Base Wind
-trigger1 = (fvar(16):= 060.0)||1           ;Angle(Y) for Base Wind
-trigger1 = (fvar(17):= 0.0)||1             ;Angle(Z) Change over Time Multiplier for Base Wind
-trigger1 = (fvar(18):= 0.0)||1             ;Angle(X) Change over Time Multiplier for Base Wind
-trigger1 = (fvar(19):= 0.0)||1             ;Angle(Y) Change over Time Multiplier for Base Wind
+trigger1 = (fvar(14):= 10.0)||1            ;Angle(Z) for Base Wind (Standard Angle Param in Mugen) (init/calculated by execution state)
+trigger1 = (fvar(15):= 00.0)||1            ;Angle(X) for Base Wind (init/calculated by execution state)
+trigger1 = (fvar(16):= 00.0)||1            ;Angle(Y) for Base Wind (init/calculated by execution state)
+trigger1 = (fvar(17):= 20.0)||1            ;Angle(Z) Change over Time Multiplier for Base Wind (init/calculated by execution state)
+trigger1 = (fvar(18):= 0.0)||1             ;Angle(X) Change over Time Multiplier for Base Wind (init/calculated in execution state)
+trigger1 = (fvar(19):= 0.0)||1             ;Angle(Y) Change over Time Multiplier for Base Wind (init/calculated in execution state)
 trigger1 = (fvar(20):= -5.2)||1            ;Vel X for Opposing Wind
 trigger1 = (fvar(21):= -5.2)||1            ;Vel Y for Opposing Wind
 trigger1 = (fvar(22):= -0.2)||1            ;Accel X for Opposing Wind
 trigger1 = (fvar(23):= -0.2)||1            ;Accel Y for Opposing Wind
-trigger1 = (fvar(24):= 0.0)||1             ;Angle(Z) for Opposing Wind (Standard Angle Param in Mugen)
-trigger1 = (fvar(25):= 000.0)||1           ;Angle(X) for Opposing Wind
-trigger1 = (fvar(26):= 060.0)||1           ;Angle(Y) for Opposing Wind
-trigger1 = (fvar(27):= 00.0)||1            ;Angle(Z) Change over Time Multiplier for Opposing Wind
-trigger1 = (fvar(28):= 00.0)||1            ;Angle(X) Change over Time Multiplier for Opposing Wind
-trigger1 = (fvar(29):= 00.0)||1            ;Angle(Y) Change over Time Multiplier for Opposing Wind
+trigger1 = (fvar(24):= 10.0)||1            ;Angle(Z) for Opposing Wind (Standard Angle Param in Mugen) (init/calculated by execution state)
+trigger1 = (fvar(25):= 00.0)||1            ;Angle(X) for Opposing Wind (init/calculated by execution state)
+trigger1 = (fvar(26):= 00.0)||1            ;Angle(Y) for Opposing Wind (init/calculated by execution state)
+trigger1 = (fvar(27):= -20.0)||1           ;Angle(Z) Change over Time Multiplier for Opposing Wind (init/calculated by execution state)
+trigger1 = (fvar(28):= 00.0)||1            ;Angle(X) Change over Time Multiplier for Opposing Wind (init/calculated by execution state)
+trigger1 = (fvar(29):= 00.0)||1            ;Angle(Y) Change over Time Multiplier for Opposing Wind (init/calculated by execution state)
 ;Extra Vars
 trigger1 = (var(50):= 32)   ||1 ;LifeTime (should be atleast as high as NumExplodPerEmitter Max Value or animtime of primary spark animation)
 trigger1 = (var(51):= 0)    ||1 ;Time (Always 0)
@@ -4900,7 +4903,7 @@ dest = 60000, 999
 [State 76110, ChangeState]
 type = ChangeState
 trigger1 = !time
-value = 61379
+value = 61389
 ;------------------------------------------------------------------------------------------------------------------------------------------------------
 ;Custom Super FX: Capcom vs SNK inspired(Special Beam Cannon/SBC) - Parms - Level[1]
 [StateDef 80401]
@@ -4915,8 +4918,8 @@ sprpriority = 3
 [State 80401, Const-FVar(0-4): Scale-Angle-Vel]
 type = NULL
 triggerall = !time
-trigger1 = (fvar(0):= 0.315)         || 1 ;X-Scale
-trigger1 = (fvar(1):= 0.315)         || 1 ;Y-Scale
+trigger1 = (fvar(0):= 0.315)        || 1 ;X-Scale
+trigger1 = (fvar(1):= 0.315)        || 1 ;Y-Scale
 trigger1 = (fvar(2):= -1.0)         || 1 ;Angle Offset (degrees) (negative for random)
 ;Absorb Ball Particle Vars
 trigger1 = (fvar(6):= 0.5)          ||1  ;ScaleMul X/Y of Explod (multiplied to fvar(1) and fvar(2))

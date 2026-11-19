@@ -3106,8 +3106,8 @@ name = "AfterImage Pulse Aura"
 ID = 60940
 stateno = 60940
 ignorehitpause = 1
-supermovetime = 9999
-pausemovetime = 9999
+supermovetime = 65535
+pausemovetime = 65535
 
 [State 2005, PlaySnd: Voice-"KameHame"]
 type = PlaySnd
@@ -3343,8 +3343,8 @@ name = "AfterImage Pulse Aura"
 ID = 60940
 stateno = 60940
 ignorehitpause = 1
-supermovetime = 9999
-pausemovetime = 9999
+supermovetime = 65535
+pausemovetime = 65535
 
 [State 2020, ChangeState: Super Counter]
 type = ChangeState
@@ -3643,8 +3643,8 @@ name = "AfterImage Pulse Aura"
 ID = 60940
 stateno = 60940
 ignorehitpause = 1
-supermovetime = 9999
-pausemovetime = 9999
+supermovetime = 65535
+pausemovetime = 65535
 
 [State 12000, ChangeState: Super Counter]
 type = ChangeState
@@ -3769,8 +3769,8 @@ name = "AfterImage Pulse Aura"
 ID = 60940
 stateno = 60940
 ignorehitpause = 1
-supermovetime = 9999
-pausemovetime = 9999
+supermovetime = 65535
+pausemovetime = 65535
 
 [State 12005, PlaySnd: Voice-"Here's something else I can do"]
 type = PlaySnd
@@ -4024,8 +4024,8 @@ name = "AfterImage Pulse Aura"
 ID = 60940
 stateno = 60940
 ignorehitpause = 1
-supermovetime = 9999
-pausemovetime = 9999
+supermovetime = 65535
+pausemovetime = 65535
 
 [State 12020, ChangeState: Super Counter]
 type = ChangeState
@@ -4111,8 +4111,8 @@ name = "AfterImage Pulse Aura"
 ID = 60940
 stateno = 60940
 ignorehitpause = 1
-supermovetime = 9999
-pausemovetime = 9999
+supermovetime = 65535
+pausemovetime = 65535
 
 [State 12025, PlaySnd: Voice-"KameHame"]
 type = PlaySnd
@@ -4487,8 +4487,8 @@ name = "AfterImage Pulse Aura"
 ID = 60940
 stateno = 60940
 ignorehitpause = 1
-supermovetime = 9999
-pausemovetime = 9999
+supermovetime = 65535
+pausemovetime = 65535
 
 [State 2500, Glow: AuraCreationVar]
 type = VarSet
@@ -4618,8 +4618,8 @@ name = "AfterImage Pulse Aura"
 ID = 60940
 stateno = 60940
 ignorehitpause = 1
-supermovetime = 9999
-pausemovetime = 9999
+supermovetime = 65535
+pausemovetime = 65535
 
 [State 2505, PlaySnd: Voice-"We're going in Full Power"]
 type = PlaySnd
@@ -4724,8 +4724,8 @@ name = "AfterImage Pulse Aura"
 ID = 60940
 stateno = 60940
 ignorehitpause = 1
-supermovetime = 9999
-pausemovetime = 9999
+supermovetime = 65535
+pausemovetime = 65535
 
 [State 2510, SuperPause: P2DefMul]
 type = SuperPause
@@ -4812,8 +4812,8 @@ name = "AfterImage Pulse Aura"
 ID = 60940
 stateno = 60940
 ignorehitpause = 1
-supermovetime = 9999
-pausemovetime = 9999
+supermovetime = 65535
+pausemovetime = 65535
 
 [State 2511, SuperPause: P2DefMul]
 type = SuperPause
@@ -4900,8 +4900,8 @@ name = "AfterImage Pulse Aura"
 ID = 60940
 stateno = 60940
 ignorehitpause = 1
-supermovetime = 9999
-pausemovetime = 9999
+supermovetime = 65535
+pausemovetime = 65535
 
 [State 2512, SuperPause: P2DefMul]
 type = SuperPause
@@ -4990,8 +4990,8 @@ name = "AfterImage Pulse Aura"
 ID = 60940
 stateno = 60940
 ignorehitpause = 1
-supermovetime = 9999
-pausemovetime = 9999
+supermovetime = 65535
+pausemovetime = 65535
 
 [State 2513, SuperPause: P2DefMul]
 type = SuperPause
@@ -5377,7 +5377,7 @@ view = follow
 followID = 76000
 
 [State 2710, Helper: Wind_Tunnel]
-type = Helper
+type = null;Helper
 trigger1 = !time
 helpertype = normal
 name = "Wind Force"

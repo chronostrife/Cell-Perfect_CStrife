@@ -3374,13 +3374,13 @@ Interpolate Blend
 
 ;CSCMNFX: Big Hit/Guard Spark Impact Line Particles
 [Begin Action 60062]
-60062,0, 0,0, 20, , AS256D256,0.05,0.05
+60062,0, 0,0, 23, , AS256D256,0.05,0.05
 Interpolate Scale
 Interpolate Blend
 60062,0, 0,0, 1, , AS25D256,1.0,1.0
 ;CSCMNFX: Big Hit/Guard Spark Impact Line Particles
 [Begin Action 60062]
-60062,0, 0,0, 20,V , AS256D256,0.05,0.05
+60062,0, 0,0, 23,V , AS256D256,0.05,0.05
 Interpolate Scale
 Interpolate Blend
 60062,0, 0,0, 1,V , AS25D256,1.0,1.0
@@ -4709,6 +4709,27 @@ Interpolate Blend
 61350,0, 0,0, 4,H , AS96D256,0.75,0.75
 Interpolate Scale
 61350,0, 0,0, 8,H , AS256D256,0.8,0.8
+Interpolate Scale
+61350,0, 0,0, 8,H , AS256D256,0.9,0.9
+Interpolate Scale
+Interpolate Blend
+61350,0, 0,0, 1,H , AS16D256,1.0,1.0
+
+;Wind Tunnel A2 - Grows Faster
+[Begin Action 61372]
+61350,0, 0,0, 4, , AS64D256,0.5,0.5
+Interpolate Scale
+61350,0, 0,0, 8, , AS256D256,0.65,0.65
+Interpolate Scale
+61350,0, 0,0, 6, , AS256D256,0.9,0.9
+Interpolate Scale
+Interpolate Blend
+61350,0, 0,0, 1, , AS16D256,1.0,1.0
+;Wind Tunnel B2 - Grows Faster
+[Begin Action 61373]
+61350,0, 0,0, 4,H , AS96D256,0.5,0.5
+Interpolate Scale
+61350,0, 0,0, 8,H , AS256D256,0.65,0.65
 Interpolate Scale
 61350,0, 0,0, 8,H , AS256D256,0.9,0.9
 Interpolate Scale
