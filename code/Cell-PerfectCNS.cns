@@ -320,15 +320,30 @@ poweradd = floor(30*fvar(3))
 sprpriority = 2
 anim = 200+var(1)
 
-[State 200, Helper: WindTunnel]
+[State 200, Helper: Test]
+type = Helper
+trigger1 = !time
+helpertype = normal
+name = "Test"
+ID = 65535;61370
+stateno = 63810
+postype = p1
+pos = 0, 0
+ownpal = 1
+ignorehitpause = 1
+facing = 1
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 200, Helper: Test2]
 type = null;Helper
 trigger1 = !time
 helpertype = normal
-name = "Wind Force"
+name = "Test2"
 ID = 61370
 stateno = 61370
 postype = p1
-pos = -75, -75
+pos = 0, 0
 ownpal = 1
 ignorehitpause = 1
 facing = 1
@@ -8037,6 +8052,7 @@ triggerall = !var(34)
 trigger1 = var(41) ;Xform State (Use var(41) instead of var(1) for Cell, Super Perfect form will not change anims)
 trigger2 = stateno = 199 ;Debug State
 trigger3 = (stateno = [2000,2999]) && movetype = A ;Hyper states
+trigger4 = (stateno = [12000,12999]) && movetype = A ;Extra Hyper states
 v = 34
 value = 1
 supermovetime  = 65535
