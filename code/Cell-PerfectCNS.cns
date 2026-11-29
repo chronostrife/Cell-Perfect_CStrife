@@ -287,6 +287,21 @@ trigger1 = animelemtime(3)=0
 value = 301, 0
 volume = 80
 
+[State 65535, Helper: SpiritBomb]
+type = Helper
+trigger1 = !time && !numhelper(76000)
+helpertype = normal
+name = "Spirit Bomb"
+ID = 76000
+stateno = 76000
+postype = p1
+pos = 0, -240
+ownpal = 1
+ignorehitpause = 1
+facing = 1
+supermovetime = 65535
+pausemovetime = 65535
+
 [State 195, ChangeState: Stance]
 type = ChangeState
 trigger1 = !animtime
@@ -305,15 +320,31 @@ poweradd = floor(30*fvar(3))
 sprpriority = 2
 anim = 200+var(1)
 
-[State 200, Helper: WindTunnel]
+[State 200, Helper: Test]
+type = Helper
+triggerall = IkemenVersion(major) >= 1 && IkemenVersion(minor) = 0
+trigger1 = !time
+helpertype = normal
+name = "Test"
+ID = 65535;61370
+stateno = 63810
+postype = p1
+pos = 0, 0
+ownpal = 1
+ignorehitpause = 1
+facing = 1
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 200, Helper: Test2]
 type = null;Helper
 trigger1 = !time
 helpertype = normal
-name = "Wind Force"
+name = "Test2"
 ID = 61370
 stateno = 61370
 postype = p1
-pos = -75, -75
+pos = 0, 0
 ownpal = 1
 ignorehitpause = 1
 facing = 1
@@ -3091,8 +3122,8 @@ name = "AfterImage Pulse Aura"
 ID = 60940
 stateno = 60940
 ignorehitpause = 1
-supermovetime = 9999
-pausemovetime = 9999
+supermovetime = 65535
+pausemovetime = 65535
 
 [State 2005, PlaySnd: Voice-"KameHame"]
 type = PlaySnd
@@ -3192,7 +3223,6 @@ type = SuperPause
 trigger1 = !time
 time = 0
 anim = -1
-sound = -1
 sound = -1
 p2defmul = 1.0
 
@@ -3329,8 +3359,8 @@ name = "AfterImage Pulse Aura"
 ID = 60940
 stateno = 60940
 ignorehitpause = 1
-supermovetime = 9999
-pausemovetime = 9999
+supermovetime = 65535
+pausemovetime = 65535
 
 [State 2020, ChangeState: Super Counter]
 type = ChangeState
@@ -3491,8 +3521,8 @@ name = "AfterImage Pulse Aura"
 ID = 60940
 stateno = 60940
 ignorehitpause = 1
-supermovetime = 9999
-pausemovetime = 9999
+supermovetime = 65535
+pausemovetime = 65535
 
 [State 2020, Helper: SuperFx/Overlay: DeathBeamBigSparkle]
 type = Helper
@@ -3614,6 +3644,12 @@ velset = 0,0
 ctrl = 0
 anim = 2100+var(1)
 
+[State VarSet, Glow: AuraCreationVar]
+type = VarSet
+trigger1 = var(38)=0
+v = 38
+value = 1
+
 [State 12000, Helper: AfterImage-Pulse]
 type = Helper
 triggerall = time%7=0
@@ -3623,8 +3659,8 @@ name = "AfterImage Pulse Aura"
 ID = 60940
 stateno = 60940
 ignorehitpause = 1
-supermovetime = 9999
-pausemovetime = 9999
+supermovetime = 65535
+pausemovetime = 65535
 
 [State 12000, ChangeState: Super Counter]
 type = ChangeState
@@ -3700,8 +3736,8 @@ pos = 9,-66
 keyctrl = 0
 ownpal = 1
 ignorehitpause = 1
-supermovetime = 9999
-pausemovetime = 9999
+supermovetime = 65535
+pausemovetime = 65535
 [State 12000, Helper: SuperFX.FloorFX]
 type = Helper
 trigger1 = animelemtime(2)=0
@@ -3714,8 +3750,8 @@ pos = -4,0
 keyctrl = 0
 ownpal = 1
 ignorehitpause = 1
-supermovetime = 9999
-pausemovetime = 9999
+supermovetime = 65535
+pausemovetime = 65535
 
 [State 12000, SuperPause]
 type = null;SuperPause
@@ -3749,8 +3785,8 @@ name = "AfterImage Pulse Aura"
 ID = 60940
 stateno = 60940
 ignorehitpause = 1
-supermovetime = 9999
-pausemovetime = 9999
+supermovetime = 65535
+pausemovetime = 65535
 
 [State 12005, PlaySnd: Voice-"Here's something else I can do"]
 type = PlaySnd
@@ -4004,8 +4040,8 @@ name = "AfterImage Pulse Aura"
 ID = 60940
 stateno = 60940
 ignorehitpause = 1
-supermovetime = 9999
-pausemovetime = 9999
+supermovetime = 65535
+pausemovetime = 65535
 
 [State 12020, ChangeState: Super Counter]
 type = ChangeState
@@ -4091,8 +4127,8 @@ name = "AfterImage Pulse Aura"
 ID = 60940
 stateno = 60940
 ignorehitpause = 1
-supermovetime = 9999
-pausemovetime = 9999
+supermovetime = 65535
+pausemovetime = 65535
 
 [State 12025, PlaySnd: Voice-"KameHame"]
 type = PlaySnd
@@ -4458,13 +4494,23 @@ anim = 2500+var(1)
 type = Helper
 triggerall = time%7=0
 trigger1 = time = [0,14]
+trigger2 = time = [28,42]
+trigger3 = time = [66,80]
+trigger4 = time = [94,108]
+trigger5 = time = [122,138]
 helpertype = normal
 name = "AfterImage Pulse Aura"
 ID = 60940
 stateno = 60940
 ignorehitpause = 1
-supermovetime = 9999
-pausemovetime = 9999
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 2500, Glow: AuraCreationVar]
+type = VarSet
+trigger1 = animelemtime(2) = 0
+v = 34
+value = 1
 
 [State 2500, ChangeState: Super Counter]
 type = ChangeState
@@ -4580,7 +4626,7 @@ sprpriority = 1
 anim = 2500+var(1)
 
 [State 2505, Helper: AfterImage-Pulse]
-type = Helper
+type = null;Helper
 triggerall = time%7=0
 trigger1 = time = [0,14]
 helpertype = normal
@@ -4588,8 +4634,8 @@ name = "AfterImage Pulse Aura"
 ID = 60940
 stateno = 60940
 ignorehitpause = 1
-supermovetime = 9999
-pausemovetime = 9999
+supermovetime = 65535
+pausemovetime = 65535
 
 [State 2505, PlaySnd: Voice-"We're going in Full Power"]
 type = PlaySnd
@@ -4685,6 +4731,18 @@ ctrl = 0
 sprpriority = 1
 anim = 2501+var(1)
 
+[State 2510, Helper: AfterImage-Pulse]
+type = Helper
+triggerall = time%7=0
+trigger1 = time = [0,14]
+helpertype = normal
+name = "AfterImage Pulse Aura"
+ID = 60940
+stateno = 60940
+ignorehitpause = 1
+supermovetime = 65535
+pausemovetime = 65535
+
 [State 2510, SuperPause: P2DefMul]
 type = SuperPause
 trigger1 = !time
@@ -4760,6 +4818,18 @@ velset = 0,0
 ctrl = 0
 sprpriority = 0
 anim = 2502+var(1)
+
+[State 2511, Helper: AfterImage-Pulse]
+type = Helper
+triggerall = time%7=0
+trigger1 = time = [0,14]
+helpertype = normal
+name = "AfterImage Pulse Aura"
+ID = 60940
+stateno = 60940
+ignorehitpause = 1
+supermovetime = 65535
+pausemovetime = 65535
 
 [State 2511, SuperPause: P2DefMul]
 type = SuperPause
@@ -4837,6 +4907,18 @@ ctrl = 0
 sprpriority = 1
 anim = 2501+var(1)
 
+[State 2512, Helper: AfterImage-Pulse]
+type = Helper
+triggerall = time%7=0
+trigger1 = time = [0,14]
+helpertype = normal
+name = "AfterImage Pulse Aura"
+ID = 60940
+stateno = 60940
+ignorehitpause = 1
+supermovetime = 65535
+pausemovetime = 65535
+
 [State 2512, SuperPause: P2DefMul]
 type = SuperPause
 trigger1 = !time
@@ -4912,6 +4994,20 @@ velset = 0,0
 ctrl = 0
 sprpriority = 1
 anim = 2503+var(1)
+
+[State 2513, Helper: AfterImage-Pulse]
+type = Helper
+triggerall = time%7=0
+trigger1 = time = [0,14]
+trigger2 = time = [21,35]
+trigger3 = time = [42,57]
+helpertype = normal
+name = "AfterImage Pulse Aura"
+ID = 60940
+stateno = 60940
+ignorehitpause = 1
+supermovetime = 65535
+pausemovetime = 65535
 
 [State 2513, SuperPause: P2DefMul]
 type = SuperPause
@@ -5022,6 +5118,367 @@ value = 2089
 [State 2519, ChangeState: Stance]
 type = ChangeState
 trigger1 = time = 16
+value = 0
+ctrl = 1
+;---------------------------------------------------------------------------
+;Spirit Bomb Hyper - Zanzoken Back [Stance:Balance/Hybrid/Saiyan]
+[Statedef 2699]
+type    = S
+movetype= I
+physics = N
+velset = 0,0
+ctrl = 0
+facep2 = 1
+poweradd = floor(-100*(1+(1-fvar(3))))
+anim = 3210+var(1)
+
+[State 2699, NoPush]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 2699, Helper: Zanzoken]
+type = Helper
+trigger1 = !time
+name = "Zanzoken"
+stateno = 60731
+id = 60730
+postype = p1
+pos = 0, const(size.mid.pos.y)
+ownpal = 1
+supermovetime  = 65535
+pausemovetime  = 65535
+ignorehitpause = 1
+
+[State 2699, AfterImage]
+type = AfterImage
+trigger1 = animelemtime(3)=0
+time = 13
+length = 10
+palinvertall = 0
+palbright = 0,0,0
+palcontrast = 256,256,256
+paladd = 0,0,0
+timegap = 1
+framegap = 1
+trans = Add
+
+[State 2699, VelSet]
+type = VelSet
+Trigger1 = AnimElem = 3
+x = -32.0*fvar(5)
+y = -16.0*fvar(5)
+
+[State 2699, Slow]
+type = VelMul
+Trigger1 = AnimElem = 3, > 0
+x = 0.87
+y = 0.87
+
+[State 2699, Border1]
+type = PosSet
+Trigger1 =  Pos Y > 0
+y = 0
+
+[State 2699, AssertSpecial: NoTurn]
+type = AssertSpecial
+trigger1 = 1 && animtime !=0
+flag = noautoturn
+
+[State 2699, PlaySND: Zanzoken]
+type = PlaySnd
+trigger1 = animelem = 2
+value = 61,0
+
+[State 2699, Explod: DustTrail]
+type = Explod
+triggerall = var(9) != var(10)
+trigger1 = animelemtime(2)>=1
+trigger1 = pos y >= -20
+anim = 60660+random%2
+Pos = -const(size.ground.front), -pos y
+Id = 60660
+sprpriority = 2
+removeongethit = 0
+Postype = p1
+bindtime = 0
+ownpal = 1
+angle = random%360
+scale = 0.4,0.4
+accel = 0,-(random%100*0.00125)
+
+[State 2699, Helper: Dust_PushBack]
+type = Helper
+trigger1 = !animtime
+trigger1 = pos y >= -20
+name = "Dust.Back"
+stateno = 60672
+id = 60672
+postype = p1
+pos = 0, -pos y
+ownpal = 1
+supermovetime  = 65535
+pausemovetime  = 65535
+ignorehitpause = 1
+
+[State 2699, ChangeState: Spirit Bomb Start]
+type = ChangeState
+Trigger1 = !AnimTime
+value = 2700
+ctrl = 1
+;------------------------------------------------------------------------------------------------------------------------------------------------------
+;Spirit Bomb Hyper - Start [Stance:Balance/Hybrid/Saiyan]
+[Statedef 2700]
+type    = S
+movetype= A
+physics = N
+juggle  = 0
+poweradd = -1000
+velset = 0,0
+ctrl = 0
+anim = 2700+var(1)
+
+[State 2700, Glow: AuraCreationVar]
+type = VarSet
+trigger1 = animelemtime(2) = 0
+v = 34
+value = 1
+
+[State 2700, Helper: AfterImage-Pulse]
+type = Helper
+triggerall = time%7=0
+trigger1 = time = [0,14]
+helpertype = normal
+name = "AfterImage Pulse Aura"
+ID = 60940
+stateno = 60940
+ignorehitpause = 1
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 2700, PlaySnd: Voice-"Thanks for the energy!"]
+type = PlaySnd
+trigger1 = animelemtime(1)=0
+value = 2,15+random%2
+volumescale = 100
+channel = 0
+
+[State 2700, VarSet: CommonSys-PalFX]
+type = Null
+trigger1 = animelemtime(1)=0
+trigger1 = var(30):= 120 || 1
+trigger1 = var(31):= 120 || 1
+trigger1 = var(32):= 120 || 1
+
+[State 2700, Helper: SuperPort]
+type =null;Helper
+trigger1 = !time
+trigger1 = var(54):=65504||1;TextAnim: Buster Cannon
+name = "SuperPort"
+stateno = 60450
+id = 60450
+postype = left
+pos = 0,0
+keyctrl = 0
+ownpal = 1
+ignorehitpause = 1
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 2700, PlaySND: HyperCharge]
+type = null;PlaySnd
+trigger1 = animelemtime(1)=0
+value = 900,0
+volumescale = 100
+;Spirit Bomb Sound
+[State 2700, PlaySnd: Spirit_Bomb Start]
+type = PlaySnd
+trigger1 = time=10
+value = 950,0
+volumescale = 100
+ignorehitpause = 1
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 2700, Helper: SpiritBomb]
+type = Helper
+trigger1 = animelemtime(1)=0 && !numhelper(76000)
+trigger1 = var(55):= 105
+helpertype = normal
+name = "Spirit Bomb"
+ID = 76000
+stateno = 76000
+postype = p1
+pos = 0, (pos y)-90
+ownpal = 1
+facing = 1
+ignorehitpause = 1
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 2710, PlaySND: AuraSound]
+type = PlaySnd
+trigger1 = !time
+value = 400,2
+volumescale = 100
+
+[State 2700, SuperPause]
+type = SuperPause
+trigger1 = !time
+time = 200
+movetime = 200
+anim = -1
+sound = -1
+darken = 0
+
+[State 2700, ChangeState: Execute]
+type = ChangeState
+trigger1 = time = 240
+value = 2710
+;---------------------------------------------------------------------------
+;Spirit Bomb Hyper - Execute [Stance:Balance/Hybrid/Saiyan]
+[Statedef 2710]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+ctrl = 0
+anim = 2701
+
+[State 2710, Glow: AuraCreationVar]
+type = VarSet
+trigger1 = animelemtime(2) = 0
+v = 34
+value = 1
+
+[State 2710, SuperPause: P2DefMul]
+type = SuperPause
+trigger1 = !time
+time = 0
+anim = -1
+sound = -1
+sound = -1
+p2defmul = 1.0
+
+[State 2710, Helper: Overlay]
+type = null;Helper
+trigger1 = !time
+trigger1 = var(55):= 105
+name = "Overlay"
+stateno = 61500
+id = 61500
+postype = p1
+pos = 94,-52
+keyctrl = 0
+ownpal = 1
+
+[State 2710, PlaySnd: Voice-"Spirit Bomb!"]
+type = PlaySnd
+trigger1 = !time
+value = 2,17
+volumescale = 100
+channel = 0
+
+[State 2710, PlaySND: Energy Throw]
+type = PlaySnd
+trigger1 = !time
+value = 553,0
+volumescale = 100
+
+[State 2710, Camera: Follow_Helper];Ikemen Controller (Experimental)
+type = null;Camera
+trigger1 = !time
+view = follow
+;pos = 0,0
+followID = 76000
+
+[State 2710, Helper: Wind_Tunnel]
+type = null;Helper
+trigger1 = !time
+helpertype = normal
+name = "Wind Force"
+ID = 61370
+stateno = 61370
+postype = p1
+pos = 32,-52
+ownpal = 1
+ignorehitpause = 1
+facing = 1
+supermovetime = 65535
+pausemovetime = 65535
+[State 2710, PlaySND: WindBlast]
+type = PlaySnd
+trigger1 = !time
+value = 406,0
+volumescale = 100
+
+[State 2710, HitDef]
+type = HitDef
+trigger1 = !time
+attr = S, HA
+animtype = Hard
+damage    = 0,0
+getpower  = 0
+guardflag = MAFD
+pausetime = 0,0
+sparkno = -1
+guard.sparkno = -1
+sparkxy = 0,0
+hitsound   = -1
+guardsound = -1
+ground.type = High
+ground.slidetime = 12
+ground.hittime  = 12
+ground.velocity = -10
+air.velocity = -10,-2
+
+[State 2710, ChangeState: EndState]
+type = null;ChangeState
+;trigger1 = numhelper(50000)
+;trigger1 = time = (helper(50000), var(0)) && time > 10
+trigger1 = !numhelper(50000)
+trigger1 = time > 20
+value = 2711
+ctrl=1
+
+[State 2710, ChangeState: Tired]
+type = null;ChangeState
+trigger1 = !animtime; && power = 0
+value = 4001
+ctrl = 1
+
+[State 2710, ChangeState: EndState]
+type = ChangeState
+trigger1 = !animtime; && power > 0
+value = 2711
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;Spirit Bomb Execute End [Stance:Balance/Hybrid/Saiyan]
+[Statedef 2711]
+type    = S
+movetype= I
+physics = A
+velset = 0,0
+ctrl = 0
+anim = 2702+var(1)
+
+[State 2711, Glow: AuraCreationVar]
+type = VarSet
+trigger1 = animelemtime(2) = 0
+v = 34
+value = 0
+
+[State 2710, Camera: Follow_Helper];Ikemen Controller (Experimental)
+type = null;Camera
+trigger1 = !time
+view = fighting
+;pos = 0,0
+followId = 76000
+
+[State 2711, ChangeState: Stance]
+type = ChangeState
+trigger1 = !animtime
 value = 0
 ctrl = 1
 ;---------------------------------------------------------------------------
@@ -7595,16 +8052,18 @@ type = VarSet
 triggerall = !var(34)
 trigger1 = var(41) ;Xform State (Use var(41) instead of var(1) for Cell, Super Perfect form will not change anims)
 trigger2 = stateno = 199 ;Debug State
+trigger3 = (stateno = [2000,2999]) && movetype = A ;Hyper states
+trigger4 = (stateno = [12000,12999]) && movetype = A ;Extra Hyper states
 v = 34
 value = 1
 supermovetime  = 65535
 pausemovetime  = 65535
 ignorehitpause = 1
 
-;Default Glow State: Yellow for Balance/Hybrid Stance. Default for Melee/Brawler Stance. Purple for Range/Energy Stance.
+;Default Glow State: Yellow for Balance/Hybrid Stance. Blue for Melee/Brawler Stance. Purple for Range/Energy Stance.
 [State -2, Glow: SetGlowState-Default]
 type = NULL
-trigger1 = var(45) := cond(var(2)=0,60920,cond(var(2)=1,60923,60931))
+trigger1 = var(45) := cond(var(2)=0,60923,cond(var(2)=1,60928,60931))
 
 ;Glow Aura Remove
 [State -2, Glow: Kill]

@@ -3,6 +3,7 @@ name         = "Perfect Cell"
 displayname  = "Perfect Cell"
 versiondate  = 2022,12,04
 mugenversion = 1.1
+ikemenversion= 1.0
 author       = "Chrono_Strife"
 pal.defaults = 1,4,2,5,3,6
 localcoord   = 320.00,240.00    ;Character Coords
@@ -19,6 +20,8 @@ st2          = code/Cell-PerfectHelperST.st ;Helpers
 st3          = code/CS_CmnFX.st             ;CommonFX Helpers
 st4          = code/CS_CmnSys.st            ;CommonSystem (Beams,Proj,HyperClash,FlashBattle,PursuitMath)
 st5          = code/CustomStates.st         ;CustomStates
+;Mugen only Reads up to st9, Ikeman reads st10 and over:
+;st10         = code/IkemanOverrideStates.st;Ikeman Specific Override States
 ;ai           = code/Cell-Perfect.ai        ;Mugen AI (remove to save on the IO)
 ;sound        = audio/Cell-PerfectSND_En.snd ;Sound - English Voice Acting
 sound        = audio/Cell-PerfectSND_Jp.snd ;Sound - Japanese Voice Acting
@@ -37,3 +40,22 @@ c2           = 9  ;
 x2           = 10 ;
 y2           = 11 ;
 z2           = 12 ;Villainous
+
+;Map vars/flags for character (IKEMAN ONLY)
+[Map]
+dragonball=2.0 ;0=not in series,1=dragon ball, 2=Z, 3=GT, 4=super, 5=daima, +0.1 if movie. (Ex. Cell would be 2.0 since he's in DBZ, Turles would be 2.1 since he is a DBZ Movie character)
+sex=0          ;0 unknown/alien, 1 male, 2 female
+;DragonBall Races assume 0, then fill out with 1 where applicaple. 
+;Ex. Gohan and Goku probably fit both Saiyan and Earthling, or maybe just Gohan? Who knows! Cell COULD technically fit most of these.
+saiyan=0       ;1 if saiyan
+earthling=0    ;1 if earthling
+android=1      ;1 if android/cyborg/artificial human
+namekian=0     ;1 if namekian
+majin=0        ;1 if majin
+frost demon=0  ;1 if frostdemon (Freeza race)
+other=0        ;1 if other alien/demon/non-human earthling/unknown
+
+[Shaders]
+SpiritBombLight = code/shaders/SpiritBombLight.frag
+energy_aura = energy_aura.frag
+spiritbomb_aura = code/shaders/SpiritBombAura.frag

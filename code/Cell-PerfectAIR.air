@@ -1574,8 +1574,8 @@ Clsn2: 3
 
 ;KameHameHa: Fire (Forwards)
 [Begin Action 2001]
-Clsn1: 1
-  Clsn1[0] = 7, -80, 55, -36
+;Clsn1: 1
+;  Clsn1[0] = 7, -80, 55, -36
 Clsn2: 3
   Clsn2[0] = -38, -45, 24, -2
   Clsn2[1] = -16, -80, 55, -36
@@ -1584,8 +1584,8 @@ Clsn2: 3
 
 ;KameHameHa: Fire (Downwards)
 [Begin Action 2002]
-Clsn1: 1
-  Clsn1[0] = 4, -69, 52, -25
+;Clsn1: 1
+;  Clsn1[0] = 4, -69, 52, -25
 Clsn2: 3
   Clsn2[0] = -38, -45, 24, -2
   Clsn2[1] = -19, -69, 52, -25
@@ -1594,8 +1594,8 @@ Clsn2: 3
 
 ;KameHameHa: Fire (Upwards)
 [Begin Action 2003]
-Clsn1: 1
-  Clsn1[0] = 4, -89, 52, -45
+;Clsn1: 1
+;  Clsn1[0] = 4, -89, 52, -45
 Clsn2: 3
   Clsn2[0] = -38, -45, 24, -2
   Clsn2[1] = -19, -89, 52, -45
@@ -1888,18 +1888,25 @@ Clsn2: 1
 2400, 0, 0, 0, 24
 
 ;Spirit Bomb: Rise/Charge
-[Begin Action 2520]
-2150, 0, 0, 0, 40
-
-;Spirit Bomb: Dialogue
-[Begin Action 2521]
-2150, 1, 0, 0, 20
+[Begin Action 2700]
+2500, 0, 0, 0, 40
 
 ;Spirit Bomb: Throw
-[Begin Action 2521]
-2150, 2, 0, 0, 4
-2150, 3, 0, 0, 4
-2150, 4, 0, 0, 32
+[Begin Action 2701]
+2500, 1, 0, 0, 4
+2500, 2, 0, 0, 4
+2500, 3, 0, 0, 4
+Clsn2: 2
+  Clsn2[0] = -15, -101, 14, -9
+  Clsn2[1] = 14, -100, 26, -51
+2500, 4, 0, 0, 120
+
+;Spirit Bomb: Transition to Fall
+[Begin Action 2702]
+Clsn2: 2
+  Clsn2[0] = -15, -101, 14, -9
+  Clsn2[1] = 14, -100, 26, -51
+45, 0, 0, 0, 4
 
 ; Advance Guard
 [Begin Action 3000]
@@ -2690,11 +2697,18 @@ Clsn2: 1
   Clsn2[0] = -38, -16, 48, 4
 5040,10, 0,0, 1, 
 
-; 
+; Get Up
 [Begin Action 5120]
 5120,0, 0,0, 5, 
 5120,1, 0,0, 5, 
 5120,2, 0,0, 5, 
+
+; Get Up - SB2
+[Begin Action 5121]
+5120,0, 0,0, 5, 
+5121,1, 0,0, 5, 
+5121,2, 0,0, 5, 
+5121,3, 0,0, 5, 
 
 ; 
 [Begin Action 5150]
@@ -3367,13 +3381,13 @@ Interpolate Blend
 
 ;CSCMNFX: Big Hit/Guard Spark Impact Line Particles
 [Begin Action 60062]
-60062,0, 0,0, 20, , AS256D256,0.05,0.05
+60062,0, 0,0, 23, , AS256D256,0.05,0.05
 Interpolate Scale
 Interpolate Blend
 60062,0, 0,0, 1, , AS25D256,1.0,1.0
 ;CSCMNFX: Big Hit/Guard Spark Impact Line Particles
 [Begin Action 60062]
-60062,0, 0,0, 20,V , AS256D256,0.05,0.05
+60062,0, 0,0, 23,V , AS256D256,0.05,0.05
 Interpolate Scale
 Interpolate Blend
 60062,0, 0,0, 1,V , AS25D256,1.0,1.0
@@ -3421,28 +3435,28 @@ Interpolate Blend
 
 [Begin Action 60090]
 60090,0, 0,0, 1, , AS256D256,0.25,0.25,0
-60090,0, 0,0, 12, , AS256D256,0.4375,0.4375,2
+60090,0, 0,0, 14, , AS256D256,0.4375,0.4375,2
 Interpolate Angle
 Interpolate Scale
 Interpolate Blend
 60090,0, 0,0, 1, , AS16D256,1.0,1.0,26
 [Begin Action 60091]
-60090,0, 0,0, 1, , AS256D256,0.25,0.25,0
-60090,0, 0,0, 12, , AS256D256,0.4375,0.4375,2
+60090,1, 0,0, 1, , AS256D256,0.25,0.25,0
+60090,1, 0,0, 14, , AS256D256,0.4375,0.4375,2
 Interpolate Angle
 Interpolate Scale
 Interpolate Blend
 60090,1, 0,0, 1, , AS16D256,1.0,1.0,26
 [Begin Action 60092]
-60090,0, 0,0, 1, , AS256D256,0.25,0.25,0
-60090,0, 0,0, 12, , AS256D256,0.4375,0.4375,2
+60090,2, 0,0, 1, , AS256D256,0.25,0.25,0
+60090,2, 0,0, 14, , AS256D256,0.4375,0.4375,2
 Interpolate Angle
 Interpolate Scale
 Interpolate Blend
 60090,2, 0,0, 1, , AS16D256,1.0,1.0,26
 [Begin Action 60093]
-60090,0, 0,0, 1, , AS256D256,0.25,0.25,0
-60090,0, 0,0, 12, , AS256D256,0.4375,0.4375,2
+60090,3, 0,0, 1, , AS256D256,0.25,0.25,0
+60090,3, 0,0, 14, , AS256D256,0.4375,0.4375,2
 Interpolate Angle
 Interpolate Scale
 Interpolate Blend
@@ -3450,28 +3464,28 @@ Interpolate Blend
 
 [Begin Action 60094]
 60090,0, 0,0, 1, , AS256D256,0.25,0.25,180
-60090,0, 0,0, 12, , AS256D256,0.4375,0.4375,178
+60090,0, 0,0, 14, , AS256D256,0.4375,0.4375,178
 Interpolate Angle
 Interpolate Scale
 Interpolate Blend
 60090,0, 0,0, 1, , AS16D256,1.0,1.0,154
 [Begin Action 60095]
-60090,0, 0,0, 1, , AS256D256,0.25,0.25,180
-60090,0, 0,0, 12, , AS256D256,0.4375,0.4375,178
+60090,1, 0,0, 1, , AS256D256,0.25,0.25,180
+60090,1, 0,0, 14, , AS256D256,0.4375,0.4375,178
 Interpolate Angle
 Interpolate Scale
 Interpolate Blend
 60090,1, 0,0, 1, , AS16D256,1.0,1.0,154
 [Begin Action 60096]
-60090,0, 0,0, 1, , AS256D256,0.25,0.25,180
-60090,0, 0,0, 12, , AS256D256,0.4375,0.4375,178
+60090,2, 0,0, 1, , AS256D256,0.25,0.25,180
+60090,2, 0,0, 14, , AS256D256,0.4375,0.4375,178
 Interpolate Angle
 Interpolate Scale
 Interpolate Blend
 60090,2, 0,0, 1, , AS16D256,1.0,1.0,154
 [Begin Action 60097]
-60090,0, 0,0, 1, , AS256D256,0.25,0.25,180
-60090,0, 0,0, 12, , AS256D256,0.4375,0.4375,178
+60090,3, 0,0, 1, , AS256D256,0.25,0.25,180
+60090,3, 0,0, 14, , AS256D256,0.4375,0.4375,178
 Interpolate Angle
 Interpolate Scale
 Interpolate Blend
@@ -3605,7 +3619,13 @@ Interpolate Blend
 60066,0, 0,0, 1, , AS25D256,1.5,1.5
 
 [Begin Action 60198]
-60804,0, 0,0, 7, , AS256D256,0.2,0.2
+60804,0, 0,0, 8, , AS256D256,0.2,0.2
+Interpolate Scale
+Interpolate Blend
+60804,0, 0,0, 1, , AS25D256,1.8,1.8
+
+[Begin Action 60199]
+60804,0, 0,0, 15, , AS256D256,0.2,0.2
 Interpolate Scale
 Interpolate Blend
 60804,0, 0,0, 1, , AS25D256,1.8,1.8
@@ -3722,6 +3742,23 @@ Interpolate Scale
 60802,0, 0,0, 4, , AS256D256,1.0,1.0
 Interpolate Blend
 60802,0, 0,0, 1, , AS64D256,1.0,1.0
+
+[Begin Action 60412]
+60802,0, 0,0, 6, , AS256D256,0.20,0.20
+Interpolate Scale
+60802,0, 0,0, 6, , AS256D256,0.60,0.60
+Interpolate Scale
+Interpolate Blend
+60802,0, 0,0, 1, , AS32D256,1.0,1.0
+
+[Begin Action 60414]
+60802,0, 0,0, 8, , AS256D256,0.20,0.20
+Interpolate Scale
+60802,0, 0,0, 8, , AS256D256,0.60,0.60
+Interpolate Scale
+Interpolate Blend
+60802,0, 0,0, 1, , AS16D256,1.0,1.0
+
 
 ;Lightning Strike
 [Begin Action 60419]
@@ -3900,6 +3937,83 @@ Interpolate Scale
 Interpolate Angle
 60457,0, 0,0, 1, , AS32D256,1.0,1.0,-30
 
+[Begin Action 60500]
+60090,0, 0,0, 15, , AS256D256,0.3,0.3,0
+Interpolate Angle
+Interpolate Scale
+Interpolate Blend
+60090,0, 0,0, 1, , AS16D256,1.0,1.0,25
+[Begin Action 60501]
+60090,1, 0,0, 15, , AS256D256,0.3,0.3,0
+Interpolate Angle
+Interpolate Scale
+Interpolate Blend
+60090,1, 0,0, 1, , AS16D256,1.0,1.0,25
+[Begin Action 60502]
+60090,2, 0,0, 15, , AS256D256,0.3,0.3,0
+Interpolate Angle
+Interpolate Scale
+Interpolate Blend
+60090,2, 0,0, 1, , AS16D256,1.0,1.0,25
+[Begin Action 60503]
+60090,3, 0,0, 15, , AS256D256,0.3,0.3,0
+Interpolate Angle
+Interpolate Scale
+Interpolate Blend
+60090,3, 0,0, 1, , AS16D256,1.0,1.0,25
+
+[Begin Action 60505]
+60090,0, 0,0, 23, , AS256D256,0.3,0.3,0
+Interpolate Angle
+Interpolate Scale
+Interpolate Blend
+60090,0, 0,0, 1, , AS16D256,1.0,1.0,35
+[Begin Action 60506]
+60090,1, 0,0, 23, , AS256D256,0.3,0.3,0
+Interpolate Angle
+Interpolate Scale
+Interpolate Blend
+60090,1, 0,0, 1, , AS16D256,1.0,1.0,35
+[Begin Action 60507]
+60090,2, 0,0, 23, , AS256D256,0.3,0.3,0
+Interpolate Angle
+Interpolate Scale
+Interpolate Blend
+60090,2, 0,0, 1, , AS16D256,1.0,1.0,35
+[Begin Action 60508]
+60090,3, 0,0, 23, , AS256D256,0.3,0.3,0
+Interpolate Angle
+Interpolate Scale
+Interpolate Blend
+60090,3, 0,0, 1, , AS16D256,1.0,1.0,35
+
+[Begin Action 60510]
+60090,0, 0,0, 31, , AS256D256,0.3,0.3,0
+Interpolate Angle
+Interpolate Scale
+Interpolate Blend
+60090,0, 0,0, 1, , AS16D256,1.0,1.0,45
+[Begin Action 60511]
+60090,1, 0,0, 31, , AS256D256,0.3,0.3,0
+Interpolate Angle
+Interpolate Scale
+Interpolate Blend
+60090,1, 0,0, 1, , AS16D256,1.0,1.0,45
+[Begin Action 60512]
+60090,2, 0,0, 31, , AS256D256,0.3,0.3,0
+Interpolate Angle
+Interpolate Scale
+Interpolate Blend
+60090,2, 0,0, 1, , AS16D256,1.0,1.0,45
+[Begin Action 60513]
+60090,3, 0,0, 31, , AS256D256,0.3,0.3,0
+Interpolate Angle
+Interpolate Scale
+Interpolate Blend
+60090,3, 0,0, 1, , AS16D256,1.0,1.0,45
+
+
+
 ;--Below Cracks/Holes/Eruptions need to be Finalized for Common System (currently consider some of this stuff placeholder)
 ;Cracked Ground
 [Begin Action 60600]
@@ -3907,6 +4021,62 @@ Interpolate Angle
 ;Cracked Ground 2, Big
 [Begin Action 60601]
 60601,0, 0,0, -1, , S
+
+;--Smoke Anims (hopefully I can replace heavy PNGs with proper blendable single frame particle FX)
+[Begin Action 60690]
+60095,0, 0,0, 1, ,,0.41,0.41
+60095,0, 0,0, 1, ,,0.44,0.44
+60095,1, 0,0, 1, ,,0.47,0.47
+60095,1, 0,0, 1, ,,0.50,0.50
+60095,2, 0,0, 1, ,,0.53,0.53
+60095,2, 0,0, 1, ,,0.56,0.56
+60095,3, 0,0, 1, ,,0.59,0.59
+60095,3, 0,0, 1, ,,0.62,0.62
+60095,4, 0,0, 1, ,,0.65,0.65
+60095,4, 0,0, 1, ,,0.68,0.68
+60095,5, 0,0, 1, ,,0.71,0.71
+60095,5, 0,0, 1, ,,0.74,0.74
+60095,6, 0,0, 1, ,,0.765,0.765
+60095,6, 0,0, 1, ,,0.79,0.79
+60095,7, 0,0, 1, ,,0.815,0.815
+60095,7, 0,0, 1, ,,0.84,0.84
+60095,8, 0,0, 1, ,,0.865,0.865
+60095,8, 0,0, 1, ,,0.89,0.89
+60095,9, 0,0, 1, ,,0.91,0.91
+60095,9, 0,0, 1, ,,0.93,0.93
+60095,10, 0,0, 1, ,,0.95,0.95
+60095,10, 0,0, 1, ,,0.965,0.965
+60095,11, 0,0, 1, ,,0.97,0.97
+60095,11, 0,0, 1, ,,0.98,0.98
+60095,12, 0,0, 1, ,,0.99,0.99
+60095,12, 0,0, 1, ,,1.0,1.0
+[Begin Action 60691]
+60095,0, 0,0, 1,H ,,0.41,0.41
+60095,0, 0,0, 1,H ,,0.44,0.44
+60095,1, 0,0, 1,H ,,0.47,0.47
+60095,1, 0,0, 1,H ,,0.50,0.50
+60095,2, 0,0, 1,H ,,0.53,0.53
+60095,2, 0,0, 1,H ,,0.56,0.56
+60095,3, 0,0, 1,H ,,0.59,0.59
+60095,3, 0,0, 1,H ,,0.62,0.62
+60095,4, 0,0, 1,H ,,0.65,0.65
+60095,4, 0,0, 1,H ,,0.68,0.68
+60095,5, 0,0, 1,H ,,0.71,0.71
+60095,5, 0,0, 1,H ,,0.74,0.74
+60095,6, 0,0, 1,H ,,0.765,0.765
+60095,6, 0,0, 1,H ,,0.79,0.79
+60095,7, 0,0, 1,H ,,0.815,0.815
+60095,7, 0,0, 1,H ,,0.84,0.84
+60095,8, 0,0, 1,H ,,0.865,0.865
+60095,8, 0,0, 1,H ,,0.89,0.89
+60095,9, 0,0, 1,H ,,0.91,0.91
+60095,9, 0,0, 1,H ,,0.93,0.93
+60095,10, 0,0, 1,H ,,0.95,0.95
+60095,10, 0,0, 1,H ,,0.965,0.965
+60095,11, 0,0, 1,H ,,0.97,0.97
+60095,11, 0,0, 1,H ,,0.98,0.98
+60095,12, 0,0, 1,H ,,0.99,0.99
+60095,12, 0,0, 1,H ,,1.0,1.0
 
 ;Hole in Ground
 [Begin Action 20605]
@@ -4057,6 +4227,13 @@ Interpolate Scale
 Interpolate Blend
 60700, 0, 0, 0, 1, , AS26D256,1.0,1.0
 
+[Begin Action 60704]
+60700, 0, 0, 0, 8, , AS256D256,0.75,0.75
+60700, 0, 0, 0, 7, , AS256D256,0.75,0.75
+Interpolate Scale
+Interpolate Blend
+60700, 0, 0, 0, 1, , AS26D256,1.0,1.0
+
 ;Zanzoken
 [Begin Action 60730]
 60730,0, 0,0, 3, , AS256D256,0.3,0.3
@@ -4134,10 +4311,38 @@ Interpolate Blend
 [Begin Action 60840]
 60804,0, 0,0, 6, , AS256D256,0.1,0.1
 Interpolate Scale
-60804,0, 0,0, 5, , AS256D256,0.3,0.3
+60804,0, 0,0, 5, , AS256D256,0.52,0.52
 Interpolate Scale
 Interpolate Blend
 60804,0, 0,0, 1, , AS25D256,1.0,1.0
+[Begin Action 60841]
+60804,0, 0,0, 8, , AS256D256,0.1,0.1
+Interpolate Scale
+60804,0, 0,0, 7, , AS256D256,0.52,0.52
+Interpolate Scale
+Interpolate Blend
+60804,0, 0,0, 1, , AS22D256,1.0,1.0
+[Begin Action 60842]
+60804,0, 0,0, 10, , AS256D256,0.1,0.1
+Interpolate Scale
+60804,0, 0,0, 10, , AS256D256,0.52,0.52
+Interpolate Scale
+Interpolate Blend
+60804,0, 0,0, 1, , AS20D256,1.0,1.0
+[Begin Action 60843]
+60804,0, 0,0, 13, , AS256D256,0.1,0.1
+Interpolate Scale
+60804,0, 0,0, 12, , AS256D256,0.52,0.52
+Interpolate Scale
+Interpolate Blend
+60804,0, 0,0, 1, , AS16D256,1.0,1.0
+[Begin Action 60844]
+60804,0, 0,0, 16, , AS256D256,0.1,0.1
+Interpolate Scale
+60804,0, 0,0, 15, , AS256D256,0.52,0.52
+Interpolate Scale
+Interpolate Blend
+60804,0, 0,0, 1, , AS12D256,1.0,1.0
 
 ;CSCMNFX: Flash of Light (Gradient Light Ball) - Large, Shrink&Fade Out
 [Begin Action 60845]
@@ -4147,6 +4352,44 @@ Interpolate Scale
 Interpolate Scale
 Interpolate Blend
 60804,0, 0,0, 1, , AS25D256,0.1,0.1
+
+
+;CSCMNFX: Flash of Light (Gradient Light Ball) - Large, Grow&Fade Out
+[Begin Action 60850]
+60813,0, 0,0, 6, , AS256D256,0.1,0.1
+Interpolate Scale
+60813,0, 0,0, 5, , AS256D256,0.52,0.52
+Interpolate Scale
+Interpolate Blend
+60813,0, 0,0, 1, , AS25D256,1.0,1.0
+[Begin Action 60851]
+60813,0, 0,0, 8, , AS256D256,0.1,0.1
+Interpolate Scale
+60813,0, 0,0, 7, , AS256D256,0.52,0.52
+Interpolate Scale
+Interpolate Blend
+60813,0, 0,0, 1, , AS22D256,1.0,1.0
+[Begin Action 60852]
+60813,0, 0,0, 10, , AS256D256,0.1,0.1
+Interpolate Scale
+60813,0, 0,0, 10, , AS256D256,0.52,0.52
+Interpolate Scale
+Interpolate Blend
+60813,0, 0,0, 1, , AS20D256,1.0,1.0
+[Begin Action 60853]
+60813,0, 0,0, 13, , AS256D256,0.1,0.1
+Interpolate Scale
+60813,0, 0,0, 12, , AS256D256,0.52,0.52
+Interpolate Scale
+Interpolate Blend
+60813,0, 0,0, 1, , AS16D256,1.0,1.0
+[Begin Action 60854]
+60813,0, 0,0, 16, , AS256D256,0.1,0.1
+Interpolate Scale
+60813,0, 0,0, 15, , AS256D256,0.52,0.52
+Interpolate Scale
+Interpolate Blend
+60813,0, 0,0, 1, , AS12D256,1.0,1.0
 
 ;CSCMNFX: Flash of Light (Gradient Light Ball) - Small, Grow&Fade Out
 [Begin Action 60860]
@@ -4428,6 +4671,21 @@ Interpolate Scale
 Interpolate Blend
 61103,0, 0,0, 1, , AS18D256,1.0,1.0,-180
 
+[Begin Action 61110]
+61110,0, 0,0, 40, , AS256D256,1.0,1.0,0
+Interpolate Angle
+61110,0, 0,0, 9, , AS256D256,1.0,1.0,2880
+Interpolate Angle
+Interpolate Blend
+61110,0, 0,0, 1, , AS18D256,1.0,1.0,3600
+[Begin Action 61111]
+61110,0, 0,0, 40, , AS256D256,1.0,1.0,0
+Interpolate Angle
+61110,0, 0,0, 9, , AS256D256,1.0,1.0,2880
+Interpolate Angle
+Interpolate Blend
+61110,0, 0,0, 1, , AS18D256,1.0,1.0,-3600
+
 ;Wind Force/Shockwave A
 [Begin Action 61350]
 61350,0, 0,0, 3, , AS64D256,0.25,0.25
@@ -4465,6 +4723,27 @@ Interpolate Blend
 61350,0, 0,0, 4,H , AS96D256,0.75,0.75
 Interpolate Scale
 61350,0, 0,0, 8,H , AS256D256,0.8,0.8
+Interpolate Scale
+61350,0, 0,0, 8,H , AS256D256,0.9,0.9
+Interpolate Scale
+Interpolate Blend
+61350,0, 0,0, 1,H , AS16D256,1.0,1.0
+
+;Wind Tunnel A2 - Grows Faster
+[Begin Action 61372]
+61350,0, 0,0, 4, , AS64D256,0.5,0.5
+Interpolate Scale
+61350,0, 0,0, 8, , AS256D256,0.65,0.65
+Interpolate Scale
+61350,0, 0,0, 6, , AS256D256,0.9,0.9
+Interpolate Scale
+Interpolate Blend
+61350,0, 0,0, 1, , AS16D256,1.0,1.0
+;Wind Tunnel B2 - Grows Faster
+[Begin Action 61373]
+61350,0, 0,0, 4,H , AS96D256,0.5,0.5
+Interpolate Scale
+61350,0, 0,0, 8,H , AS256D256,0.65,0.65
 Interpolate Scale
 61350,0, 0,0, 8,H , AS256D256,0.9,0.9
 Interpolate Scale
@@ -5182,32 +5461,65 @@ Clsn2: 4
   Clsn2[3] = -38, -67, 39, 74
   -1, 0, 0, 0, -1
   
-  ; Spirit Bomb - Ball
+; Spirit Bomb - Ball
 [Begin Action 73420]
-60803,0, 0,0, 19, , AS256D256,1.0,1.0
-Interpolate Scale
+60803,0, 0,0, 3, , AS256D256,1.0,1.0
 Interpolate Blend
-60803,0, 0,0, 1, , AS128D256,0.9,0.9
-
+60803,0, 0,0, 1, , AS12D256,1.0,1.0
 [Begin Action 73421]
-60803,0, 0,0, 19, , AS256D256,0.9,0.9
+60803,0, 0,0, 23, , AS32D256,1.0,1.0
+Interpolate Blend
+60803,0, 0,0, 1, , AS2D256,1.0,1.0
+[Begin Action 73422]
+60803,0, 0,0, 2, , AS256D256,1.0,1.0
 Interpolate Scale
 Interpolate Blend
-60803,0, 0,0, 1, , AS128D256,1.0,1.0
+60803,0, 0,0, 1, , AS12D256,1.2,1.2
 
 ; Spirit Bomb - Lines
-[Begin Action 73420]
-60435,0, 0,0, 2, , AS256D256,1.0,1.0
+[Begin Action 73430]
+60437,0, 0,0, 8, , AS96D256,0.33,0.33
 Interpolate Scale
 Interpolate Blend
-60435,0, 0,0, 1, , AS128D256,0.8,0.8
+60437,0, 0,0, 1, , AS8D256,0.45,0.45
+
+; Spirit Bomb - Lines
+[Begin Action 73431]
+60438,0, 0,0, 8, , AS96D256,0.33,0.33
+Interpolate Scale
+Interpolate Blend
+60438,0, 0,0, 1, , AS8D256,0.45,0.45
+
+; Spirit Bomb - Lines2
+[Begin Action 73431]
+60435,0, 0,0, 8, , AS256D256,1.0,1.0,0
+Interpolate Scale
+Interpolate Blend
+Interpolate Angle
+60435,0, 0,0, 1, , AS64D256,0.8,0.8,-60
 
 ; Spirit Bomb - Lines - Inverted Colors
-[Begin Action 73425]
-60435,1, 0,0, 2, , AS256D256,1.0,1.0
+[Begin Action 73435]
+60435,1, 0,0, 8, , AS256D256,1.0,1.0
 Interpolate Scale
 Interpolate Blend
 60435,1, 0,0, 1, , AS128D256,0.8,0.8
+
+;Cloudy Spark Effect
+[Begin Action 73440]
+60301,0, 0,0, 3, , AS48D256,0.75,0.75,0
+Interpolate Scale
+Interpolate Blend
+Interpolate Angle
+60301,0, 0,0, 1, , AS8D256,1.0,1.0,60
+
+;Cloudy Spark Effect
+[Begin Action 73441]
+60301,0, 0,0, 3, , AS48D256,0.75,0.75,0
+Interpolate Scale
+Interpolate Blend
+Interpolate Angle
+60301,0, 0,0, 1, , AS8D256,1.0,1.0,-60
  
 
 ;Perfect Cell: World Cutter Death Beam Invisible Hit Box
@@ -5217,7 +5529,6 @@ Clsn1: 1
 Clsn2: 1
   Clsn2[0] = -20, -22, 20, 3
 -1, 0, 0, 0, 1
-
 
 ; 
 [Begin Action 195000]
@@ -5245,6 +5556,10 @@ Clsn2: 1
 Clsn2: 1
   Clsn2[0] = -33, -68, 1, -23
 5030,110, 0,0, 4, 
+
+; Shader FX
+[Begin Action 876080]
+60813,0, 0,0, -1
 
 ; Custom HitState: Stand Hit, High.S [5000,0-20]
 [Begin Action 905000]

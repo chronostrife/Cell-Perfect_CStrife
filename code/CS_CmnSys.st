@@ -1388,7 +1388,7 @@ trigger1 = var(10):= 50080 || 1 ;State: Death State(ChangeState to kill off the 
 trigger1 = var(11):= 16    || 1 ;Death Time (time until death state ends)
 trigger1 = var(12):= 50010 || 1 ;State: Render State (Use default for simple beams, if you desire special explods added to your beam copy the default and make a custom render state)
 trigger1 = var(13):= 50000 || 1 ;State: BeamSys Init Loop (generally never change, unless you need to change the statenos of the beamSys)
-trigger1 = var(14):= 30    || 1 ;Beam Clip Offset Correction. When 0 beam to hit only in the range of the stretched beam slice. If Beam Tail is large you may need to give this a larger value (in pixels), covers both X and Y.
+trigger1 = var(14):= 30    || 1 ;Beam Clip Offset. Extends hit detection behind the visible beam origin in pixels.
 trigger1 = var(15):= parent,var(45)||1;RemapPalNo
 trigger1 = var(20):= 36    || 1 ;Damage Per Hit
 trigger1 =fvar(30):= 0.20  || 1 ;Explod Scale X&Y (if you need different scales then replace the var(30) refs in the code below)
@@ -1397,7 +1397,7 @@ trigger1 =fvar(32):= 00.00 || 1 ;Y-Velocity
 trigger1 =fvar(33):= 01.00 || 1 ;Death State Tail Velocity Multiplier (used only for Push beams)
 ;Note: Angle is based off the velocities in the code, so no need to worry about adjusting the angle!
 ;var(15-39)  {Unused}
-;fvar(33-39) {Unused}
+;fvar(33-39) {Reserved; 34-35 are clip-only origin X/Y}
 ;var(40-49)  {reserved}
 ;40: Time (resets to 0 when changing from Main Loop to death state)
 ;41:Enemy Clipped
@@ -1576,36 +1576,36 @@ trigger2 = fvar(16):= cond((PlayerID(var(43)),fvar(5)>PlayerID(var(43)),fvar(3))
 type = NULL
 triggerall = PlayerIDExist(var(43))
 ;Line Clipping Init Values
-trigger1 = fvar(2):=fvar(2)-(var(14)*fvar(9))
-trigger1 = fvar(3):=fvar(3)-(var(14)*fvar(10))
-trigger1 = fvar(17):= fvar(4)-fvar(2)||1                                ;X-Delta
-trigger1 = fvar(18):= fvar(5)-fvar(3)||1                                ;Y-Delta
+trigger1 = fvar(34):=fvar(2)-(var(14)*fvar(9))||1                       ;Clip origin X
+trigger1 = fvar(35):=fvar(3)-(var(14)*fvar(10))||1                      ;Clip origin Y
+trigger1 = fvar(17):= fvar(4)-fvar(34)||1                               ;X-Delta
+trigger1 = fvar(18):= fvar(5)-fvar(35)||1                               ;Y-Delta
 trigger1 = fvar(19):= 0.0||1                                            ;Min Clip (t0)
 trigger1 = fvar(20):= 1.0||1                                            ;Max Clip (t1)
 trigger1 = var(41):= 0||1                                               ;Enemy Contact False
 ;Line Clipping Calcualtions
-trigger1 = fvar(21):= -fvar(17) + 0*(fvar(22):= -(fvar(13)-fvar(2)))|| 1;set p,q [Edge L]
+trigger1 = fvar(21):= -fvar(17) + 0*(fvar(22):= -(fvar(13)-fvar(34)))|| 1;set p,q [Edge L]
 trigger1 = cond(fvar(21)=0 && fvar(22)<0,0,1) ;p!=0 && q>0
 trigger1 = fvar(23):= cond(fvar(21)!=0,fvar(22)/fvar(21),fvar(22)) || 1  ;set r
 trigger1 = cond(fvar(21)<0,  cond(fvar(23)>fvar(20),0,cond(fvar(23)>fvar(19),fvar(19):=fvar(23),1)),  cond(fvar(23)<fvar(19),0,cond(fvar(23)<fvar(20),fvar(20):=fvar(23),1)))
-trigger1 = fvar(21):= fvar(17) + 0*(fvar(22):= (fvar(14)-fvar(2)))|| 1;set p,q [Edge R]
+trigger1 = fvar(21):= fvar(17) + 0*(fvar(22):= (fvar(14)-fvar(34)))|| 1;set p,q [Edge R]
 trigger1 = cond(fvar(21)=0 && fvar(22)<0,0,1) ;p!=0 && q>0
 trigger1 = fvar(23):= cond(fvar(21)!=0,fvar(22)/fvar(21),fvar(22)) || 1  ;set r
 trigger1 = cond(fvar(21)<0,  cond(fvar(23)>fvar(20),0,cond(fvar(23)>fvar(19),fvar(19):=fvar(23),1)),  cond(fvar(23)<fvar(19),0,cond(fvar(23)<fvar(20),fvar(20):=fvar(23),1)))
-trigger1 = fvar(21):= fvar(18) + 0*(fvar(22):= (fvar(15)-fvar(3))) || 1;set p,q [Edge B]
+trigger1 = fvar(21):= fvar(18) + 0*(fvar(22):= (fvar(15)-fvar(35))) || 1;set p,q [Edge B]
 trigger1 = cond(fvar(21)=0 && fvar(22)<0,0,1) ;p!=0 && q>0
 trigger1 = fvar(23):= cond(fvar(21)!=0,fvar(22)/fvar(21),fvar(22)) || 1  ;set r
 trigger1 = cond(fvar(21)<0,  cond(fvar(23)>fvar(20),0,cond(fvar(23)>fvar(19),fvar(19):=fvar(23),1)),  cond(fvar(23)<fvar(19),0,cond(fvar(23)<fvar(20),fvar(20):=fvar(23),1)))
-trigger1 = fvar(21):= -fvar(18) + 0*(fvar(22):= -(fvar(16)-fvar(3))) || 1;set p,q [Edge T]
+trigger1 = fvar(21):= -fvar(18) + 0*(fvar(22):= -(fvar(16)-fvar(35))) || 1;set p,q [Edge T]
 trigger1 = cond(fvar(21)=0 && fvar(22)<0,0,1) ;p!=0 && q>0
 trigger1 = fvar(23):= cond(fvar(21)!=0,fvar(22)/fvar(21),fvar(22)) || 1  ;set r
 trigger1 = cond(fvar(21)<0,  cond(fvar(23)>fvar(20),0,cond(fvar(23)>fvar(19),fvar(19):=fvar(23),1)),  cond(fvar(23)<fvar(19),0,cond(fvar(23)<fvar(20),fvar(20):=fvar(23),1)))
 ;Successful Clipping detected! Results stored below:
 trigger1 = var(41):=1                            ;If the trigger read made it here then Enemy Clipped = True
-trigger1 = fvar(24):=fvar(2)+fvar(17)*fvar(19)||1;Min X-clip point
-trigger1 = fvar(25):=fvar(3)+fvar(18)*fvar(19)||1;Min Y-clip point
-trigger1 = fvar(26):=fvar(2)+fvar(17)*fvar(20)||1;Max X-clip point
-trigger1 = fvar(27):=fvar(3)+fvar(18)*fvar(20)||1;Max Y-clip point
+trigger1 = fvar(24):=fvar(34)+fvar(17)*fvar(19)||1;Min X-clip point
+trigger1 = fvar(25):=fvar(35)+fvar(18)*fvar(19)||1;Min Y-clip point
+trigger1 = fvar(26):=fvar(34)+fvar(17)*fvar(20)||1;Max X-clip point
+trigger1 = fvar(27):=fvar(35)+fvar(18)*fvar(20)||1;Max Y-clip point
 
 [State 50002, ChangeState: Beam_System- Render or DetectNextEnemy]
 type = ChangeState
@@ -1681,7 +1681,7 @@ name = "HitBox"
 stateno = cond((var(43)=[56,59]),var(7),var(7)+10)
 id = 50060+var(43)-56
 postype = p1
-pos = ((fvar(24)+fvar(26))*0.5-(Pos X+CameraPos X))*facing, (fvar(25)+fvar(27))*0.5-Pos Y;(fvar(24)-(Pos X+CameraPos X))*facing, fvar(25)-Pos Y
+pos = ((fvar(24)+fvar(26))*0.5-(Pos X+CameraPos X))*facing, (fvar(25)+fvar(27))*0.5-Pos Y ;Center of clipped line segment inside the target.
 ownpal = 1
 supermovetime  = 65535
 pausemovetime  = 65535
@@ -1808,6 +1808,17 @@ value = var(10)
 type    = U
 movetype= U
 physics = U
+
+[State 50010, ScreenBound]
+type = ScreenBound
+trigger1 = 1
+movecamera = 0,0
+value = 0
+supermovetime  = 65535
+pausemovetime  = 65535
+ignorehitpause = 1
+stagebound = 0;REMOVE WHEN IKEMAN UPDATES
+
 ;------------\/Do not remove\/------------
 [State 50010, ChangeState: Beam_System_Loop];Usually the "Main Loop" of beam system. Can also loop back to death state. 
 type = ChangeState
@@ -1816,16 +1827,14 @@ value = var(13)
 [State 50010, VarSet: Track_LoopTime]
 type = NULL
 trigger1 = var(40):=var(40)+1||1         ;Track Lifetime of Beam (Loop Count)
-trigger1 = fvar(2):=fvar(2)+(var(14)*fvar(9))||1
-trigger1 = fvar(3):=fvar(3)+(var(14)*fvar(10))
-;trigger1 = fvar(2):= pos x+CameraPos X||1;Reset fvar(2)[X-Origin] and fvar(3)[Y-Origin] without Compensation Var counted (this allows the beam to Render at the correct length).
-;trigger1 = fvar(3):= pos y||1 
+;trigger1 = fvar(2):=fvar(2)+(var(14)*fvar(9))||1
+;trigger1 = fvar(3):=fvar(3)+(var(14)*fvar(10))
 ;------------/\Do not remove/\------------
-;[State DEBUG: DisplayToClipboard]
-;type = DisplayToClipboard
-;trigger1 = 1
-;text = "fv2=%d,fv4=%d,fv7=%d,fv(8)=%d"
-;params = fvar(2),fvar(4),fvar(7),fvar(8)
+[State DEBUG: DisplayToClipboard]
+type = DisplayToClipboard
+trigger1 = 1
+text = "fv2=%d,fv4=%d,fv7=%d,fv(8)=%d, pos x=%d, pos y=%d"
+params = fvar(2),fvar(4),fvar(7),fvar(8),(pos x + CameraPos X),pos y
 
 [State 50010, Explod: Beam Head]
 type = Explod
@@ -2166,12 +2175,6 @@ trigger1 = fvar(9):= cond(abs(fvar(8))>0,fvar(6)/fvar(8),fvar(9))||1      ;Unit 
 trigger1 = fvar(10):= cond(abs(fvar(8))>0,fvar(7)/fvar(8),fvar(10))||1    ;Unit Y
 trigger1 = fvar(11):= cond(abs(fvar(9))>0,cond(fvar(6)<0,atan(fvar(10)/fvar(9))*(180.0/Pi)+180,atan(fvar(10)/fvar(9))*(180.0/Pi)),fvar(10)*90.0)||1;Angle
 trigger1 = var(43):=-1||1                                                 ;Reset Enemy Count
-
-[State 50080, VarSet: FixTailPos]
-type = NULL
-trigger1 = var(14)!=0 ;Fix Tail Position if Hit Range Adjust var is not 0
-trigger1 = fvar(2):=fvar(2)-(var(14)*fvar(9))||1
-trigger1 = fvar(3):=fvar(3)-(var(14)*fvar(10))||1
 
 ;[State 50080, VarSet: BindToParent]
 ;type = NULL

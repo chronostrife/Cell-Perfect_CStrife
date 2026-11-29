@@ -2244,7 +2244,7 @@ trigger1 = var(10):= 50080 || 1 ;State: Death State(ChangeState to kill off the 
 trigger1 = var(11):= 16    || 1 ;Death Time (time until death state ends)
 trigger1 = var(12):= 50010 || 1 ;State: Render State (Use default for simple beams, if you desire special explods added to your beam copy the default and make a custom render state)
 trigger1 = var(13):= 50000 || 1 ;State: BeamSys Init Loop (generally never change, unless you need to change the statenos of the beamSys)
-trigger1 = var(14):= 0     || 1 ;Beam Clip Offset Correction. When 0 beam to hit only in the range of the stretched beam slice. If Beam Tail is large you may need to give this a larger value (in pixels), covers both X and Y.
+trigger1 = var(14):= 40    || 1 ;Beam Clip Offset Correction. When 0 beam to hit only in the range of the stretched beam slice. If Beam Tail is large you may need to give this a larger value (in pixels), covers both X and Y.
 trigger1 = var(15):= parent,var(45)||1;RemapPalNo
 trigger1 = var(20):= 20    || 1 ;Damage Per Hit
 trigger1 =fvar(30):= .18   || 1 ;Explod Scale X&Y (if you need different scales then replace the var(30) refs in the code below)
@@ -4006,6 +4006,1154 @@ trigger1 = time = var(1)
 removeexplods = 1
 recursive = 0
 ;------------------------------------------------------------------------------------------------------------------------------------------------------
+;Spirit Bomb (Genki Dama)
+[StateDef 76000]
+type = A
+physics = N
+movetype = A
+sprpriority = 3
+
+[State 76000, Var(50-59): InitVars]
+type = NULL
+;trigger1 = var(50):=0           ||1 ;{unused}
+trigger1 = var(51):= 0		     ||1 ;Do not Modify: Current Time Alive
+trigger1 = var(52):= 0           ||1 ;Do not Modify: Special Timing Handler for Spirit Bomb
+trigger1 = var(53):= root,stateno||1 ;Parent,StateNo
+trigger1 = var(54):= root,var(54)||1 ;Parent Defined AnimNo
+trigger1 = var(55):= root,var(55)||1 ;Parent, Primary FX PalNo
+trigger1 = var(56):= root,var(56)||1 ;Parent, Aura PalNo
+trigger1 = var(57):= root,var(57)||1 ;Parent, Optional Var (State Specific)
+trigger1 = var(58):= 03000       ||1 ;CS-Cmn_Sys PP (Power Points, effectively atttack Health/Power Level)
+trigger1 = var(59):= 180182      ||1 ;CS-Cmn_Sys ID
+
+[State 76000, Config.VarSet(0-19)]
+type = NULL
+trigger1 = var(0):=320||1 ;LifeTime (should be atleast as high as NumExplodPerEmitter Max Value or animtime of primary spark animation)
+trigger1 = var(1):=100||1 ;Damage
+trigger1 = var(2):= 15||1 ;Target, HitPauseTime
+trigger1 = var(3):= -1||1 ;Target, StateNo (Used for Custom States). -1 to use standard hit states.
+trigger1 = var(4):= 60520||1;Explosion State (old: 60508)
+trigger1 = var(5):= 1 ||1   ;Explosion State RandomMod Adder (1-X within state range)
+trigger1 = var(6):=000||1  ;RandomVelMulX*0.01 (Randomizes X Vel Slightly) [Value: 0-999]
+trigger1 = var(7):=000||1  ;RandomVelMulY*0.01 (Randomizes Y Vel Slightly) [Value: 0-999]
+trigger1 = var(8):= 60556||1;Ground Explosion (ChangeState for contacting the ground), set to 0 to disable.
+trigger1 = var(9):=030||1  ;Target, PalFX Time
+trigger1 = var(10):=000||1 ;Target, PalAdd R
+trigger1 = var(11):=040||1 ;Target, PalAdd G
+trigger1 = var(12):=120||1 ;Target, PalAdd B
+trigger1 = var(13):=100||1 ;Target, PalSinAdd Time
+trigger1 = var(18):= 1 ||1 ;OwnPal: SharedPal=0, OwnPal=1
+trigger1 = var(19):= 2 ||1 ;Particle TimeMod
+
+[State 76000, Config.FVarSet(0-9)]
+type = NULL
+trigger1 = fvar(0):= 0.500||1 ;Scale.X
+trigger1 = fvar(1):= 0.500||1 ;Scale.Y
+trigger1 = fvar(2):= 0.100||1 ;Vel.X
+trigger1 = fvar(3):= 0.100||1 ;Vel.Y
+trigger1 = fvar(4):= 0.100||1 ;Accel.X, Only used if Var6=0
+trigger1 = fvar(5):= 0.100||1 ;Accel.Y, Only used if Var7=0
+trigger1 = fvar(6):= 0.000||1;RandomVel-AccelMulX, Only used if Var6>0 (Applies a multiplier to the randomized start VelX of the projectile, set to 0 for no Accel, set to -0.1 for an accel of -0.1*Vel X)
+trigger1 = fvar(7):= 0.000||1;RandomVel-AccelMulY, Only used if Var7>0
+trigger1 = fvar(10):= 120.0||1;Electricity Spawn Radius
+
+[State 76000, AI.VelYFix]
+type = NULL
+triggerall = root,AILevel
+trigger1 = fvar(3):= cond(root,p2bodydist y<=-70,-4.4,cond(root,p2bodydist y >= 30,4.4,0.000))||1;Vel.Y(AI) - Trunkz Finish Buster Aiming
+
+;Animation variables, change these to replace animations no other ChangeAnim, or Explod Anim changes necessary beyond this
+[State 76000, AnimNo.VarSet(20-29)]
+type = NULL
+trigger1 = var(20):= 73400||1                       ;HitBox/Core Anim
+trigger1 = var(21):= 73420||1                       ;Ki Ball Anim
+trigger1 = var(22):= 61110||1                       ;Particles Anim (set to 0 to disable) Anim will randomly increment by 1 (So anim will be 61110 or 61111).
+trigger1 = var(23):= 60960||1                       ;Electric Anims (set to 0 to disable) has hardcoded randmod adder on anim in the emitter state.
+trigger1 = var(24):= 73431||1                       ;SpiritBombLines(set to 0 to disable)
+trigger1 = var(25):= 60414||1                       ;Pulse Ring(set to 0 to disable)
+trigger1 = var(26):= 60198||1                       ;Burst Flash(set to 0 to disable)
+
+;Pallette Map is based off a Hue Scale of 0-179. After 179 it loops back to 0 to become base Red again.
+;Anything after 179, if the value exists, follows no pattern currently. Default Pal GroupNo is 60400. Default Pallete for single color gradients is grayscale.
+;[Red:000][Orange:015][Yellow:030][YlwGrn:045][Green:060][Turquoise:075][Cyan:090][CyanBlue:105][Blue:120][BlueViol:135][Violet:150][Magenta:165][Grayscale:999]
+[State 76000, PalNo.VarSet(30-39)]
+type = NULL
+trigger1 = var(30):= 105||1 ;HitBox/Core
+trigger1 = var(31):= 100||1 ;Ball
+trigger1 = var(32):= 105||1 ;Particles
+trigger1 = var(33):= 095||1 ;Electicity
+trigger1 = var(34):= 105||1 ;SpiritBombLines
+trigger1 = var(35):= 105||1 ;Pulse Ring
+trigger1 = var(36):= 999||1 ;Burst Flash
+[State 76000, PalNoAddRandom.VarSet(40-49)]
+type = NULL
+trigger1 = var(40):= 000||1 ;HitBox/Core
+trigger1 = var(41):= 000||1 ;Ball
+trigger1 = var(42):= 004||1 ;Particles
+trigger1 = var(43):= 010||1 ;Electicity
+trigger1 = var(44):= 010||1 ;SpiritBombLines
+trigger1 = var(45):= 010||1 ;Pulse Ring
+trigger1 = var(46):= 000||1 ;Burst Flash
+[State 76000, PalAddOverTime.FVarSet(30-39)]
+type = NULL
+trigger1 = fvar(30):= 0.0||1 ;HitBox/Core
+trigger1 = fvar(31):= 0.0||1 ;Ball
+trigger1 = fvar(32):= 0.0||1 ;Particles
+trigger1 = fvar(33):= 0.0||1 ;Electicity
+trigger1 = fvar(34):= 0.0||1 ;SpiritBombLines
+trigger1 = fvar(35):= 0.0||1 ;Pulse Ring
+trigger1 = fvar(36):= 0.0||1 ;Burst Flash
+
+[State 76000, DestroySelf]
+type = ChangeState
+trigger1 = !time
+value = 76009
+;------------------------------------------------------------------------------------------------------------------------------------------------------
+;Spirit Bomb (Genki Dama) - GetHit(PP Adjust)
+[StateDef 76008]
+type     = U
+physics  = U
+movetype = H
+;CS_CMNSYS_ID:
+;180180=basic proj,180181=special proj ,180182=hyperproj.lv1,180183=hyperproj.lv2,180184=hyperproj.lv3,
+;180185=indestructable, except beam struggle(used on lv2&3 hypers, special beam cannon,neo kikoho),180186=indestructable, ignores hyper beam struggle(lv3 cinematic attacks, such as heat dome)
+;180187=ignorecontact(belly blast,ki strings),18019X=Same as above but for CSCMNSYS Beams.
+;CS_CMNSYS gethitvar:
+;fall.envshake.freq = Player ID
+;fall.envshake.ampl = var(58); CMNSYS_PP
+;fall.envshake.phase = var(59); CMNSYS_ID
+
+[State 76008, NotHitBy: All]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+[State 76008, PosFreeze]
+type = PosFreeze
+trigger1 = 1
+value = 1
+
+[State 76008, VarSet: PPAdjust vs CS_CommonSysProj]
+type = NULL
+triggerall = !time
+triggerall = floor(gethitvar(fall.envshake.phase)+0.5) = [180180,180199]
+triggerall = (var(59) = [180180,180184]) || (var(59) = [180190,180194])
+trigger1 = var(58):=var(58)-gethitvar(fall.envshake.ampl)
+
+[State 76008, VarSet: PPAdjust vs Any.Target]
+type = NULL
+triggerall = !time
+triggerall = floor(gethitvar(fall.envshake.phase)+0.5) != [180180,180199]
+triggerall = (var(59) = [180180,180184]) || (var(59) = [180190,180194])
+triggerall = target(180182),IsHelper
+trigger1 = gethitvar(damage)<30      ;assumed basic
+trigger1 = var(58):=var(58)-100
+trigger2 = gethitvar(damage)=[30,129];assumed special
+trigger2 = var(58):=var(58)-300
+trigger3 = gethitvar(damage)>=130    ;assumed hyper
+trigger3 = var(58):=var(58)-1000
+trigger4 = var(58):=var(58)-99999    ;failsafe, assume destroyself
+
+[State 76008, VarSet: PPAdjust vs Any.NonHelper]
+type = NULL
+triggerall = !time
+triggerall = !(target(180182),IsHelper)
+trigger1 = var(58):=var(58)-1000
+
+[State 76008, StopSnd: Spirit_Bomb_Loop_StopSND]
+type = StopSnd
+triggerall = !time
+trigger1 = var(58) <= 0
+channel=31
+ignorehitpause = 1
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 76009, PlaySnd: Spirit_Bomb_Explosion]
+type = PlaySnd
+triggerall = !time
+trigger1 = var(58) <= 0
+value = 615,0
+volumescale = 70
+ignorehitpause = 1
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 76008, ChangeState: CommonFX-Explosion]
+type = Changestate
+triggerall = !time
+trigger1 = var(58) <= 0
+;trigger2 = numtarget
+;trigger2 = !(target, IsHelper)
+value = 76010;var(4);+random%var(5)
+
+[State 76008, ChangeState: CommonFX-PreviousState]
+type = Changestate
+trigger1 = !time
+;trigger1 = var(58) > 0
+value = 76009
+;------------------------------------------------------------------------------------------------------------------------------------------------------
+;Spirit Bomb (Genki Dama) - Execute
+[StateDef 76009]
+type = A
+physics = N
+movetype = A
+anim = var(20)
+ctrl = 0
+
+[State 76009, ChangeState: Special_Timings_for_Pulse_FX_Increment]
+type = Null
+trigger1 = var(52)%2=0                             ;Increment var(52) to next odd number.
+trigger1 = var(52):=var(52)+1||1
+
+[State 76009, PlaySnd: Spirit_Bomb_Loop]
+type = PlaySnd
+trigger1 = var(51)=20
+value = 950,1
+volumescale = 60
+ignorehitpause = 1
+loop=1
+channel=31
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 76009, StopSnd: Spirit_Bomb_Loop_StopSND]
+type = StopSnd
+trigger1 = MoveReversed
+channel=31
+ignorehitpause = 1
+supermovetime = 65535
+pausemovetime = 65535
+
+;Workaround Changestates
+[State 76009, ChangeState: HitEnemyLoop]
+type = ChangeState
+trigger1 = MoveContact
+value = 76008
+[State 76009, ChangeState:CommonFX-Explosion]
+type = ChangeState
+trigger1 = MoveReversed
+value = var(4)+random%var(5)
+
+[State 76009, ChangeState: TimeLoop]
+type = ChangeState
+triggerall = time
+trigger1 = var(51):=var(51)+1
+value = stateno
+
+[State 76009, ChangeState: Special_Timings_for_Pulse_FX]
+type = Null
+trigger1 = var(51)=0                               ;Set var(52) to 0 at start
+trigger1 = var(52):=0||1
+trigger2 = var(52)<=1 && (fvar(0)*var(51)*0.02)>=1.0;Set var(52) To 2 when spriit bomb reaches max size(>=1.0)
+trigger2 = var(52):=2||1
+trigger3 = var(52)<=3 && pos y > -40                ;Set var(52) to 4 when spirit bomb touches the ground. This should never happen before max size is reached..
+trigger3 = var(52):=4||1
+
+[State 76009, PosFreeze: GetHit]
+type = PosFreeze
+triggerall = prevstateno = 76008
+trigger1 = var(51)=[0,1] 
+value = 1
+
+[State 76009, VelSet];Updates Velocity FVars as well.
+type = VelSet
+trigger1 = !var(51) && var(52) < 4 && root, stateno != [2700,2709]
+x = cond(var(6),(fvar(2):=fvar(2)-var(6)*0.005)+(random%var(6)*0.01),fvar(2))
+y = cond(var(7),(fvar(3):=fvar(3)-var(7)*0.005)+(random%var(7)*0.01),fvar(3))
+
+[State 76009, VelSet];Updates Velocity FVars as well.
+type = VelSet
+trigger1 = !var(51) && var(52) >= 4 && root, stateno != [2700,2709]
+y = fvar(3):=0.0
+
+[State 76009, VelAdd: Accel]
+type = VelAdd
+trigger1 = var(52) < 4 && root, stateno != [2700,2709]
+x = cond(var(6),fvar(2)*fvar(6),fvar(4))
+y = cond(var(7),fvar(3)*fvar(7),fvar(5))
+
+[State 76009, Helper: Wind_Tunnel: Dynamic, Vel-Based Angle]
+type = Helper
+trigger1 = var(52) < 4 && root, stateno != [2700,2709]
+trigger1 = var(51)%3=0  && !numhelper(61380)
+helpertype = normal
+name = "Wind Force"
+ID = 61380
+stateno = 61380
+postype = p1
+pos = 0,0
+ownpal = 1
+ignorehitpause = 1
+facing = 1
+supermovetime = 65535
+pausemovetime = 65535
+
+:Impact Ground VelSet and PosSet
+[State 76009,VelSet]
+type = VelSet
+trigger1 = var(52) = 4
+y = 0
+[State 76009, PosSet]
+type = PosSet
+trigger1 = var(52) = 4
+y = -40
+
+[State 76009, Remove.Explod.Shader: Spirit Bomb Glow Shader]
+type = null;RemoveExplod
+trigger1 = 1
+id = 876009
+
+[State 76009, Explod.Shader: Spirit Bomb Glow Shader]
+type = null;Explod
+trigger1 = 1
+id = 876009
+anim = 876080
+postype = p1
+pos = 0,0
+screenbound = 0
+sprpriority = 9999
+bindtime = -1
+time = 1
+scale = cond((fvar(0)*var(51)*0.0115)<0.75,fvar(0)*var(51)*0.115,0.75),cond((fvar(1)*var(51)*0.0115)<0.75,fvar(1)*var(51)*0.115,0.75)
+trans = addalpha
+alpha = 128,128
+shader.name = SpiritBombGlow
+shader = "spiritbomb_aura"
+shaderparam.p0 = 0.8 ;Glow intensity
+shaderparam.p1 = 80.0;Blur radius in pixels
+shaderparam.p2 = 0.05;Pulse strength
+ignorehitpause = 1
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 76009, RemapPal: SharedPalette]
+type = RemapPal
+trigger1 = !var(51)
+source = 60000,999
+dest = 60000, cond(var(30)>=180,var(30),(var(30)+random%(var(40)+1)+floor(var(51)*fvar(30)))%180)
+
+[State 76009, Explod: EnergyBall]
+type = Explod
+triggerall = var(21)
+trigger1 = 1
+anim = var(21);+cond(ceil(abs(vel x))>0,1,0);Increment anim if projectile is in motion
+id = var(21)
+postype = p1
+pos = 0,0
+sprpriority = 4
+removeongethit = 0
+removetime = 1
+bindtime = 0
+ownpal = var(18)
+remappal = 60000, cond(var(31)>=180,var(31),(var(31)+random%(var(41)+1)+floor(var(51)*fvar(31)))%180)
+scale = cond((fvar(0)*var(51)*0.02)<1.0,fvar(0)*var(51)*0.02,1.0),cond((fvar(0)*var(51)*0.02)<1.0,fvar(0)*var(51)*0.02,1.0)
+angle = 0;random%360
+ignorehitpause = 1
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 76009, Explod: Particles]
+type = Explod
+triggerall = var(22)
+triggerall = var(52)<=2;(fvar(0)*var(51)*0.02)<1.0
+trigger1 = fvar(20):=(random%360)*(3.142/180) ||1                             ;Start Orientation Angle
+trigger1 = fvar(21):=200.0+((random)*1.0) ||1                                      ;Offset Mul
+trigger1 = fvar(22):=(fvar(0)*0.04)+((random%11)*0.003) ||1                   ;Scale VarSet
+anim = var(22)
+id = 40099
+postype = p1
+pos = cos(fvar(20))*fvar(21),-sin(fvar(20))*fvar(21)
+sprpriority = 2
+removeongethit = 0
+bindtime = 0
+ownpal = var(18)
+remappal = 60000, cond(var(32)>=180,var(32),(var(32)+random%(var(42)+1)+floor(var(51)*fvar(32)))%180)
+scale = fvar(0)*0.2,fvar(1)*0.2
+angle = random%360
+vel = -cos(fvar(20))*fvar(21)*0.02,sin(fvar(20))*fvar(21)*0.02
+;accel = -cos(fvar(20))*0.5, sin(fvar(20))*0.5
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 76009, Explod: Electricity]
+type = Explod
+triggerall = var(23)
+triggerall = var(51)>=8
+trigger1 = random%var(19)=0
+trigger1 = fvar(20):= (random%360)*pi/180||1      ;Angle_in_Radians
+anim = var(23)+random%6
+id = var(23)
+postype = p1
+pos = floor(fvar(10)*cos(fvar(20))*cond(var(51)*0.01<1.0,var(51)*0.01,1.0)),floor(fvar(10)*sin(fvar(20))*cond(var(51)*0.01<1.0,var(51)*0.01,1.0))
+;pos = floor(fvar(10)*cos(fvar(20))),-floor(fvar(10) * sin(fvar(20)))
+sprpriority = 3
+removeongethit = 0
+bindtime = -1
+ownpal = var(18)
+remappal = 60000, cond(var(33)>=180,var(33),(var(33)+random%(var(43)+1)+floor(var(51)*fvar(33)))%180)
+scale = 0.5,0.5
+angle = random%360
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 76009, Explod: SpiritBombLines]
+type = Explod
+triggerall = var(24)
+trigger1 = cond(var(51)%6=0,fvar(29):=random%360,1)||1
+trigger1 = var(51)%3=0
+anim = var(24);+random%2
+id = var(21) ;Share with SpiritBombId
+postype = p1
+pos = 0,0
+sprpriority = 4
+removeongethit = 0
+bindtime = -1
+ownpal = var(18)
+remappal = 60000, cond(var(34)>=180,var(34),(var(34)+random%(var(44)+1)+floor(var(51)*fvar(34)))%180)
+scale = cond((fvar(0)*var(51)*0.02)<1.0,fvar(0)*var(51)*0.02,1.0),cond((fvar(0)*var(51)*0.02)<1.0,fvar(0)*var(51)*0.02,1.0)
+angle = fvar(29)
+ignorehitpause = 1
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 76009, Explod: Cloudy-Spark Effect]
+type = Explod
+triggerall = var(24)
+trigger1 = time%4=0;&&time<var(0)-20
+anim = 73440+random%2
+id = 73440 ;Share with SpiritBombId
+postype = p1
+pos = 0,0
+sprpriority = 4
+removeongethit = 0
+bindtime = -1
+ownpal = var(18)
+remappal = 60000, cond(var(34)>=180,var(34),(var(34)+random%(var(44)+1)+floor(var(51)*fvar(34)))%180)
+scale = cond((fvar(0)*var(51)*0.02)<1.0,fvar(0)*var(51)*0.02,1.0)+0.2,cond((fvar(0)*var(51)*0.02)<1.0,fvar(0)*var(51)*0.02,1.0)+0.2
+angle = 0
+ignorehitpause = 1
+supermovetime = 65535
+pausemovetime = 65535
+[State 76009, ModifyExplod: Cloudy-Spark Effect-Angle]
+type = ModifyExplod
+trigger1 = var(51)
+id = 73440
+angle = var(51)*3.0
+scale = cond((fvar(0)*var(51)*0.02)<1.0,fvar(0)*var(51)*0.02,1.0)+0.2,cond((fvar(0)*var(51)*0.02)<1.0,fvar(0)*var(51)*0.02,1.0)+0.2
+supermovetime = 65535
+pausemovetime = 65535
+[State 76009, RemoveExplod: Cloudy-Spark Effect-Anim]
+type = RemoveExplod
+trigger1 = var(51)>=var(0)
+trigger2 = MoveContact
+trigger3 = MoveReversed
+id = 73440
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 76009, Explod: Pulse_Rings]
+type = Explod
+trigger1 = var(52) = 2 ;Max Size Reached
+trigger2 = var(52) = 4 ;Touch Ground
+anim = var(25)
+id = var(25)
+postype = p1
+pos = 0,0
+sprpriority = 3
+bindtime = -1
+ownpal = 1
+remappal = 60000, (var(35)+random%(var(45)+1))%180
+scale = 3.0*fvar(0),3.0*fvar(1)
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 76009, Explod: Burst Flash]
+type = Explod
+trigger1 = var(52) = 2 ;Max Size Reached
+trigger2 = var(52) = 4 ;Touch Ground
+anim = var(26)
+id = var(26)
+postype = p1
+pos = 0, floor(-4*fvar(1))
+sprpriority = 4
+bindtime = -1
+ownpal = 1
+remappal = 60000, (var(36)+random%(var(46)+1))%180
+scale = 1.6*fvar(0),1.6*fvar(1)
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 76009, PlaySND: Pulse - Full Size]
+type = PlaySnd
+trigger1 = var(52) = 2 ;Max Size Reached
+value = 507,1
+volumescale = 100
+
+[State 76009, PlaySND: Pulse - Hit Ground]
+type = PlaySnd
+trigger1 = var(52) = 4 ;Touch Ground
+value = 507,0
+volumescale = 100
+
+[State 76009, PlaySND: Wind - Hit Ground]
+type = PlaySnd
+trigger1 = var(52) = 4 ;Touch Ground
+value = 405,0
+volumescale = 100
+
+[State 76009, EnvShake: TouchGround]
+type = EnvShake
+triggerall = var(51)%4=0
+trigger1 = var(52) >= 4
+time = 7
+ampl = -3
+freq = 90
+phase = 0
+
+[State 76009, Helper: Scorched_Ground]
+type = Helper
+triggerall = var(51)%4=0
+trigger1 = var(52) >= 4
+helpertype = normal
+name = "Scorched Earth"
+ID = 76100
+stateno = 76100
+postype = p1
+pos = 0,-pos y
+ownpal = 1
+ignorehitpause = 1
+facing = 1
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 76009, AssertSpecial: NoShadow]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+ignorehitpause = 1
+pausemovetime = 65535
+supermovetime = 65535
+
+[State 76009, NoHit]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+[State 76009, AttackDist]
+type = AttackDist
+trigger1 = 1
+value = 200
+
+[State 76009, HitDef]
+type = HitDef
+trigger1 = prevstateno != 76008
+trigger1 = 1
+attr = S, HP
+animtype  = Hard
+priority = 1, Hit
+damage = ceil(var(1)*root,fvar(2)),ceil((var(1)*0.2)*root,fvar(2))
+hitflag = MAFD
+guardflag = MA
+pausetime = 3,var(2)
+sparkno = -1
+sparkxy = 0,0
+hitsound   = S610,2
+guardsound = S610,2
+ground.type = High
+ground.slidetime = 16
+ground.hittime  = 16
+ground.velocity = -12, -4.0+vel y
+ground.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+air.velocity = -12, -4.0+vel y
+fall = 1
+fall.recover = 0
+getpower = 0
+givepower = 0
+palfx.time = var(9)
+palfx.add = var(10),var(11),var(12)
+palfx.sinadd = -var(10),-var(11),-var(12), var(13)
+envshake.time = 17
+envshake.freq = 140
+envshake.ampl = 3
+envshake.phase = 90
+id=180182
+fall.envshake.freq = ID
+fall.envshake.ampl = var(58)
+fall.envshake.phase = var(59)
+
+[State DEBUG: DisplayToClipboard]
+type = DisplayToClipboard
+trigger1 = 1
+text = "CSCMNSYS_pp=%d,CSCMNSYS_ID=%d,SB52=%d"
+params = var(58),var(59),var(52)
+
+[State 76009, NoHit]
+type = NotHitBy
+trigger1 = 1
+value = ,NA,SA,HA,NT,ST,HT
+time = 1
+[State 76009, HitOverride: ProjHitLoop]
+type = HitOverride
+trigger1 = 1
+attr = SCA,NP,SP,HP
+time = 1
+stateno = 76008
+ignorehitpause = 1
+
+[State 76009, ChangeState: CommonFX-Ground Explosion]
+type = null;Changestate
+triggerall = var(8)
+trigger1 = pos y >=0
+value = var(8)
+
+[State 76009, ChangeState: Character-Out_of_Super_State];FIX: Update this so when spirit bomb is thrown, this is disabled
+type = ChangeState
+triggerall = var(4) && vel x <= 0
+trigger1 = (root, stateno = [2700,2709]) && var(51) >= var(0)
+value = 76010;var(4)
+
+[State 76009, DestroySelf]
+type = null;DestroySelf
+trigger1 = var(51) >= var(0)
+trigger2 = frontedgebodydist < -90
+;------------------------------------------------------------------------------------------------------------------------------------------------------
+;Spirit Bomb (Genki Dama) - Die/Overload
+[StateDef 76010]
+type = A
+physics = N
+movetype = I
+anim = var(20)
+ctrl = 0
+
+[State 76009, Remove.Explod.Shader: Spirit Bomb Glow Shader]
+type = RemoveExplod
+trigger1 = 1
+id = 876009
+
+[State 76010, VarSet: Init]
+type = Null
+trigger1 = prevstateno = [76008,76009]
+trigger1 = var(51):=0||1  
+
+[State 76010, VarSet: Special_Timings_for_Pulse_FX_Increment]
+type = Null
+trigger1 = var(52)%2=0                             ;Increment var(52) to next odd number.
+trigger1 = var(52):=var(52)+1||1
+trigger1 = var(0):=128||1
+
+[State 76010, ChangeState: TimeLoop]
+type = ChangeState
+triggerall = time
+trigger1 = var(51):=var(51)+1
+value = stateno
+
+:Impact Ground VelSet and PosSet
+[State 76010,VelSet]
+type = VelSet
+trigger1 = abs(vel x) > 0.0 || abs(vel y) > 0.0
+x = (vel x)*0.75
+y = (vel y)*0.75
+
+[State 76010, PosSet]
+type = PosSet
+trigger1 = pos y < -40
+y = -40
+
+[State 76010, RemapPal: SharedPalette]
+type = RemapPal
+trigger1 = !var(51)
+source = 60000,999
+dest = 60000, cond(var(30)>=180,var(30),(var(30)+random%(var(40)+1)+floor(var(51)*fvar(30)))%180)
+
+[State 76010, Explod: EnergyBall]
+type = Explod
+triggerall = var(21)
+trigger1 = 1
+anim = var(21);+cond(ceil(abs(vel x))>0,1,0);Increment anim if projectile is in motion
+id = var(21)
+postype = p1
+pos = 0,0
+sprpriority = 4
+removeongethit = 0
+bindtime = 0
+ownpal = var(18)
+remappal = 60000, cond(gametime%2,cond(var(31)>=180,var(31),(var(31)+random%(var(41)+1)+floor(var(51)*fvar(31)))%180),(random%2)*999)
+scale = 1.0 + 0.068 * ((1.0245 ** var(51)) - 1.0), 1.0 + 0.068 * ((1.0245 ** var(51)) - 1.0) ;Default 1.0345
+;scale = cond((fvar(0)*var(51)*0.02)<2.0,fvar(0)*var(51)*0.02,2.0),cond((fvar(0)*var(51)*0.02)<2.0,fvar(0)*var(51)*0.02,2.0)
+angle = 0;random%360
+ignorehitpause = 1
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 76010, Helper: Beam_Light_Show];With tilt over time
+type = Helper
+trigger1 = var(51)=10
+helpertype = normal
+name = "Beam_Light_Show"
+ID = 63810
+stateno = 63810
+postype = p1
+pos = 0,0
+ownpal = 1
+ignorehitpause = 1
+facing = 1
+supermovetime = 65535
+pausemovetime = 65535
+bindtime = -1
+
+[State 76009, Explod: Particles]
+type = null;Explod
+triggerall = var(22)
+triggerall = var(52)<=2;(fvar(0)*var(51)*0.02)<1.0
+trigger1 = fvar(20):=(random%360)*(3.142/180) ||1                             ;Start Orientation Angle
+trigger1 = fvar(21):=200.0+((random)*1.0) ||1                                 ;Offset Mul
+trigger1 = fvar(22):=(fvar(0)*0.04)+((random%11)*0.003) ||1                   ;Scale VarSet
+anim = var(22)
+id = 40099
+postype = p1
+pos = floor(cos(fvar(20))*fvar(21)+ (0.068 * ((1.0345 ** var(51)) - 1.0))),floor(-sin(fvar(20))*fvar(21)+ (0.068 * ((1.0345 ** var(51)) - 1.0)));Default 1.0345
+sprpriority = 2
+removeongethit = 0
+bindtime = 0
+ownpal = var(18)
+remappal = 60000, cond(var(32)>=180,var(32),(var(32)+random%(var(42)+1)+floor(var(51)*fvar(32)))%180)
+scale = fvar(0)*0.2,fvar(1)*0.2
+angle = random%360
+vel = -cos(fvar(20))*fvar(21)*0.02,sin(fvar(20))*fvar(21)*0.02
+;accel = -cos(fvar(20))*0.5, sin(fvar(20))*0.5
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 76009, Explod: Electricity]
+type = Explod
+triggerall = var(23)
+trigger1 = random%var(19)=0
+trigger1 = fvar(20):= (random%360)*pi/180||1      ;Angle in Radians
+trigger1 = fvar(21):= fvar(10) * (1.0 + 0.068 * ((1.0245 ** var(51)) - 1.0)) || 1 ; Radial Scaling;Default 1.0345
+anim = var(23)+random%6
+id = var(23)
+postype = p1
+pos = floor(fvar(21) * cos(fvar(20))), -floor(fvar(21) * sin(fvar(20)))
+;pos = floor(fvar(10)*cos(fvar(20)) + 0.068 * (1.0345 ** var(51))),-floor(fvar(10) * sin(fvar(20)) + 0.068 * (1.0345 ** var(51)));Default 1.0345
+;pos = floor(fvar(10)*cos(fvar(20))),-floor(fvar(10) * sin(fvar(20)))
+sprpriority = 3
+removeongethit = 0
+bindtime = -1
+ownpal = var(18)
+remappal = 60000, cond(var(33)>=180,var(33),(var(33)+random%(var(43)+1)+floor(var(51)*fvar(33)))%180)
+scale = 1.0,1.0
+angle = random%360
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 76009, Explod: SpiritBombLines]
+type = Explod
+triggerall = var(24)
+trigger1 = cond(var(51)%6=0,fvar(29):=random%360,1)||1
+trigger1 = var(51)%3=0
+anim = var(24);+random%2
+id = var(21) ;Share with SpiritBombId
+postype = p1
+pos = 0,0
+sprpriority = 4
+removeongethit = 0
+bindtime = -1
+ownpal = var(18)
+remappal = 60000, cond(var(34)>=180,var(34),(var(34)+random%(var(44)+1)+floor(var(51)*fvar(34)))%180)
+scale = 1.0 + 0.068 * ((1.0245 ** var(51)) - 1.0), 1.0 + 0.068 * ((1.0245 ** var(51)) - 1.0);Default 1.0345
+;scale = cond((fvar(0)*var(51)*0.02)<1.0,fvar(0)*var(51)*0.02,1.0),cond((fvar(0)*var(51)*0.02)<1.0,fvar(0)*var(51)*0.02,1.0)
+angle = fvar(29)
+ignorehitpause = 1
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 76009, Helper: Wind_Tunnel]
+type = Helper
+trigger1 = !var(51)
+helpertype = normal
+name = "Wind Force"
+ID = 61370
+stateno = 61371
+postype = p1
+pos = 4,0
+ownpal = 1
+ignorehitpause = 1
+facing = 1
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 76009, PlaySND: WindBlast]
+type = PlaySnd
+trigger1 = !var(51)
+value = 406,0
+volumescale = 100
+
+[State 76009, EnvShake: ScreenShake]
+type = EnvShake
+triggerall = var(51)%7=0
+trigger1 = var(52) >= 4
+time = 7
+ampl = -3
+freq = 90
+phase = 0
+
+[State 76009, AssertSpecial: NoShadow]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+ignorehitpause = 1
+pausemovetime = 65535
+supermovetime = 65535
+
+[State 76009, NoHit]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+[State 76009, AttackDist]
+type = AttackDist
+trigger1 = 1
+value = 200
+
+[State DEBUG: DisplayToClipboard]
+type = DisplayToClipboard
+trigger1 = 1
+text = "CSCMNSYS_pp=%d,CSCMNSYS_ID=%d,SB51=%d"
+params = var(58),var(59),var(51)
+
+[State 76010, NotHitBy: NoHitByAnything]
+type = NotHitBy
+trigger1 = 1
+value = ,NA,SA,HA,NT,ST,HT,NP,SP,HP
+time = 1
+
+[State 76010, DestroySelf]
+type =DestroySelf
+trigger1 = var(51) >= var(0)
+;------------------------------------------------------------------------------------------------------------------------------------------------------
+;Spirit Bomb Scorched Ground Params - [Very Massive-w/Debris] - Parameters
+[StateDef 76100]
+type = S
+movetype = I
+physics = N
+anim = 69999
+sprpriority = 2
+
+;-----------------
+;Init Constants
+;-----------------
+;Scale                - Typically X-Scale should always = Y-Scale. Increase/decrease values to resize sprites.
+;Angle Emitter Offset - Change the initial angle the emitters start shooting at. [0 is right facing, 90 is up.]
+;VelSet               - X and Y Velocity for something specific (ex. Lightning Strike). [rarely used]
+;Explosion Radius     - Maximum radius of explosion circle, use this in conjunction with scale.
+;Explosion Divider    - 'fvar(5)/fvar(6)' is the start size of the explosion [set 1.0 if unused]
+;Explosion Growth Mul - 'time*fvar(7)' is the rate of growth the explosion will have until it reaches max radius fvar(5) [set 0.0 if unused]
+;Note: The divider and growth multiplier can be used to create/prevent 'doughnut explosions'. 
+;An explosion will start at the origin and burst outwards, otherwise set to 1 and 0 respectively.
+[State 76100, FVar(0-8): Scale-Angle-Vel]
+type = NULL
+triggerall = !time
+trigger1 = (fvar(0):= 01.0)            || 1 ;X-Scale
+trigger1 = (fvar(1):= 00.6)            || 1 ;Y-Scale
+trigger1 = (fvar(2):= 90.0)            || 1 ;Angle Emitter Offset (degrees)
+trigger1 = (fvar(3):= 00.0)            || 1 ;VelSet X
+trigger1 = (fvar(4):= 00.0)            || 1 ;VelSet Y
+trigger1 = (fvar(5):= 45.0)            || 1 ;Explosion Radius
+trigger1 = (fvar(6):= 18.0)            || 1 ;Explosion Radius Start Size Divider
+trigger1 = (fvar(7):= 01.2)            || 1 ;Explosion Radius Growth Multiplier
+trigger1 = (fvar(8):= 0.00)            || 1 ;Accel Y Multiplier (non-standard var)
+trigger1 = (fvar(9):=-20+random%40+cond(random%500,0,180))||1;Random Angle
+
+[State 76100, Var(50-59): InitVars]
+type = NULL
+trigger1 = (var(50):= 26) ||1 ;LifeTime (should be atleast as high as NumExplodPerEmitter Max Value or animtime of primary spark animation)
+trigger1 = (var(51):= 0) ||1 ;Time (Always 0)
+trigger1 = (var(52):= 0) ||1 ;LoopCount (Always 0)
+trigger1 = (var(53):= parent,stateno)||1;Parent,StateNo
+trigger1 = (var(54):= parent,var(54))||1 ;Parent,AnimNo
+trigger1 = (var(55):= parent,var(55))||1;Parent, Primary FX PalNo
+trigger1 = (var(56):= parent,var(56))||1;Parent, Aura PalNo
+trigger1 = (var(57):= parent,var(57))||1;Optional Var: Parent, Optional Var
+trigger1 = (var(58):= 6)             ||1;Optional Var: Emission Cone Modifier (1-9 for wider cone of sparks) (Only Affects the Tracer Shock and Line Sparks, does not effect the Disperse Balls)
+trigger1 = (var(59):= stateno)       ||1;Optional Var: PrevStateNo
+
+;Animation variables, change these to replace animations no other ChangeAnim, or Explod Anim changes necessary beyond this
+[State 76100, AnimNo.VarSet(0-9)]
+type = NULL
+trigger1 = (var(0):= 60198) || 1 ;Burst Flash
+trigger1 = (var(1):= 60090) || 1 ;Explosion Emitter
+trigger1 = (var(2):= 60196) || 1 ;Tracer Lines Emitter Anim
+trigger1 = (var(3):= 60197) || 1 ;Disperse Shards Anim
+
+;Number of Emitters Per Emitter Type (Number of Explod States active per effect)
+[State 76100, NumEmitter.VarSet(10-19)]
+type = NULL
+trigger1 = (var(10):= 1) ||1 ;Burst Flash Effect  (0: Disable or 1: Enable)
+trigger1 = (var(11):= 2) ||1 ;Explosion Emitter   (Pick a value between 0-4)
+trigger1 = (var(12):= 3) ||1 ;Tracer Lines Emitter(Pick a value between 0-4)
+trigger1 = (var(13):= 3) ||1 ;Disperse Shards     (Pick a value between 0-4)
+
+;Number of Explods to spawn per emitter (1 explod per tick per emitter)
+;If Explosion Lifetime is exceeded by these values, then it will go by lifetime
+[State 76100, NumExplodPerEmitter.VarSet(20-29)]
+type = NULL
+trigger1 = (var(20):= 1) ||1 ;Burst Flash         {not used}
+trigger1 = (var(21):=26) ||1 ;Explosion Emitter   (Pick a value between 1-lifetime)
+trigger1 = (var(22):= 3) ||1 ;Tracer Lines Emitter(Pick a value between 1-lifetime)
+trigger1 = (var(23):= 12)||1 ;Disperse Shards     (Pick a value between 1-lifetime)
+
+;Pallette Map is based off a Hue Scale of 0-179.
+;After 179 it loops back to 0 to become base Red again.
+;Anything after 179, if the value exists, follows no pattern currently.
+;Default Pal GroupNo is 60000. Default Pallete for single color gradients is grayscale.
+;[Red      :000][Orange   :015][Yellow   :030]
+;[Ylw-Green:045][Green    :060][Turquoise:075]
+;[Cyan     :090][Cyan-Blue:105][Blue     :120]
+;[Blue-Viol:135][Violet   :150][Magenta  :165]
+;[Grayscale:999]
+[State 76100, PalNo.VarSet(30-39)]
+type = NULL
+trigger1 = (var(30):= 999)||1 ;Burst Flash
+trigger1 = (var(31):= 000)||1 ;Gradient Glow/Lighting Effect (centered on hitspark)
+trigger1 = (var(32):= 105)||1 ;Explosion Emitter    {var(10)>=1} [Explosion Emitter]
+trigger1 = (var(33):= 113)||1 ;Tracer Lines Emitter {var(11)>=1} [Tracer Shock]
+trigger1 = (var(34):= 105)||1 ;Disperse Shard   {var(12)>=1} [Disperse Shard]
+trigger1 = (var(35):= 999)||1 ;Ring Emitter
+[State 76100, RandomPalAdd.VarSet(40-49)]
+type = NULL
+trigger1 = (var(40):= 000)||1 ;Burst Flash PalAdd Random
+trigger1 = (var(41):= 000)||1 ;Gradient Glow/Lighting Effect PalAdd Random
+trigger1 = (var(42):= 002)||1 ;Explosion PalAdd Random
+trigger1 = (var(43):= 014)||1 ;Tracer PalAdd Random
+trigger1 = (var(44):= 008)||1 ;Disperse Shard PalAdd Random
+trigger1 = (var(45):= 000)||1 ;Ring Emitter PalAdd Random
+[State 76100, PalAddOverTime.FVarSet(30-39)]
+type = NULL
+trigger1 = (fvar(30):= 0.0)||1 ;{not used}
+trigger1 = (fvar(31):= 0.0)||1 ;{not used}
+trigger1 = (fvar(32):= 0.0)||1 ;Explosion PalAdd over time ('time*fvar(35)' per tick)
+trigger1 = (fvar(33):= 0.0)||1 ;Tracer PalAdd over time
+trigger1 = (fvar(34):= 0.0)||1 ;Disperse Shard over time
+trigger1 = (fvar(35):= 0.0)||1 ;{not used}
+
+[State 76100, VarSet: Scorch and Burn Scar]
+type = NULL
+trigger1 = !var(51) && !var(52)
+trigger1 = (var(57):= 0)|| 1             ;*Do Not Change* Initialize Fade Var
+trigger1 = (var(47):= 60650)||1          ;Scorch Anim (Set to 0 to disable crack effect)
+trigger1 = (var(48):= 60651)||1          ;BurnScar Anim (Set to 0 to disable crack effect)
+trigger1 = (var(49):= 24)||1             ;Scorch Lifetime
+
+[State 76100, ChangeState]
+type = ChangeState
+trigger1 = !time
+value = 76109
+;------------------------------------------------------------------------------------------------------------------------------------------------------
+;Spirit Bomb Scorched Ground - Emitter
+[StateDef 76109]
+type = A
+physics = N
+movetype = A
+;velset = fvar(3), fvar(4)
+anim = 69999
+ctrl = 0
+sprpriority = 3
+
+[State ***TEST***, Boom Sound]
+type = PlaySnd
+triggerall = parent, stateno = 199
+trigger1 = !var(51) && !var(52)
+value = 1100, 0
+
+[State 76109, VarSet: PrevStateNo]
+type = Null
+triggerall = !var(51) && !var(52)
+trigger1 = var(59):=PrevStateNo
+
+[State 76109, VelSet: VelSet]
+type = VelSet
+trigger1 = !var(51) && !var(52)
+x = fvar(3)
+y = fvar(4)
+
+[State 76109, ChangeState: TimeLoop]
+type = ChangeState
+triggerall = time
+trigger1 = var(51):=var(51)+1
+trigger1 = var(52):=0 ||1
+value = stateno
+
+[State 76109, RemapPal: Scorch Palette]
+type = RemapPal
+trigger1 = 1
+source = 60000,999
+dest = 60000,999
+[State 76109, VarSet: Scorch FadeVar]
+type = NULL
+triggerall = var(51)>=var(50) && !var(52)
+trigger1 = var(57):=var(57)-floor(256/var(49))
+[State 76109, PalFX: FadeOut_CrackEffect]
+type = PalFX
+trigger1 = 1
+time = 1
+add = var(57),var(57),var(57)
+[State 606599, Explod: Scorch]
+type = Explod
+triggerall = var(47)
+trigger1 = !var(51) && !var(52)
+anim = var(47)
+id = var(47)
+Postype = p1
+Pos = 0,0
+sprpriority = -5
+Bindtime = 0
+removetime = var(50)+var(49)-var(51)
+ownpal = 0
+scale = fvar(0)*0.9,fvar(1)*0.9
+angle = fvar(9)
+xangle = 75
+
+[State 76109, Explod: BurnScar]
+type = Explod
+triggerall = var(48)
+trigger1 = !var(51) && !var(52)
+anim = var(48)
+id = var(48)
+Postype = p1
+Pos = 0,0
+sprpriority = -4
+Bindtime = 0
+ownpal = 1
+remappal = 60000, var(32)
+scale = fvar(0)*0.5,fvar(1)*0.5
+angle = fvar(9)
+xangle = 75
+
+[State 76109, VelSet: Accel]
+type = VelSet
+trigger1 = !var(52)
+trigger1 = var(51)
+y = vel y*fvar(8)
+
+[State 76109, Explod: Disperse_Shards]
+type = Explod
+triggerall = var(52)<var(13)                              ;Number of Emitters
+trigger1 = var(51)<var(23)                                ;Number to Spawn per Emitter
+trigger1 = fvar(10):= fvar(2)+(-(var(58)*50)+random%(var(58)*100+5))*0.2;Angle
+trigger1 = fvar(11):= (random%360)*(3.142/180)||1         ;Vel/Accel
+trigger1 = fvar(12):=(fvar(0)*0.3)+((random%11)*0.01)||1  ;Scale
+trigger1 = fvar(19):= (16.0*fvar(12))-((random)*0.0015)||1;Velocity Randomize Multiplier VarSet
+anim = var(3)
+id = 60530
+Postype = p1
+pos=floor(0 + ((fvar(5)) * cos(fvar(10)))), (-pos y)-floor(0 + ((fvar(5)) * sin(fvar(10))))
+sprpriority = 3
+Bindtime = 0
+ownpal = 1
+remappal = 60000, (var(34)+random%(var(44)+1)+floor(time*fvar(34)))%180
+scale = fvar(12),fvar(12)
+vel = cos(fvar(11))*fvar(19),-abs(sin(fvar(11))*fvar(19))*1.6
+accel = -cos(fvar(11))*0.075, 0.06
+angle = random%360
+
+[State 76109, AssertSpecial: NoShadow]
+type = AssertSpecial
+trigger1 = 1
+persistent = 1
+ignorehitpause = 1
+flag = noshadow
+
+[State 76109, ChangeState: EmitterLoop];Loop within single tick
+type = ChangeState
+trigger1 = var(52)<var(10) || var(52)<var(11) || var(52)<var(12) || var(52)<var(13) || var(52)<var(14)
+trigger1 = var(52):=var(52)+1 ||1
+value = stateno
+
+[State 76109, DestroySelf]
+type = DestroySelf
+trigger1 = var(51)>var(50)+var(49)
+;------------------------------------------------------------------------------------------------------------
+;Dynamic Directional Wind Force/WindTunnel Params (Gray Pal) - Spirit Bomb
+;Ideally these params should be copy pasted into a new state, or pull the anim and palette from parent defined vars.
+[StateDef 76110]
+type = S
+movetype = I
+physics = N
+anim = 69999
+sprpriority = 2
+
+[State 76110, VarSet: WindExplod.Parameters]
+type = NULL
+trigger1 = (var(0):=  0)    ||1            ;*Reserved Explod Counter Always 0*
+trigger1 = (var(1):= 61372) ||1            ;Anim1: Base Wind  Animation
+trigger1 = (var(2):= 61373) ||1            ;Anim2: Opposing Wind  Animation (Will be a smaller wind effect to the opossite side of the base wind)
+trigger1 = (var(3):=6135000)||1            ;Base Wind Explod ID (opposing Wind is ID+1000)
+trigger1 = (var(4):= -1)    ||1            ;SprPriority of Base Wind Explod
+trigger1 = (var(5):=  3)    ||1            ;SprPriority of Opposing Wind Explod
+trigger1 = (var(6):=  1)    ||1            ;Bind to Parent 0:Off/1:On (Y origin is always [-parent, pos y], this keeps the wind effect on the ground)
+trigger1 = (var(7):=  45)   ||1            ;BindToParent X Offset
+trigger1 = (var(8):=  45)   ||1            ;BindToParent Y Offset
+trigger1 = (var(9):=  1)    ||1            ;Facing for Base Wind
+trigger1 = (var(10):= 1)    ||1            ;Facing for Opposing Wind
+trigger1 = (var(11):= 1)    ||1            ;VFacing for Base Wind
+trigger1 = (var(12):=-1)    ||1            ;VFacing for Opposing Wind
+trigger1 = (var(20):= 7)    ||1            ;TimeMod of Explods (Default: 6)
+trigger1 = (var(21):= 4)    ||1            ;TimeMod=X of Base Wind Explod (Default: 1)
+trigger1 = (var(22):= 0)    ||1            ;TimeMod=X of Opposing Wind Explod (Default: 0)
+trigger1 = (var(23):= 16)   ||1            ;Time before DestroySelf to stop spawning explods (should be AnimTime of explod anims, allows modifyexplod to run its course on the last explods spawned)
+trigger1 = (var(30):= -1)   ||1            ;Flip Base and Opposing Wind after spawning each aka Turn Helper to opposite Face. 0: Standard, 1: Start Facing Opposite direction, -1 Disable Turning. 
+trigger1 = (var(39):=parent,ID)||1         ;Parent,ID
+trigger1 = (fvar(0):= 0.33)  ||1           ;Scale X of Explods
+trigger1 = (fvar(1):= 0.33)  ||1           ;Scale Y of Explods
+trigger1 = (fvar(2):= 0.01)  ||1           ;ScaleMulX of Explods
+trigger1 = (fvar(3):= 0.01)  ||1           ;ScaleMulY of Explods
+;trigger1 =(fvar(5-7):= 1.03)||1           ;Parent Vel (init/calculated by execution state)
+trigger1 = (fvar(10):= -5.2) ||1           ;Vel X for Base Wind
+trigger1 = (fvar(11):= -5.2) ||1           ;Vel Y for Base Wind
+trigger1 = (fvar(12):= -0.2) ||1           ;Accel X for Base Wind
+trigger1 = (fvar(13):= -0.2) ||1           ;Accel Y for Base Wind
+trigger1 = (fvar(14):= 10.0)||1            ;Angle(Z) for Base Wind (Standard Angle Param in Mugen) (init/calculated by execution state)
+trigger1 = (fvar(15):= 00.0)||1            ;Angle(X) for Base Wind (init/calculated by execution state)
+trigger1 = (fvar(16):= 00.0)||1            ;Angle(Y) for Base Wind (init/calculated by execution state)
+trigger1 = (fvar(17):= 20.0)||1            ;Angle(Z) Change over Time Multiplier for Base Wind (init/calculated by execution state)
+trigger1 = (fvar(18):= 0.0)||1             ;Angle(X) Change over Time Multiplier for Base Wind (init/calculated in execution state)
+trigger1 = (fvar(19):= 0.0)||1             ;Angle(Y) Change over Time Multiplier for Base Wind (init/calculated in execution state)
+trigger1 = (fvar(20):= -5.2)||1            ;Vel X for Opposing Wind
+trigger1 = (fvar(21):= -5.2)||1            ;Vel Y for Opposing Wind
+trigger1 = (fvar(22):= -0.2)||1            ;Accel X for Opposing Wind
+trigger1 = (fvar(23):= -0.2)||1            ;Accel Y for Opposing Wind
+trigger1 = (fvar(24):= 10.0)||1            ;Angle(Z) for Opposing Wind (Standard Angle Param in Mugen) (init/calculated by execution state)
+trigger1 = (fvar(25):= 00.0)||1            ;Angle(X) for Opposing Wind (init/calculated by execution state)
+trigger1 = (fvar(26):= 00.0)||1            ;Angle(Y) for Opposing Wind (init/calculated by execution state)
+trigger1 = (fvar(27):= -20.0)||1           ;Angle(Z) Change over Time Multiplier for Opposing Wind (init/calculated by execution state)
+trigger1 = (fvar(28):= 00.0)||1            ;Angle(X) Change over Time Multiplier for Opposing Wind (init/calculated by execution state)
+trigger1 = (fvar(29):= 00.0)||1            ;Angle(Y) Change over Time Multiplier for Opposing Wind (init/calculated by execution state)
+;Extra Vars
+trigger1 = (var(50):= 32)   ||1 ;LifeTime (should be atleast as high as NumExplodPerEmitter Max Value or animtime of primary spark animation)
+trigger1 = (var(51):= 0)    ||1 ;Time (Always 0)
+trigger1 = (var(52):= -1)    ||1 ;LoopCount (Always 0)
+trigger1 = (var(53):= parent,stateno) ||1   ;Parent, StateNo
+trigger1 = (var(54):= parent,var(54)) ||1   ;Parent, ChangeAnimVar that defines the animation to use for Explods (If less than or = 0 use hardcoded var(1) value).
+trigger1 = (var(55):= parent,var(55)) ||1   ;Parent, Primary FX PalNo
+trigger1 = (var(56):= parent,var(56)) ||1   ;Parent, Aura PalNo
+trigger1 = (var(57):= parent,var(57)) ||1   ;Parent, Optional Var (State Specific)
+trigger1 = (var(50):= cond(var(57),var(57),var(50)))||1;Optional LifeTime Update
+
+[State 76110, RemapPal: SharedPalette]
+type = RemapPal
+trigger1 = !time
+source = 60000,999
+dest = 60000, 999
+
+[State 76110, ChangeState]
+type = ChangeState
+trigger1 = !time
+value = 61389
+;------------------------------------------------------------------------------------------------------------------------------------------------------
 ;Custom Super FX: Capcom vs SNK inspired(Special Beam Cannon/SBC) - Parms - Level[1]
 [StateDef 80401]
 type = S
@@ -4019,8 +5167,8 @@ sprpriority = 3
 [State 80401, Const-FVar(0-4): Scale-Angle-Vel]
 type = NULL
 triggerall = !time
-trigger1 = (fvar(0):= 0.315)         || 1 ;X-Scale
-trigger1 = (fvar(1):= 0.315)         || 1 ;Y-Scale
+trigger1 = (fvar(0):= 0.315)        || 1 ;X-Scale
+trigger1 = (fvar(1):= 0.315)        || 1 ;Y-Scale
 trigger1 = (fvar(2):= -1.0)         || 1 ;Angle Offset (degrees) (negative for random)
 ;Absorb Ball Particle Vars
 trigger1 = (fvar(6):= 0.5)          ||1  ;ScaleMul X/Y of Explod (multiplied to fvar(1) and fvar(2))
