@@ -322,6 +322,7 @@ anim = 200+var(1)
 
 [State 200, Helper: Test]
 type = Helper
+triggerall = IkemenVersion(major) >= 1 && IkemenVersion(minor) = 0
 trigger1 = !time
 helpertype = normal
 name = "Test"

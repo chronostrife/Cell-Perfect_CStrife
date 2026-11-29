@@ -88,7 +88,7 @@
 ;60730-60739 : Instantaneous Movement aka Zanzoken aka Teleport
 ;60740-60749 : Zanzoken AfterImage Trail
 ;60750-60759 : *not implemented*
-;60780-60799 : Dizzy Stars
+;60780-60799 : Dizzy Stars (REFACTOR THIS TO WORK WITH IKEMAN DIZZY POINTS, using particle system code, also to use only 1 helper total. Similar to "Circling Spotlight Beams")
 ;60800-60899 : Flash of Light variants *Anims Only*Use Explods*
 ;60900-60919 : Aura (Particle)
 ;60920-60939 : Aura (AfterImage/Glow)
@@ -502,7 +502,12 @@ type = NULL
 trigger1 = (var(50):= 200)||1 ;LifeTime (should be atleast as high as NumExplodPerEmitter Max Value)
 trigger1 = (var(51):= 0) ||1  ;Time (Always 0)
 trigger1 = (var(52):= 0) ||1  ;LoopCount (Always 0), useful for spawning and modifying indivudual explods
-trigger1 = (var(58):= 128) ||1;Radius of Oval
+trigger1 = (var(53):= parent,stateno)||1;Parent,StateNo {not used}
+trigger1 = (var(54):= parent,var(54))||1;Parent, Defined AnimNo {not used}
+trigger1 = (var(55):= parent,var(55))||1;Parent, Primary FX PalNo {not used}
+trigger1 = (var(56):= parent,var(56))||1;Parent, Aura PalNo {not used}
+trigger1 = (var(57):= 40) ||1;Time to Tilt Beams
+trigger1 = (var(58):= 128)||1;Radius of Oval
 trigger1 = (var(59):= stateno) ||1 ;PrevStateNo
 
 ;Animation variables, change these to replace animations no other ChangeAnim, or Explod Anim changes necessary beyond this
@@ -551,6 +556,11 @@ trigger1 = (fvar(30):= 0.0)||1 ;Light Beam
 ;var(50)     -- Lifetime
 ;var(51)     -- Time
 ;var(52)     -- LoopCount
+;var(53)     -- Parent,StateNo {not used}
+;var(54)     -- Parent, Defined AnimNo {not used}
+;var(55)     -- Parent, Primary FX PalNo {not used}
+;var(56)     -- Parent, Aura PalNo {not used}
+;var(57)     -- Time to Tilt Beams {not used}
 ;var(58)     -- Radius of Oval
 ;var(59)     -- Range Correction
 ;fvar(01-07) -- Scale/Angle/Angular Velocity Mul/Vel/Radius/Y-Axis Multiplier
@@ -714,10 +724,12 @@ triggerall = !time
 trigger1 = (fvar(0):= 00.15)           || 1 ;X-Scale (my beam grows horizontally(like a KamehameHa), if the explod is at 90.0 then X will be extend vertically)
 trigger1 = (fvar(1):= 00.15)           || 1 ;Y-Scale
 trigger1 = (fvar(2):= 00.05)           || 1 ;Angular Velocity Multiplier (Positive for Clockwise, increase for fast spinning beams. Default: 0.05)
-trigger1 = (fvar(3):= 32.0)            || 1 ;VelSet X (used for beam scaling, not rotation. use fvar(2) for rotation speed), in this effects case the visual "velocity" is multiplied by the scale. (annoying but keeps the code simpler)
+trigger1 = (fvar(3):= 64.0)            || 1 ;VelSet X (used for beam scaling, not rotation. use fvar(2) for rotation speed), in this effects case the visual "velocity" is multiplied by the scale. (annoying but keeps the code simpler)
 trigger1 = (fvar(4):= 0.0)             || 1 ;VelSet Y (used for beam scaling, not rotation)
 trigger1 = (fvar(5):= 90.0)            || 1 ;Light Beam Angle (initial angle)
 trigger1 = (fvar(6):= 0.15)            || 1 ;Y-axis Multiplier (squishes the spawn of circle of the beams on the Y-Axis by this amount to create an oval)
+trigger1 = (fvar(7):= 30.0)            || 1 ;Light Beam Tilt Speed Multiplier (0.0-X.0 : 15.0 is faster, 30.0 is default, 90.0 is slower)
+trigger1 = (fvar(8):= 25.0)            || 1 ;Light Beam Angle2 (full tilted angle 0.0-90.0)
 ;trigger1 = (fvar(20):= 0.00)		   || 1 ;Initial Dynamic Oval Angle-based Orientation (in radians) {DO NOT CHANGE. It will update dynamically based on var(10) below and var(52)}
 
 [State 63810, Var(50-59): Init]
@@ -725,7 +737,12 @@ type = NULL
 trigger1 = (var(50):= 200)||1 ;LifeTime (should be atleast as high as NumExplodPerEmitter Max Value)
 trigger1 = (var(51):= 0) ||1  ;Time (Always 0)
 trigger1 = (var(52):= 0) ||1  ;LoopCount (Always 0), useful for spawning and modifying indivudual explods
-trigger1 = (var(58):= 128) ||1;Radius of Oval
+trigger1 = (var(53):= parent,stateno)||1;Parent,StateNo {not used}
+trigger1 = (var(54):= parent,var(54))||1;Parent, Defined AnimNo {not used}
+trigger1 = (var(55):= parent,var(55))||1;Parent, Primary FX PalNo {not used}
+trigger1 = (var(56):= parent,var(56))||1;Parent, Aura PalNo {not used}
+trigger1 = (var(57):= 40) ||1 ;Time to Tilt Beams
+trigger1 = (var(58):= 116) ||1;Radius of Oval
 trigger1 = (var(59):= stateno) ||1 ;PrevStateNo
 
 ;Animation variables, change these to replace animations no other ChangeAnim, or Explod Anim changes necessary beyond this
@@ -774,6 +791,11 @@ trigger1 = (fvar(30):= 0.0)||1 ;Light Beam
 ;var(50)     -- Lifetime
 ;var(51)     -- Time
 ;var(52)     -- LoopCount
+;var(53)     -- Parent,StateNo {not used}
+;var(54)     -- Parent, Defined AnimNo {not used}
+;var(55)     -- Parent, Primary FX PalNo {not used}
+;var(56)     -- Parent, Aura PalNo {not used}
+;var(57)     -- Time to Tilt Beams
 ;var(58)     -- Radius of Oval
 ;var(59)     -- Range Correction
 ;fvar(01-07) -- Scale/Angle/Angular Velocity Mul/Vel/Radius/Y-Axis Multiplier
@@ -787,7 +809,7 @@ trigger1 = !time
 value = 63819
 
 ;------------------------------------------------------------------------------------------------------------------------------------------------------
-;Circling Spotlight Beams Execution
+;Circling Spotlight Beams w/ Tilt Over Time Execution
 [StateDef 63819]
 type = A
 physics = N
@@ -807,7 +829,7 @@ type = ChangeState
 triggerall = time
 trigger1 = var(51):=var(51)+1
 trigger1 = var(52):=0 ||1
-;trigger1 = var(58):=cond(var(51)>30,var(58)+floor((var(51)-30)*0.25),var(58))||1
+trigger1 = var(58):=cond(var(51)>var(57),var(58)+floor((var(51)-var(57))/fvar(7)),var(58))||1
 value = stateno
 
 [State 63819, Explod: Light Beams]
@@ -815,7 +837,7 @@ type = Explod
 triggerall = var(52)<var(10)                                        ;Number of Emitters
 trigger1 = var(51)<var(20)                                          ;Number to Spawn per Emitter
 trigger1 = fvar(20):= ((var(52) * 360.0 / var(10)) * pi) / 180 || 1 ;Beam Placement Angle relative to Origin (in radians)
-trigger1 = fvar(25):= cond(var(51)>30, cond(fvar(5)-((var(51)-30)*1.5)<25.0, 25.0, fvar(5)-((var(51)-30)*1.5)), fvar(5)) || 1 ;Calculate Beam Angle
+trigger1 = fvar(25):= cond(var(51)>var(57), cond(fvar(5)-((var(51)-var(57))*1.5)<25.0, 25.0, fvar(5)-((var(51)-var(57))*1.5)), fvar(5)) || 1 ;Calculate Beam Angle
 anim = var(0)
 id = 63810+var(52)
 facing = 1
@@ -832,9 +854,9 @@ removetime = var(50)
 type = ModifyExplod
 triggerall = 1
 trigger1 = fvar(20):= (((var(52) * 360.0 / var(10)) * pi) / 180) + (var(51) * fvar(2)) || 1 ;Beam Placement Angle relative to Origin (in radians)
-trigger1 = fvar(28):= cond(var(51)<=30, 0.0, cond((var(51)-30)/30.0 > 1.0, 1.0, (var(51)-30)/30.0)) || 1
-trigger1 = fvar(26):= fvar(5) + ((25.0 + 140.0 * (((-sin(fvar(20)) + 1.0) * 0.5) / (((cos(fvar(20)) + 1.0) * 0.5) + ((-sin(fvar(20)) + 1.0) * 0.5) + 0.0001))) - fvar(5)) * fvar(28) || 1
-trigger1 = fvar(27):= sin(fvar(20)) * 25.0 * fvar(28) || 1
+trigger1 = fvar(28):= cond(var(51)<=var(57), 0.0, cond((var(51)-var(57))/fvar(7) > 1.0, 1.0, (var(51)-var(57))/fvar(7))) || 1 ;Interpolate between 0.0 and 1.0 for smooth transition in circle/oval motion
+trigger1 = fvar(26):= fvar(5) + ((fvar(8) + 135.0 * (((-sin(fvar(20)) + 1.0) * 0.5) / (((cos(fvar(20)) + 1.0) * 0.5) + ((-sin(fvar(20)) + 1.0) * 0.5) + 0.0001))) - fvar(5)) * fvar(28) || 1
+trigger1 = fvar(27):= sin(fvar(20)) * fvar(8) * fvar(28) || 1
 id = 63810+var(52)
 angle = fvar(26)
 ;xangle = fvar(27)
@@ -843,7 +865,7 @@ scale = abs(fvar(0)*(fvar(3)*var(51))), fvar(1)
 pos = floor(var(58) * cos(fvar(20))), floor(var(58) * fvar(6) * sin(fvar(20)))
 sprpriority = cond(sin(fvar(20)) >= 0, 3, -3)
 
-[State 63819, Explod: Light Beams-Tip]
+[State 63819, Explod: Light Beams-Tip];Beam Head
 type = Explod
 triggerall = var(52)<var(10)                                        ;Number of Emitters
 trigger1 = var(51)<var(20)                                          ;Number to Spawn per Emitter
@@ -868,8 +890,8 @@ removetime = var(50)
 type = ModifyExplod
 triggerall = numexplod(63810+var(52)+1000)>0
 trigger1 = fvar(20):= (((var(52) * 360.0 / var(10)) * pi) / 180) + (var(51) * fvar(2)) || 1
-trigger1 = fvar(28):= cond(var(51)<=30, 0.0, cond((var(51)-30)/30.0 > 1.0, 1.0, (var(51)-30)/30.0)) || 1
-trigger1 = fvar(26):= fvar(5) + ((25.0 + 140.0 * (((-sin(fvar(20)) + 1.0) * 0.5) / (((cos(fvar(20)) + 1.0) * 0.5) + ((-sin(fvar(20)) + 1.0) * 0.5) + 0.0001))) - fvar(5)) * fvar(28) || 1
+trigger1 = fvar(28):= cond(var(51)<=var(57), 0.0, cond((var(51)-var(57))/fvar(7) > 1.0, 1.0, (var(51)-var(57))/fvar(7))) || 1 ;Interpolate between 0.0 and 1.0 for smooth transition in circle/oval motion
+trigger1 = fvar(26):= fvar(5) + ((fvar(8) + 135.0 * (((-sin(fvar(20)) + 1.0) * 0.5) / (((cos(fvar(20)) + 1.0) * 0.5) + ((-sin(fvar(20)) + 1.0) * 0.5) + 0.0001))) - fvar(5)) * fvar(28) || 1
 trigger1 = fvar(21):= (fvar(26) * pi) / 180 || 1
 trigger1 = fvar(22):= abs(fvar(0) * (fvar(3) * var(51))) || 1
 id = 63810+var(52)+1000
@@ -879,7 +901,7 @@ scale = fvar(0), fvar(1)
 angle = fvar(26)
 sprpriority = cond(sin(fvar(20)) >= 0, 3, -3)
 
-[State 63819, Explod: Light Beams-Origin Point]
+[State 63819, Explod: Light Beams-Origin Point];Beam Tail
 type = Explod
 triggerall = var(52)<var(10)                                   ;Number of Emitters
 trigger1 = var(51)<var(20)                                     ;Number to Spawn per Emitter
@@ -5661,7 +5683,7 @@ supermovetime = 65535
 pausemovetime = 65535
 [State 60409, ModifyExplod: CoreSpark]
 type = ModifyExplod
-triggerall = var(10)
+triggerall = var(10) && numexplod(var(0))
 trigger1 = var(51)
 id = var(0)
 angle = fvar(2)-var(51)*9
@@ -5728,7 +5750,7 @@ supermovetime = 65535
 pausemovetime = 65535
 [State 60409, ModifyExplod: Spiral]
 type = ModifyExplod
-triggerall = var(13)
+triggerall = var(13) && numexplod(var(3))
 trigger1 = var(51)
 id = var(3)
 angle = fvar(2)-var(51)*9
@@ -16176,8 +16198,8 @@ trigger1 = (var(3):=6135000)||1            ;Base Wind Explod ID (opposing Wind i
 trigger1 = (var(4):= -1)    ||1            ;SprPriority of Base Wind Explod
 trigger1 = (var(5):=  3)    ||1            ;SprPriority of Opposing Wind Explod
 trigger1 = (var(6):=  0)    ||1            ;Bind to Parent 0:Off/1:On (Y origin is always [-parent, pos y], this keeps the wind effect on the ground)
-trigger1 = (var(7):=  10)    ||1            ;BindToParent X Offset
-trigger1 = (var(8):=-75)||1;BindToParent Y Offset
+trigger1 = (var(7):= 10)    ||1            ;BindToParent X Offset
+trigger1 = (var(8):= -75)   ||1            ;BindToParent Y Offset
 trigger1 = (var(9):=  1)    ||1            ;Facing for Base Wind
 trigger1 = (var(10):= 1)    ||1            ;Facing for Opposing Wind
 trigger1 = (var(11):= 1)    ||1            ;VFacing for Base Wind
@@ -16188,8 +16210,8 @@ trigger1 = (var(22):= 0)    ||1            ;TimeMod=X of Opposing Wind Explod (D
 trigger1 = (var(23):= 16)   ||1            ;Time before DestroySelf to stop spawning explods (should be AnimTime of explod anims, allows modifyexplod to run its course on the last explods spawned)
 trigger1 = (var(30):= -1)   ||1            ;Flip Base and Opposing Wind after spawning each aka Turn Helper to opposite Face. 0: Standard, 1: Start Facing Opposite direction, -1 Disable Turning. 
 trigger1 = (var(39):=parent,ID)||1         ;Parent,ID
-trigger1 = (fvar(0):= 0.35)  ||1            ;Scale X of Explods
-trigger1 = (fvar(1):= 0.35)  ||1            ;Scale Y of Explods
+trigger1 = (fvar(0):= 0.35) ||1            ;Scale X of Explods
+trigger1 = (fvar(1):= 0.35) ||1            ;Scale Y of Explods
 trigger1 = (fvar(10):= 0.0) ||1            ;Vel X for Base Wind
 trigger1 = (fvar(11):=-2.4) ||1            ;Vel Y for Base Wind
 trigger1 = (fvar(12):= 0.0) ||1            ;Accel X for Base Wind
@@ -16198,12 +16220,12 @@ trigger1 = (fvar(14):= 000.0)||1           ;Angle(Z) for Base Wind (Standard Ang
 trigger1 = (fvar(15):= 060.0)||1           ;Angle(X) for Base Wind
 trigger1 = (fvar(16):= 000.0)||1           ;Angle(Y) for Base Wind
 trigger1 = (fvar(17):= 12.0)||1            ;Angle(Z) Change over Time Multiplier for Base Wind
-trigger1 = (fvar(18):= 0.0)||1             ;Angle(X) Change over Time Multiplier for Base Wind
-trigger1 = (fvar(19):= 0.0)||1             ;Angle(Y) Change over Time Multiplier for Base Wind
-trigger1 = (fvar(20):= 0.0)||1             ;Vel X for Opposing Wind
+trigger1 = (fvar(18):= 0.0) ||1            ;Angle(X) Change over Time Multiplier for Base Wind
+trigger1 = (fvar(19):= 0.0) ||1            ;Angle(Y) Change over Time Multiplier for Base Wind
+trigger1 = (fvar(20):= 0.0) ||1            ;Vel X for Opposing Wind
 trigger1 = (fvar(21):=-2.4) ||1            ;Vel Y for Opposing Wind
 trigger1 = (fvar(22):= 0.0) ||1            ;Accel X for Opposing Wind
-trigger1 = (fvar(23):=-0.2) ||1           ;Accel Y for Opposing Wind
+trigger1 = (fvar(23):=-0.2) ||1            ;Accel Y for Opposing Wind
 trigger1 = (fvar(24):= 000.0)||1           ;Angle(Z) for Opposing Wind (Standard Angle Param in Mugen)
 trigger1 = (fvar(25):= 060.0)||1           ;Angle(X) for Opposing Wind
 trigger1 = (fvar(26):= 000.0)||1           ;Angle(Y) for Opposing Wind
@@ -16211,8 +16233,8 @@ trigger1 = (fvar(27):= -12.0)||1           ;Angle(Z) Change over Time Multiplier
 trigger1 = (fvar(28):= 00.0)||1            ;Angle(X) Change over Time Multiplier for Opposing Wind
 trigger1 = (fvar(29):= 00.0)||1            ;Angle(Y) Change over Time Multiplier for Opposing Wind
 ;Extra Vars
-trigger1 = (var(50):= 48)   ||1 ;LifeTime (should be atleast as high as NumExplodPerEmitter Max Value or animtime of primary spark animation)
-trigger1 = (var(51):= 0)    ||1 ;Time (Always 0)
+trigger1 = (var(50):= 48)    ||1 ;LifeTime (should be atleast as high as NumExplodPerEmitter Max Value or animtime of primary spark animation)
+trigger1 = (var(51):= 0)     ||1 ;Time (Always 0)
 trigger1 = (var(52):= -1)    ||1 ;LoopCount (Always 0)
 trigger1 = (var(53):= parent,stateno) ||1   ;Parent, StateNo
 trigger1 = (var(54):= parent,var(54)) ||1   ;Parent, ChangeAnimVar that defines the animation to use for Explods (If less than or = 0 use hardcoded var(1) value).
@@ -16232,7 +16254,7 @@ type = ChangeState
 trigger1 = !time
 value = 61379
 ;------------------------------------------------------------------------------------------------------------------------------------------------------
-;Wind Force Emitter
+;Directional Wind Force/WindTunnel Wind Force Emitter
 [StateDef 61379]
 type = S
 movetype = I

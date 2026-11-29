@@ -2244,7 +2244,7 @@ trigger1 = var(10):= 50080 || 1 ;State: Death State(ChangeState to kill off the 
 trigger1 = var(11):= 16    || 1 ;Death Time (time until death state ends)
 trigger1 = var(12):= 50010 || 1 ;State: Render State (Use default for simple beams, if you desire special explods added to your beam copy the default and make a custom render state)
 trigger1 = var(13):= 50000 || 1 ;State: BeamSys Init Loop (generally never change, unless you need to change the statenos of the beamSys)
-trigger1 = var(14):= 0     || 1 ;Beam Clip Offset Correction. When 0 beam to hit only in the range of the stretched beam slice. If Beam Tail is large you may need to give this a larger value (in pixels), covers both X and Y.
+trigger1 = var(14):= 40    || 1 ;Beam Clip Offset Correction. When 0 beam to hit only in the range of the stretched beam slice. If Beam Tail is large you may need to give this a larger value (in pixels), covers both X and Y.
 trigger1 = var(15):= parent,var(45)||1;RemapPalNo
 trigger1 = var(20):= 20    || 1 ;Damage Per Hit
 trigger1 =fvar(30):= .18   || 1 ;Explod Scale X&Y (if you need different scales then replace the var(30) refs in the code below)
@@ -4299,6 +4299,34 @@ type = PosSet
 trigger1 = var(52) = 4
 y = -40
 
+[State 76009, Remove.Explod.Shader: Spirit Bomb Glow Shader]
+type = null;RemoveExplod
+trigger1 = 1
+id = 876009
+
+[State 76009, Explod.Shader: Spirit Bomb Glow Shader]
+type = null;Explod
+trigger1 = 1
+id = 876009
+anim = 876080
+postype = p1
+pos = 0,0
+screenbound = 0
+sprpriority = 9999
+bindtime = -1
+time = 1
+scale = cond((fvar(0)*var(51)*0.0115)<0.75,fvar(0)*var(51)*0.115,0.75),cond((fvar(1)*var(51)*0.0115)<0.75,fvar(1)*var(51)*0.115,0.75)
+trans = addalpha
+alpha = 128,128
+shader.name = SpiritBombGlow
+shader = "spiritbomb_aura"
+shaderparam.p0 = 0.8 ;Glow intensity
+shaderparam.p1 = 80.0;Blur radius in pixels
+shaderparam.p2 = 0.05;Pulse strength
+ignorehitpause = 1
+supermovetime = 65535
+pausemovetime = 65535
+
 [State 76009, RemapPal: SharedPalette]
 type = RemapPal
 trigger1 = !var(51)
@@ -4600,6 +4628,11 @@ movetype = I
 anim = var(20)
 ctrl = 0
 
+[State 76009, Remove.Explod.Shader: Spirit Bomb Glow Shader]
+type = RemoveExplod
+trigger1 = 1
+id = 876009
+
 [State 76010, VarSet: Init]
 type = Null
 trigger1 = prevstateno = [76008,76009]
@@ -4648,7 +4681,7 @@ removeongethit = 0
 bindtime = 0
 ownpal = var(18)
 remappal = 60000, cond(gametime%2,cond(var(31)>=180,var(31),(var(31)+random%(var(41)+1)+floor(var(51)*fvar(31)))%180),(random%2)*999)
-scale = 1.0 + 0.068 * ((1.0345 ** var(51)) - 1.0), 1.0 + 0.068 * ((1.0345 ** var(51)) - 1.0)
+scale = 1.0 + 0.068 * ((1.0245 ** var(51)) - 1.0), 1.0 + 0.068 * ((1.0245 ** var(51)) - 1.0) ;Default 1.0345
 ;scale = cond((fvar(0)*var(51)*0.02)<2.0,fvar(0)*var(51)*0.02,2.0),cond((fvar(0)*var(51)*0.02)<2.0,fvar(0)*var(51)*0.02,2.0)
 angle = 0;random%360
 ignorehitpause = 1
@@ -4681,7 +4714,7 @@ trigger1 = fvar(22):=(fvar(0)*0.04)+((random%11)*0.003) ||1                   ;S
 anim = var(22)
 id = 40099
 postype = p1
-pos = floor(cos(fvar(20))*fvar(21)+ (0.068 * ((1.0345 ** var(51)) - 1.0))),floor(-sin(fvar(20))*fvar(21)+ (0.068 * ((1.0345 ** var(51)) - 1.0)))
+pos = floor(cos(fvar(20))*fvar(21)+ (0.068 * ((1.0345 ** var(51)) - 1.0))),floor(-sin(fvar(20))*fvar(21)+ (0.068 * ((1.0345 ** var(51)) - 1.0)));Default 1.0345
 sprpriority = 2
 removeongethit = 0
 bindtime = 0
@@ -4699,12 +4732,12 @@ type = Explod
 triggerall = var(23)
 trigger1 = random%var(19)=0
 trigger1 = fvar(20):= (random%360)*pi/180||1      ;Angle in Radians
-trigger1 = fvar(21):= fvar(10) * (1.0 + 0.068 * ((1.0345 ** var(51)) - 1.0)) || 1 ; Radial Scaling
+trigger1 = fvar(21):= fvar(10) * (1.0 + 0.068 * ((1.0245 ** var(51)) - 1.0)) || 1 ; Radial Scaling;Default 1.0345
 anim = var(23)+random%6
 id = var(23)
 postype = p1
 pos = floor(fvar(21) * cos(fvar(20))), -floor(fvar(21) * sin(fvar(20)))
-;pos = floor(fvar(10)*cos(fvar(20)) + 0.068 * (1.0345 ** var(51))),-floor(fvar(10) * sin(fvar(20)) + 0.068 * (1.0345 ** var(51)))
+;pos = floor(fvar(10)*cos(fvar(20)) + 0.068 * (1.0345 ** var(51))),-floor(fvar(10) * sin(fvar(20)) + 0.068 * (1.0345 ** var(51)));Default 1.0345
 ;pos = floor(fvar(10)*cos(fvar(20))),-floor(fvar(10) * sin(fvar(20)))
 sprpriority = 3
 removeongethit = 0
@@ -4730,12 +4763,33 @@ removeongethit = 0
 bindtime = -1
 ownpal = var(18)
 remappal = 60000, cond(var(34)>=180,var(34),(var(34)+random%(var(44)+1)+floor(var(51)*fvar(34)))%180)
-scale = 1.0 + 0.068 * ((1.0345 ** var(51)) - 1.0), 1.0 + 0.068 * ((1.0345 ** var(51)) - 1.0)
+scale = 1.0 + 0.068 * ((1.0245 ** var(51)) - 1.0), 1.0 + 0.068 * ((1.0245 ** var(51)) - 1.0);Default 1.0345
 ;scale = cond((fvar(0)*var(51)*0.02)<1.0,fvar(0)*var(51)*0.02,1.0),cond((fvar(0)*var(51)*0.02)<1.0,fvar(0)*var(51)*0.02,1.0)
 angle = fvar(29)
 ignorehitpause = 1
 supermovetime = 65535
 pausemovetime = 65535
+
+[State 76009, Helper: Wind_Tunnel]
+type = Helper
+trigger1 = !var(51)
+helpertype = normal
+name = "Wind Force"
+ID = 61370
+stateno = 61371
+postype = p1
+pos = 4,0
+ownpal = 1
+ignorehitpause = 1
+facing = 1
+supermovetime = 65535
+pausemovetime = 65535
+
+[State 76009, PlaySND: WindBlast]
+type = PlaySnd
+trigger1 = !var(51)
+value = 406,0
+volumescale = 100
 
 [State 76009, EnvShake: ScreenShake]
 type = EnvShake
